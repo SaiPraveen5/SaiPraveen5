@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <meta name="description" content="SaiPraveen Arjunan — Java Developer and Software Engineer. Explore experience, skills and projects." />
+  <title>SaiPraveen Arjunan | Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="SaiPraveen home">SP<span>.</span></a>
+    <nav class="nav" id="nav">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/SaiPraveen5" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> SOFTWARE ENGINEER · JAVA DEVELOPER</div>
+        <h1>Building software<br>that <span class="gradient-text">moves ideas</span><br>forward.</h1>
+        <p class="hero-lead">I'm <strong>SaiPraveen Arjunan</strong> — a Java Developer focused on backend engineering, enterprise applications and reliable digital experiences.</p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#projects">Explore my work <span>→</span></a>
+          <a class="btn btn-ghost" href="#contact">Let's connect</a>
+        </div>
+        <div class="hero-meta"><span>Based in India</span><i></i><span>Open to meaningful opportunities</span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract software engineering illustration">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="code-window">
+          <div class="window-top"><span></span><span></span><span></span><b>developer.java</b></div>
+          <pre><span class="code-purple">public class</span> <span class="code-yellow">Developer</span> {
+  <span class="code-purple">private</span> String focus =
+    <span class="code-green">"Building useful things"</span>;
+
+  <span class="code-purple">public void</span> <span class="code-yellow">create</span>() {
+    learn();
+    build();
+    improve();
+  }
+}</pre>
+          <div class="code-status"><span class="pulse"></span> Always learning. Always building.</div>
+        </div>
+        <div class="floating-chip chip-java">☕ Java</div><div class="floating-chip chip-api">↗ REST APIs</div><div class="floating-chip chip-db">▤ SQL</div>
+      </div>
+      <a class="scroll-hint" href="#about">SCROLL TO EXPLORE <span>↓</span></a>
+    </section>
+
+    <section class="section intro-section" id="about">
+      <div class="section-kicker">01 / THE STORY</div>
+      <div class="section-heading-row"><h2>More than just<br><span class="muted">writing code.</span></h2><p class="section-intro">I enjoy turning complex requirements into clean, maintainable software — collaborating with teams, solving problems and learning what’s next.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-wide"><span class="feature-icon">⌘</span><h3>Backend first</h3><p>Building application logic, APIs and integrations with a focus on clarity, reliability and maintainability.</p><span class="card-index">01</span></article>
+        <article class="feature-card"><span class="feature-icon">◎</span><h3>Team mindset</h3><p>Working across teams and project requirements for enterprise clients.</p><span class="card-index">02</span></article>
+        <article class="feature-card"><span class="feature-icon">↗</span><h3>Always evolving</h3><p>Expanding my knowledge across modern software, data and AI-driven technologies.</p><span class="card-index">03</span></article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-kicker">02 / THE JOURNEY</div><h2 class="section-title">Experience<span class="red-dot">.</span></h2>
+      <div class="timeline">
+        <article class="timeline-item"><div class="timeline-date">JAN 2023 — PRESENT</div><div class="timeline-body"><div class="timeline-top"><h3>Java Developer <span class="current-tag">CURRENT</span></h3><span class="company">Nunnari Labs Pvt Ltd</span></div><p>Contributing to Java development and enterprise application projects, collaborating with multiple teams and supporting solutions for MNC clients.</p><ul><li>Progressed from Junior to Senior Java Developer.</li><li>Work across project teams, application requirements and delivery activities.</li><li>Focus on backend development and practical problem solving.</li></ul></div></article>
+        <article class="timeline-item"><div class="timeline-date">AUG 2026 — PRESENT</div><div class="timeline-body"><div class="timeline-top"><h3>Freelance Java Developer</h3><span class="company">Saiket Systems · Part-time</span></div><p>Additional freelance Java development work alongside my primary role.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section education-section" id="education">
+      <div class="section-kicker">03 / THE FOUNDATION</div><h2 class="section-title">Education<span class="red-dot">.</span></h2>
+      <div class="education-card"><div class="edu-mark">KG</div><div><span class="edu-year">2017 — 2022</span><h3>Integrated MSc in Software Systems</h3><p>KG College of Arts and Science · Bharathiar University</p><span class="edu-score">86% · Integrated five-year programme</span></div></div>
+    </section>
+
+    <section class="section skills-section" id="skills">
+      <div class="section-kicker">04 / MY TOOLKIT</div><h2 class="section-title">Skills & technologies<span class="red-dot">.</span></h2>
+      <p class="section-intro standalone">Tools and concepts I work with or continue to develop.</p>
+      <div class="skills-wrap">
+        <div class="skill-group"><h3>BACKEND</h3><div class="skill-list"><span>Java</span><span>Advanced Java</span><span>Spring Boot</span><span>REST APIs</span><span>OOP</span><span>Microservices</span></div></div>
+        <div class="skill-group"><h3>FRONTEND</h3><div class="skill-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Angular</span></div></div>
+        <div class="skill-group"><h3>DATA & TOOLS</h3><div class="skill-list"><span>SQL</span><span>PostgreSQL</span><span>Git</span><span>GitHub</span><span>.NET / ASP.NET Core</span></div></div>
+        <div class="skill-group"><h3>INTERESTS</h3><div class="skill-list"><span>Enterprise systems</span><span>Data analytics</span><span>AI applications</span><span>System design</span></div></div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projects">
+      <div class="section-kicker">05 / SELECTED WORK</div><h2 class="section-title">Projects<span class="red-dot">.</span></h2>
+      <p class="section-intro standalone">A growing collection of experiments and software projects. Project links will be added as repositories are published.</p>
+      <div class="project-grid">
+        <article class="project-card project-red"><div class="project-art"><span class="project-symbol">⌘</span><span class="project-label">BACKEND ENGINEERING</span></div><div class="project-info"><span class="project-type">JAVA · API DESIGN</span><h3>Enterprise Application Development</h3><p>Backend services, application workflows and API integrations.</p><span class="project-status">PROJECT DETAILS COMING SOON</span></div></article>
+        <article class="project-card project-purple"><div class="project-art"><span class="project-symbol">◈</span><span class="project-label">FULL-STACK DEVELOPMENT</span></div><div class="project-info"><span class="project-type">WEB · DATABASE</span><h3>Web Application Experiments</h3><p>Exploring responsive interfaces and database-backed applications.</p><span class="project-status">PROJECT DETAILS COMING SOON</span></div></article>
+        <article class="project-card project-blue"><div class="project-art"><span class="project-symbol">✳</span><span class="project-label">AI & INNOVATION</span></div><div class="project-info"><span class="project-type">SOFTWARE · AI</span><h3>Ideas in Progress</h3><p>Exploring practical ways to bring intelligent capabilities into software.</p><span class="project-status">PROJECT DETAILS COMING SOON</span></div></article>
+      </div>
+      <a class="text-link" href="https://github.com/SaiPraveen5?tab=repositories" target="_blank" rel="noreferrer">Explore my GitHub repositories ↗</a>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-kicker">06 / SAY HELLO</div><div class="contact-layout"><div><h2>Have an idea?<br><span class="gradient-text">Let's connect.</span></h2><p>I'm happy to connect with developers, teams and people building thoughtful technology.</p><div class="social-links"><a href="https://github.com/SaiPraveen5" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:sairasu5@gmail.com">Email ↗</a></div></div>
+      <form class="contact-form" id="contactForm"><label for="contactName">Your name</label><input id="contactName" name="name" placeholder="Enter your name" required maxlength="100"><label for="contactEmail">Email address</label><input id="contactEmail" name="email" type="email" placeholder="you@example.com" required maxlength="254"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" placeholder="Tell me what you're thinking..." required maxlength="3000" rows="4"></textarea><input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn-red form-submit" type="submit">Send message <span>→</span></button><p class="form-note" id="formStatus" role="status">Contact form will be active after Supabase setup. You can email me directly meanwhile.</p></form></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#top">SP<span>.</span></a><p>Designed & built by SaiPraveen Arjunan</p><a href="#top">BACK TO TOP ↑</a></footer>
+</body>
+</html>
