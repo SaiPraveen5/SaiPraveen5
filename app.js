@@ -1,0 +1,53 @@
+(() => {
+  const toggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("nav");
+  toggle?.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+  }));
+
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("formStatus");
+  const config = window.PORTFOLIO_CONFIG || {};
+  const configured = config.supabaseUrl && config.supabasePublishableKey &&
+    !config.supabaseUrl.includes("YOUR_PROJECT_ID") &&
+    !config.supabasePublishableKey.includes("YOUR_SUPABASE");
+
+  let supabaseClient = null;
+  if (configured && window.supabase?.createClient) {
+    supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabasePublishableKey);
+    status.textContent = "Send a message using the form below.";
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    if (data.get("website")) return; // basic honeypot spam check
+    if (!supabaseClient) {
+      status.textContent = "The form is not connected yet. Please email me directly at sairasu5@gmail.com.";
+      return;
+    }
+    const button = form.querySelector("button[type=submit]");
+    button.disabled = true;
+    button.textContent = "Sending…";
+    status.textContent = "";
+    const { error } = await supabaseClient.from("portfolio_messages").insert({
+      name: String(data.get("name")).trim(),
+      email: String(data.get("email")).trim(),
+      message: String(data.get("message")).trim()
+    });
+    button.disabled = false;
+    button.innerHTML = 'Send message <span>→</span>';
+    if (error) {
+      console.error("Supabase contact form error:", error);
+      status.textContent = "Sorry, your message could not be sent. Please email me directly.";
+    } else {
+      form.reset();
+      status.textContent = "Thanks! Your message has been sent successfully.";
+    }
+  });
+})();
