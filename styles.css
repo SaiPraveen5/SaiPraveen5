@@ -197,26 +197,3 @@ footer .brand{display:inline-flex;align-items:center;justify-content:center;min-
   font-weight:900 !important;
   letter-spacing:2px;
 }
-
-
-/* Consistent centered headings across the full portfolio */
-h1,h2,h3,h4,h5,h6,
-.section-kicker,
-.section-title{
-  text-align:center !important;
-}
-.section-heading-row{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  text-align:center;
-  gap:0;
-}
-.section-heading-row .section-intro{
-  text-align:center;
-  margin-left:auto;
-  margin-right:auto;
-}
-.timeline-top{
-  align-items:center;
-}
