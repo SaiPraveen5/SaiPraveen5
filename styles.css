@@ -96,3 +96,33 @@
 .section-heading-row.scroll-reveal{transform:translateY(18px)}
 .timeline-item.scroll-reveal,.activity-item.scroll-reveal{transform:translateX(-18px)}
 @media(prefers-reduced-motion:reduce){.scroll-reveal,.scroll-reveal.is-visible{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;will-change:auto}}
+
+
+/* Apple-inspired liquid glass surfaces — subtle, readable and responsive */
+:root{--glass-bg:rgba(255,255,255,.055);--glass-bg-strong:rgba(255,255,255,.085);--glass-edge:rgba(255,255,255,.16);--glass-highlight:rgba(255,255,255,.24)}
+.topbar{background:rgba(12,12,14,.66);backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%);border-bottom:1px solid rgba(255,255,255,.11);box-shadow:0 8px 32px rgba(0,0,0,.18)}
+.section{position:relative;isolation:isolate}
+.section:before{content:"";position:absolute;z-index:-1;top:28px;bottom:28px;left:3.2%;right:3.2%;border:1px solid rgba(255,255,255,.045);border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.025),rgba(255,255,255,.008) 48%,rgba(229,9,20,.018));pointer-events:none}
+.feature-card,.project-card,.credential-card,.education-card,.language-item,.timeline-body,.contact-form,.skill-group{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid var(--glass-edge);border-top-color:rgba(255,255,255,.25);border-radius:18px;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 14px 38px rgba(0,0,0,.2)}
+.feature-card,.credential-card,.education-card,.language-item{position:relative;overflow:hidden}
+.feature-card:before,.credential-card:before,.education-card:before,.language-item:before,.project-card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--glass-highlight),transparent);pointer-events:none}
+.feature-card:hover,.project-card:hover,.credential-card:hover,.education-card:hover,.language-item:hover{border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 45px rgba(0,0,0,.32),0 0 28px rgba(229,9,20,.07)}
+.project-card{border-radius:20px}
+.project-art{border-radius:19px 19px 0 0}
+.timeline-body{padding:20px 22px;border-radius:16px}
+.timeline-item{padding-bottom:30px}
+.education-card{background:linear-gradient(120deg,rgba(255,255,255,.09),rgba(255,255,255,.025))}
+.edu-mark{border-radius:15px;background:rgba(229,9,20,.11);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.skill-list span{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:999px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.skill-list span:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+.hello-bubble,.floating-chip,.code-window{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.19);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 48px rgba(0,0,0,.28)}
+.btn-ghost,.nav-cta{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.2);border-radius:999px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.contact-form{padding:24px;border-radius:20px}
+.contact-form input,.contact-form textarea{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.15);border-radius:12px}
+.contact-form input:focus,.contact-form textarea:focus{border-color:rgba(248,113,113,.7);box-shadow:0 0 0 3px rgba(229,9,20,.1)}
+.activity-item{padding:18px 16px;margin:0 0 9px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.035);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.language-item{border-radius:16px}
+footer{background:rgba(255,255,255,.025);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@media(max-width:650px){.section:before{left:2%;right:2%;top:18px;bottom:18px;border-radius:20px}.timeline-body{padding:16px}.contact-form{padding:18px}.feature-card,.credential-card,.education-card,.language-item,.project-card{border-radius:15px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.feature-card,.project-card,.credential-card,.education-card,.language-item,.timeline-body,.contact-form,.skill-group,.topbar{background:rgba(27,27,30,.96)}}
+@media(prefers-reduced-transparency:reduce){.feature-card,.project-card,.credential-card,.education-card,.language-item,.timeline-body,.contact-form,.skill-group,.topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(25,25,28,.96)}}
