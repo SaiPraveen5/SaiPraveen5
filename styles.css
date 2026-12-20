@@ -176,3 +176,12 @@ footer .brand{display:inline-flex;align-items:center;justify-content:center;min-
 @media(max-width:900px){.education-card{border-radius:28px;padding:20px 24px}.language-item{border-radius:28px}.activity-item{border-radius:22px}.hero:after{width:190px;height:190px;right:-4%;top:5%}}
 @media(max-width:650px){.section-kicker{font-size:9px}.feature-card,.credential-card{border-radius:24px}.education-card{border-radius:24px;padding:18px;gap:15px}.edu-mark{width:48px;height:48px;flex-shrink:0}.language-item{border-radius:22px;min-height:unset}.timeline-body{border-radius:22px;padding:16px}.activity-item{border-radius:20px;padding:15px 18px}.contact-form{padding:20px;border-radius:24px}.contact-form input{border-radius:999px}.hero:after{width:130px;height:130px;opacity:.65;right:-8%;top:2%}.nav a{padding:9px 13px}}
 @media(prefers-reduced-motion:reduce){.hero:after{animation:none}}
+
+
+/* Skills section — centered category headings and skill bubbles */
+#skills .section-kicker,
+#skills .section-title{text-align:center}
+#skills .skills-wrap{justify-items:center}
+#skills .skill-group{width:100%;text-align:center}
+#skills .skill-group h3{color:#fff;font-weight:800;text-align:center}
+#skills .skill-list{justify-content:center}
