@@ -228,3 +228,17 @@ footer .brand{display:inline-flex;align-items:center;justify-content:center;min-
 .linkedin-mark{font-size:20px;letter-spacing:-1.5px;font-weight:900}
 .nav-social .social-lettermark{transform:scale(1)}
 .icon-social-links .social-lettermark{transform:scale(1.05)}
+
+
+/* Make the hero location and availability details easier to read */
+.hero-meta{
+  font-size:12px!important;
+  line-height:1.5;
+  letter-spacing:1.1px;
+  font-weight:700;
+  color:#d0d0d0!important;
+  gap:16px;
+  margin-top:34px;
+}
+.hero-meta i{width:5px;height:5px;flex:0 0 5px;box-shadow:0 0 9px rgba(229,9,20,.65)}
+@media(max-width:650px){.hero-meta{font-size:11px!important;letter-spacing:.45px;gap:10px;flex-wrap:wrap}}
