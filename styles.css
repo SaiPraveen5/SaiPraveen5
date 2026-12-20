@@ -20,3 +20,11 @@
 .language-item span{font-size:11px;color:#999}
 @media(max-width:900px){.credential-grid{grid-template-columns:repeat(2,1fr)}.language-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.credential-grid,.language-grid{grid-template-columns:1fr}.activity-item{align-items:flex-start;flex-direction:column;gap:8px}}
+
+/* Education history in LinkedIn order */
+.education-list{display:grid;gap:14px;max-width:850px}
+.education-list .education-card{max-width:none;align-items:flex-start}
+.edu-details{display:flex;flex-direction:column;align-items:flex-start}
+.edu-grade{font-size:11px;color:#aaa;margin-top:7px}
+.edu-score{display:inline-block;margin-top:6px;background:#292020;border:1px solid #55252a;color:#ff858b;padding:3px 9px;border-radius:3px;font-size:11px;font-weight:700}
+.school-mark{background:#1b2028;color:#a9c5ef;border-color:#34445d}
