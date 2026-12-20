@@ -35,12 +35,7 @@
 .nav-social .nav-cta{white-space:nowrap}
 @media(max-width:900px){.nav-social{display:none}}
 
-/* Friendly professional avatar greeting in the hero */
-.hero-greeting{display:flex;align-items:center;gap:13px;margin:-28px 0 22px}
-.avatar-illustration{width:94px;height:94px;flex:0 0 94px;filter:drop-shadow(0 10px 24px #0008);animation:avatar-float 4s ease-in-out infinite}
-.avatar-illustration svg{display:block;width:100%;height:100%}
-.hello-bubble{position:relative;background:#1b1b20;border:1px solid #59406f;border-radius:18px 18px 18px 4px;padding:8px 14px;color:#fff;font:600 14px "Space Grotesk",sans-serif;box-shadow:0 6px 25px #0006}
-.hello-bubble span{font-family: sans-serif}
-@keyframes avatar-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media(max-width:650px){.hero-greeting{margin:-20px 0 18px}.avatar-illustration{width:82px;height:82px;flex-basis:82px}}
-@media(prefers-reduced-motion:reduce){.avatar-illustration{animation:none}}
+/* Compact person emoji greeting in the hero */
+.hero-greeting{display:flex;align-items:center;gap:9px;margin:-18px 0 16px}
+.avatar-emoji{font-size:27px;line-height:1;display:inline-block;filter:drop-shadow(0 3px 8px #0008)}
+.hello-bubble{position:relative;background:#1b1b20;border:1px solid #59406f;border-radius:14px 14px 14px 4px;padding:5px 10px;color:#fff;font:600 12px "Space Grotesk",sans-serif;box-shadow:0 5px 16px #0005}
