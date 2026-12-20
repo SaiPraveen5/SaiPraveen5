@@ -197,3 +197,7 @@ footer .brand{display:inline-flex;align-items:center;justify-content:center;min-
   font-weight:900 !important;
   letter-spacing:2px;
 }
+
+
+/* Align only the Skills & technologies heading to the left */
+#skills > .section-title{text-align:left}
