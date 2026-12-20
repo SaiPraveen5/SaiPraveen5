@@ -185,3 +185,15 @@ footer .brand{display:inline-flex;align-items:center;justify-content:center;min-
 #skills .skill-group{width:100%;text-align:center}
 #skills .skill-group h3{color:#fff;font-weight:800;text-align:center}
 #skills .skill-list{justify-content:center}
+
+
+/* Explicit category heading alignment and contrast in Skills */
+#skills .skills-wrap .skill-group > h3{
+  display:block;
+  width:100%;
+  margin:0 auto 18px;
+  text-align:center !important;
+  color:#ffffff !important;
+  font-weight:900 !important;
+  letter-spacing:2px;
+}
