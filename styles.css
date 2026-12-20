@@ -201,3 +201,11 @@ footer .brand{display:inline-flex;align-items:center;justify-content:center;min-
 
 /* Align only the Skills & technologies heading to the left */
 #skills > .section-title{text-align:left}
+
+
+/* Icon-only social links in the header and contact section */
+.nav-social .social-icon-link{width:42px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#eee}
+.nav-social .social-icon-link svg,.icon-social-links svg{width:19px;height:19px;display:block}
+.nav-social .social-icon-link:hover,.icon-social-links a:hover{color:#fff;border-color:var(--red);background:rgba(229,9,20,.12);transform:translateY(-2px)}
+.icon-social-links{align-items:center;gap:12px}
+.icon-social-links a{width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;transition:transform .2s,border-color .2s,background .2s}
