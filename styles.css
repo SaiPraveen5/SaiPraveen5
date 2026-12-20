@@ -87,3 +87,12 @@
 .project-symbol{transition:transform .45s ease}
 .project-card:hover .project-symbol{transform:translateY(-5px) scale(1.08)}
 @media(prefers-reduced-motion:reduce){.portfolio-progress{display:none}.hero:before{display:none}}
+
+
+/* Scroll storytelling: staggered reveals for portfolio content */
+@keyframes content-arrive{from{opacity:0;transform:translate3d(0,28px,0) scale(.985);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+.scroll-reveal{opacity:0;will-change:opacity,transform}
+.scroll-reveal.is-visible{animation:content-arrive .72s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--reveal-delay,0ms)}
+.section-heading-row.scroll-reveal{transform:translateY(18px)}
+.timeline-item.scroll-reveal,.activity-item.scroll-reveal{transform:translateX(-18px)}
+@media(prefers-reduced-motion:reduce){.scroll-reveal,.scroll-reveal.is-visible{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;will-change:auto}}
