@@ -72,3 +72,18 @@
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
   .section.reveal-ready{opacity:1;transform:none}
 }
+
+/* Premium finishing touches */
+.portfolio-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:100;background:linear-gradient(90deg,#e50914,#f87171,#a78bfa);transform:scaleX(0);transform-origin:left center;box-shadow:0 0 12px #e5091466;pointer-events:none}
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.75;background:radial-gradient(360px circle at var(--spot-x,78%) var(--spot-y,43%),rgba(229,9,20,.13),transparent 72%);transition:opacity .3s ease}
+.hero-actions .btn{position:relative;overflow:hidden}
+.hero-actions .btn:after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(110deg,transparent,rgba(255,255,255,.14),transparent);transition:transform .65s ease}
+.hero-actions .btn:hover:after{transform:translateX(120%)}
+.btn-red{transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+.btn-red:hover{box-shadow:0 12px 38px #e5091455}
+.project-art:after{transition:transform .7s ease,opacity .7s ease}
+.project-card:hover .project-art:after{transform:scale(1.18) rotate(12deg);opacity:.8}
+.project-symbol{transition:transform .45s ease}
+.project-card:hover .project-symbol{transform:translateY(-5px) scale(1.08)}
+@media(prefers-reduced-motion:reduce){.portfolio-progress{display:none}.hero:before{display:none}}
