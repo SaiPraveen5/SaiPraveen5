@@ -279,3 +279,16 @@ footer .brand{display:inline-flex;align-items:center;justify-content:center;min-
   .hero .hero-meta{font-size:12px!important;gap:8px!important}
   .hero .hero-meta span{min-height:35px!important;padding:7px 11px!important}
 }
+
+
+/* Give the welcome greeting and professional role more presence */
+.hero .hero-greeting{gap:12px!important;margin:0 0 22px!important;align-items:center!important}
+.hero .avatar-emoji{font-size:30px!important;line-height:1.2!important}
+.hero .hello-bubble{font-size:16px!important;font-weight:700!important;padding:9px 18px!important;min-height:40px;display:inline-flex;align-items:center}
+.hero .eyebrow{font-size:15px!important;letter-spacing:1.7px!important;font-weight:800!important;gap:12px!important;color:#ffffff!important;margin-bottom:4px}
+.hero .eyebrow .pulse{width:9px!important;height:9px!important;flex:0 0 9px!important}
+@media(max-width:650px){
+  .hero .avatar-emoji{font-size:27px!important}
+  .hero .hello-bubble{font-size:15px!important;padding:8px 16px!important;min-height:37px}
+  .hero .eyebrow{font-size:12px!important;letter-spacing:1.1px!important}
+}
