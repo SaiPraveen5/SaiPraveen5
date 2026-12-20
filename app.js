@@ -81,10 +81,17 @@
     }
   });
 
-  // Reveal page sections gently as they enter the viewport.
-  const revealSections = document.querySelectorAll("main > .section");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    revealSections.forEach(section => section.classList.add("reveal-ready"));
+  // Reveal sections and their content in a gentle stagger as visitors scroll.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const revealTargets = document.querySelectorAll(
+      "main > .section, .section-heading-row, .feature-card, .timeline-item, .education-card, .project-card, .credential-card, .activity-item, .language-item, .contact-layout > *, .skill-list span"
+    );
+    revealTargets.forEach((element, index) => {
+      element.classList.add("scroll-reveal");
+      const stagger = element.matches(".skill-list span") ? (index % 8) * 45 : (index % 4) * 85;
+      element.style.setProperty("--reveal-delay", `${stagger}ms`);
+    });
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -92,8 +99,8 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    revealSections.forEach(section => revealObserver.observe(section));
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    revealTargets.forEach(element => revealObserver.observe(element));
   }
 
 })();
