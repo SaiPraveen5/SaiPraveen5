@@ -1,4 +1,34 @@
 (() => {
+  // Thin reading-progress indicator and interactive hero spotlight.
+  const progress = document.createElement("div");
+  progress.className = "portfolio-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.prepend(progress);
+
+  let scrollTicking = false;
+  const updateProgress = () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+    progress.style.transform = `scaleX(${percent / 100})`;
+    scrollTicking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(updateProgress);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+  updateProgress();
+
+  const hero = document.querySelector(".hero");
+  if (hero && window.matchMedia("(pointer: fine)").matches) {
+    hero.addEventListener("pointermove", event => {
+      const rect = hero.getBoundingClientRect();
+      hero.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+      hero.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+    }, { passive: true });
+  }
+
   const toggle = document.getElementById("menuToggle");
   const nav = document.getElementById("nav");
   toggle?.addEventListener("click", () => {
