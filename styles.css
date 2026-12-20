@@ -209,3 +209,14 @@ footer .brand{display:inline-flex;align-items:center;justify-content:center;min-
 .nav-social .social-icon-link:hover,.icon-social-links a:hover{color:#fff;border-color:var(--red);background:rgba(229,9,20,.12);transform:translateY(-2px)}
 .icon-social-links{align-items:center;gap:12px}
 .icon-social-links a{width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;transition:transform .2s,border-color .2s,background .2s}
+
+
+/* Reliable visible social icons */
+.social-icon-link .social-brand-icon,.icon-social-links .social-brand-icon{
+  display:block!important;width:20px!important;height:20px!important;
+  min-width:20px;object-fit:contain;opacity:1;visibility:visible;
+}
+.social-icon-link .email-symbol,.icon-social-links .email-symbol{
+  display:block!important;font-family:Arial,sans-serif;font-size:25px;
+  line-height:1;color:currentColor;visibility:visible;
+}
