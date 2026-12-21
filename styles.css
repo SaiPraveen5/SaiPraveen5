@@ -574,39 +574,40 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;backg
 }
 
 
-/* Career snapshot — evidence-led professional highlights */
-.career-snapshot{
-  position:relative;max-width:570px;margin-top:27px;padding:17px 19px 15px;
+/* Engineering workflow — a concise view of the development approach */
+.engineering-flow{
+  position:relative;max-width:650px;margin-top:27px;padding:17px 18px 14px;
   border:1px solid rgba(255,255,255,.12);border-radius:17px;
-  background:linear-gradient(125deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
-  box-shadow:0 16px 48px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.055);
-  overflow:hidden;isolation:isolate;
+  background:linear-gradient(125deg,rgba(255,255,255,.07),rgba(255,255,255,.018));
+  box-shadow:0 16px 48px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.05);
+  overflow:hidden;animation:flow-arrive .75s .42s both;
 }
-.career-snapshot:before{
-  content:"";position:absolute;inset:0 0 auto;height:1px;z-index:-1;
+.engineering-flow:before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;
   background:linear-gradient(90deg,transparent,rgba(255,115,122,.8),rgba(167,139,250,.65),transparent);
 }
-.snapshot-heading{display:flex;align-items:center;gap:9px;color:#aaa;font-size:9px;font-weight:800;letter-spacing:2px}
-.snapshot-pulse{width:7px;height:7px;border-radius:50%;background:#65d99a;box-shadow:0 0 12px rgba(101,217,154,.65)}
-.snapshot-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0 13px}
-.snapshot-stat{display:flex;flex-direction:column;gap:2px;min-width:0}
-.snapshot-stat+.snapshot-stat{border-left:1px solid rgba(255,255,255,.1);padding-left:17px}
-.snapshot-stat strong{font:700 clamp(23px,2.6vw,31px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-1.4px;color:#fff}
-.snapshot-stat>span{font-size:10px;color:#929292;line-height:1.4}
-.snapshot-focus{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding-top:11px;border-top:1px solid rgba(255,255,255,.075)}
-.snapshot-focus>span{font-size:8px;letter-spacing:1.3px;color:#777;font-weight:800;margin-right:3px}
-.snapshot-focus b{font-size:9px;font-weight:600;color:#ddd;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:4px 8px}
-.snapshot-focus i{width:3px;height:3px;border-radius:50%;background:#e66b70;opacity:.75}
-.career-snapshot{animation:snapshot-arrive .8s .46s both}
-@keyframes snapshot-arrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:900px){.career-snapshot{max-width:100%}}
+.flow-topline{display:flex;align-items:center;gap:9px;color:#aaa;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.flow-indicator{width:7px;height:7px;border-radius:50%;background:#65d99a;box-shadow:0 0 12px rgba(101,217,154,.6)}
+.flow-caption{margin-left:auto;color:#777;font-size:8px;letter-spacing:1.2px}
+.flow-steps{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:17px 0 13px}
+.flow-step{display:flex;align-items:center;gap:8px;min-width:0}
+.flow-number{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border:1px solid rgba(255,115,122,.28);border-radius:9px;color:#ff858b;font:700 10px "Space Grotesk",sans-serif;background:rgba(255,115,122,.07)}
+.flow-step div{display:flex;flex-direction:column;gap:3px}
+.flow-step strong{color:#f2f2f2;font-size:11px;font-weight:700}
+.flow-step small{color:#888;font-size:9px;white-space:nowrap}
+.flow-arrow{color:#686868;font-size:15px}
+.flow-note{margin:0;padding-top:11px;border-top:1px solid rgba(255,255,255,.075);color:#999;font-size:10px;line-height:1.55}
+@keyframes flow-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.engineering-flow{max-width:100%}}
 @media(max-width:650px){
-  .career-snapshot{margin-top:22px;padding:15px 14px 13px;border-radius:15px}
-  .snapshot-stats{gap:7px;margin:13px 0 11px}
-  .snapshot-stat+.snapshot-stat{padding-left:10px}
-  .snapshot-stat strong{font-size:25px}
-  .snapshot-stat>span{font-size:9px}
-  .snapshot-focus{gap:6px}
-  .snapshot-focus b{font-size:8px;padding:4px 7px}
+  .engineering-flow{margin-top:22px;padding:15px 13px 12px;border-radius:15px}
+  .flow-steps{gap:4px;margin:14px 0 11px}
+  .flow-step{gap:5px}
+  .flow-number{flex-basis:23px;width:23px;height:23px;border-radius:7px;font-size:9px}
+  .flow-step strong{font-size:9px}
+  .flow-step small{font-size:7px;white-space:normal}
+  .flow-arrow{font-size:11px}
+  .flow-caption{font-size:7px;letter-spacing:.7px}
 }
-@media(prefers-reduced-motion:reduce){.career-snapshot{animation:none}}
+@media(max-width:390px){.flow-steps{align-items:flex-start}.flow-step{flex-direction:column;align-items:flex-start}.flow-arrow{padding-top:5px}}
+@media(prefers-reduced-motion:reduce){.engineering-flow{animation:none}}
