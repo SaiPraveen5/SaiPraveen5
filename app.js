@@ -1,4 +1,40 @@
 (() => {
+  // Progressive reliability improvements: native lazy loading, safe external tabs,
+  // and graceful handling when optional browser APIs are unavailable.
+  document.querySelectorAll("img").forEach(image => {
+    if (!image.hasAttribute("loading")) image.loading = "lazy";
+    if (!image.hasAttribute("decoding")) image.decoding = "async";
+  });
+  document.querySelectorAll('a[target="_blank"]').forEach(link => {
+    const rel = new Set((link.getAttribute("rel") || "").split(/\\s+/).filter(Boolean));
+    rel.add("noopener");
+    rel.add("noreferrer");
+    link.setAttribute("rel", [...rel].join(" "));
+  });
+
+  // Close the mobile navigation with Escape and keep its accessibility state accurate.
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const mobileNav = document.getElementById("nav");
+    const menuButton = document.getElementById("menuToggle");
+    if (mobileNav?.classList.contains("open")) {
+      mobileNav.classList.remove("open");
+      menuButton?.setAttribute("aria-expanded", "false");
+      menuButton?.focus();
+    }
+  });
+
+  // Keep in-page links from silently targeting missing sections.
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    const target = link.getAttribute("href");
+    if (target && target !== "#" && !document.querySelector(target)) {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        console.warn("Portfolio link target was not found:", target);
+      });
+    }
+  });
+
   // Thin reading-progress indicator and interactive hero spotlight.
   const progress = document.createElement("div");
   progress.className = "portfolio-progress";
@@ -43,41 +79,78 @@
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
   const config = window.PORTFOLIO_CONFIG || {};
-  const configured = config.supabaseUrl && config.supabasePublishableKey &&
-    !config.supabaseUrl.includes("YOUR_PROJECT_ID") &&
+  const configured = typeof config.supabaseUrl === "string" &&
+    typeof config.supabasePublishableKey === "string" &&
+    /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(config.supabaseUrl.trim()) &&
+    config.supabasePublishableKey.trim().length > 20 &&
     !config.supabasePublishableKey.includes("YOUR_SUPABASE");
 
   let supabaseClient = null;
   if (configured && window.supabase?.createClient) {
-    supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabasePublishableKey);
-    status.textContent = "Send a message using the form below.";
+    try {
+      supabaseClient = window.supabase.createClient(
+        config.supabaseUrl.trim(),
+        config.supabasePublishableKey.trim()
+      );
+      if (status) status.textContent = "Send a message using the form below.";
+    } catch (error) {
+      console.error("Could not initialize the contact form:", error);
+    }
   }
 
-  form?.addEventListener("submit", async (event) => {
+  form?.addEventListener("submit", async event => {
     event.preventDefault();
+    if (!form.reportValidity()) return;
+
     const data = new FormData(form);
-    if (data.get("website")) return; // basic honeypot spam check
-    if (!supabaseClient) {
-      status.textContent = "The form is not connected yet. Please email me directly at sairasu5@gmail.com.";
+    if (String(data.get("website") || "").trim()) return;
+
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const message = String(data.get("message") || "").trim();
+    if (!name || !email || !message) {
+      if (status) status.textContent = "Please complete all fields before sending.";
       return;
     }
-    const button = form.querySelector("button[type=submit]");
-    button.disabled = true;
-    button.textContent = "Sending…";
-    status.textContent = "";
-    const { error } = await supabaseClient.from("portfolio_messages").insert({
-      name: String(data.get("name")).trim(),
-      email: String(data.get("email")).trim(),
-      message: String(data.get("message")).trim()
-    });
-    button.disabled = false;
-    button.innerHTML = 'Send message <span>→</span>';
-    if (error) {
-      console.error("Supabase contact form error:", error);
-      status.textContent = "Sorry, your message could not be sent. Please email me directly.";
-    } else {
+    if (name.length > 100 || email.length > 254 || message.length > 5000) {
+      if (status) status.textContent = "Please shorten your message and try again.";
+      return;
+    }
+    if (!supabaseClient) {
+      if (status) status.textContent = "The form is not connected yet. Please email me directly at sairasu5@gmail.com.";
+      return;
+    }
+
+    const button = form.querySelector('button[type="submit"]');
+    const originalButtonContent = button?.innerHTML || "Send message";
+    if (button) {
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = "Sending…";
+    }
+    if (status) {
+      status.textContent = "Sending your message…";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+    }
+
+    try {
+      const { error } = await supabaseClient
+        .from("portfolio_messages")
+        .insert({ name, email, message });
+
+      if (error) throw error;
       form.reset();
-      status.textContent = "Thanks! Your message has been sent successfully.";
+      if (status) status.textContent = "Thanks! Your message has been sent successfully.";
+    } catch (error) {
+      console.error("Supabase contact form error:", error);
+      if (status) status.textContent = "Sorry, your message could not be sent. Please try again or email me directly.";
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+        button.innerHTML = originalButtonContent;
+      }
     }
   });
 
