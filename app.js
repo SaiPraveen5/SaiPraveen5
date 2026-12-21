@@ -197,41 +197,7 @@
 
 
 
-  // Count up the verified career highlights when the snapshot enters view.
-  const countElements = [...document.querySelectorAll(".count-up")];
-  const animateCount = element => {
-    if (element.dataset.counted === "true") return;
-    element.dataset.counted = "true";
-    const target = Number(element.dataset.count);
-    const decimals = Number(element.dataset.decimals || 0);
-    const suffix = element.dataset.suffix || "";
-    if (reduceMotion || !("requestAnimationFrame" in window)) {
-      element.textContent = target.toFixed(decimals) + suffix;
-      return;
-    }
-    const duration = 1050;
-    const start = performance.now();
-    const tick = now => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = (target * eased).toFixed(decimals) + suffix;
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  if ("IntersectionObserver" in window && countElements.length) {
-    const countObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.65 });
-    countElements.forEach(element => countObserver.observe(element));
-  } else {
-    countElements.forEach(animateCount);
-  }
+
 
   // Native command palette: quick navigation with Ctrl/Cmd + K.
   const commandDialog = document.getElementById("commandPalette");
