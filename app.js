@@ -273,4 +273,34 @@
     }
   });
 
+
+  // Pointer-following card highlights add depth without shifting layout.
+  if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(
+      ".feature-card, .project-card, .credential-card, .education-card, .timeline-body, .language-item"
+    ).forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--card-glow-x", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--card-glow-y", `${event.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+  }
+
+  // Small magnetic response on primary calls to action (desktop pointers only).
+  if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".hero-actions .btn").forEach(button => {
+      button.addEventListener("pointermove", event => {
+        const rect = button.getBoundingClientRect();
+        const dx = (event.clientX - rect.left - rect.width / 2) * .055;
+        const dy = (event.clientY - rect.top - rect.height / 2) * .08;
+        button.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
+      }, { passive: true });
+      button.addEventListener("pointerleave", () => {
+        button.style.transform = "";
+      });
+    });
+  }
+
+
 })();
