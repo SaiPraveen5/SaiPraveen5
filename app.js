@@ -303,4 +303,35 @@
   }
 
 
+
+  // Add a restrained ambient particle field behind the hero code illustration.
+  const heroArt = document.querySelector(".hero-art");
+  if (heroArt && !reduceMotion) {
+    const particleLayer = document.createElement("div");
+    particleLayer.className = "hero-particles";
+    particleLayer.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 16; i += 1) {
+      const particle = document.createElement("span");
+      particle.className = "hero-particle";
+      particle.style.setProperty("--particle-x", `${(i * 37 + 11) % 100}%`);
+      particle.style.setProperty("--particle-y", `${(i * 53 + 17) % 100}%`);
+      particle.style.setProperty("--particle-delay", `${-((i * 1.7) % 12)}s`);
+      particle.style.setProperty("--particle-duration", `${9 + (i % 6) * 1.7}s`);
+      particleLayer.appendChild(particle);
+    }
+    heroArt.prepend(particleLayer);
+  }
+
+  // Give the code illustration a quiet editor-style active state when visible.
+  const codeWindow = document.querySelector(".code-window");
+  if (codeWindow && "IntersectionObserver" in window) {
+    const codeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        codeWindow.classList.toggle("code-in-view", entry.isIntersecting);
+      });
+    }, { threshold: 0.35 });
+    codeObserver.observe(codeWindow);
+  }
+
+
 })();
