@@ -354,4 +354,25 @@
   }
 
 
+
+  // Add a gentle spotlight that tracks the pointer across content cards.
+  if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".feature-card, .project-card, .credential-card, .education-card, .timeline-body, .language-item").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--card-glow-x", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--card-glow-y", `${event.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+  }
+
+  // Highlight the section currently occupying the visitor's reading area.
+  const focusSections = document.querySelectorAll("main > .section");
+  if ("IntersectionObserver" in window && focusSections.length) {
+    const focusObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.classList.toggle("section-current", entry.isIntersecting));
+    }, { rootMargin: "-18% 0px -58% 0px", threshold: 0 });
+    focusSections.forEach(section => focusObserver.observe(section));
+  }
+
 })();
