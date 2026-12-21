@@ -103,4 +103,48 @@
     revealTargets.forEach(element => revealObserver.observe(element));
   }
 
+
+  // Keep the section navigation in sync with the visitor's position.
+  const sectionLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const observedSections = sectionLinks
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  if ("IntersectionObserver" in window && observedSections.length) {
+    const activeSections = new Map();
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => activeSections.set(entry.target.id, entry.isIntersecting));
+      const visible = observedSections
+        .filter(section => activeSections.get(section.id))
+        .sort((a, b) => Math.abs(a.getBoundingClientRect().top) - Math.abs(b.getBoundingClientRect().top))[0];
+      if (visible) {
+        sectionLinks.forEach(link => {
+          const active = link.getAttribute("href") === `#${visible.id}`;
+          link.classList.toggle("is-active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      }
+    }, { rootMargin: "-22% 0px -62% 0px", threshold: 0 });
+    observedSections.forEach(section => navObserver.observe(section));
+  }
+
+  // Animate the experience timeline line as it enters the viewport.
+  const timeline = document.querySelector(".timeline");
+  if (timeline && !reduceMotion) {
+    let timelineTicking = false;
+    const updateTimeline = () => {
+      const rect = timeline.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (window.innerHeight * .72 - rect.top) / rect.height));
+      timeline.style.setProperty("--timeline-progress", progress);
+      timelineTicking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!timelineTicking) {
+        window.requestAnimationFrame(updateTimeline);
+        timelineTicking = true;
+      }
+    }, { passive: true });
+    updateTimeline();
+  }
+
 })();
