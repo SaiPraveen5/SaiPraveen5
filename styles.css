@@ -720,3 +720,43 @@ main>.section.section-current:before{transform:scaleX(1);opacity:1}
  body:before{animation:none!important}main>.section:before{transition:none!important}
  .nav-social-icon,.btn,.section-kicker{transition:none!important}
 }
+
+
+/* Always-on finishing touches: calm motion, depth and crisp focus states */
+:root{scroll-behavior:smooth;scroll-padding-top:88px}
+::selection{background:rgba(229,9,20,.32);color:#fff}
+:focus-visible{outline:2px solid rgba(255,133,139,.9);outline-offset:4px;border-radius:6px}
+html{scrollbar-color:rgba(229,9,20,.58) #111}
+body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.018),transparent 48%)}
+.section-title.is-visible:after{box-shadow:0 0 18px rgba(229,9,20,.38);animation:title-glow 4.8s ease-in-out infinite}
+@keyframes title-glow{0%,100%{filter:brightness(.9);opacity:.78}50%{filter:brightness(1.35);opacity:1}}
+.feature-card,.project-card,.credential-card,.education-card,.timeline-body,.language-item{
+  transform:translateZ(0);
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s ease,border-color .38s ease
+}
+.feature-card:hover,.project-card:hover,.credential-card:hover,.education-card:hover,.timeline-body:hover,.language-item:hover{
+  transform:translateY(-5px);
+  box-shadow:0 22px 58px rgba(0,0,0,.28),0 0 28px rgba(229,9,20,.075)
+}
+.project-card{background-position:0 0; background-size:100% 100%}
+.project-card:focus-within,.feature-card:focus-within,.credential-card:focus-within,.education-card:focus-within{
+  border-color:rgba(255,133,139,.55);box-shadow:0 0 0 1px rgba(229,9,20,.15),0 18px 48px rgba(0,0,0,.24)
+}
+.skill-list span{position:relative;overflow:hidden}
+.skill-list span:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.10) 48%,transparent 72%);
+  transform:translateX(-130%);transition:transform .7s ease
+}
+.skill-list span:hover:after{transform:translateX(130%)}
+.language-item h3,.feature-card h3,.project-card h3{transition:color .28s ease}
+.language-item:hover h3,.feature-card:hover h3,.project-card:hover h3{color:#ff9298}
+footer .brand{transition:transform .3s ease,filter .3s ease}
+footer .brand:hover{transform:translateY(-3px);filter:drop-shadow(0 0 12px rgba(229,9,20,.45))}
+@media(hover:none){.feature-card:hover,.project-card:hover,.credential-card:hover,.education-card:hover,.timeline-body:hover,.language-item:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  .section-title.is-visible:after{animation:none}
+  .feature-card,.project-card,.credential-card,.education-card,.timeline-body,.language-item,
+  .skill-list span:after,footer .brand{transition:none!important}
+}
