@@ -28,6 +28,7 @@
       <a class="nav-social-icon" href="https://codepen.io/SaiPraveen5" target="_blank" rel="noreferrer" aria-label="CodePen" title="CodePen"><span class="nav-codepen-mark" aria-hidden="true">CP</span></a>
       <a class="nav-social-icon" href="https://x.com/SaiPraveen05" target="_blank" rel="noreferrer" aria-label="X (Twitter)" title="X (Twitter)"><span class="nav-x-mark" aria-hidden="true">𝕏</span></a>
     </div>
+    <button class="command-trigger" id="commandTrigger" type="button" aria-haspopup="dialog" aria-controls="commandPalette" aria-keyshortcuts="Control+K Meta+K"><span class="command-search-icon" aria-hidden="true">⌕</span><span>Quick find</span><kbd>⌘ K</kbd></button>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   </header>
 
@@ -163,6 +164,32 @@
       <form class="contact-form" id="contactForm"><label for="contactName">Your name</label><input id="contactName" name="name" placeholder="Enter your name" required maxlength="100"><label for="contactEmail">Email address</label><input id="contactEmail" name="email" type="email" placeholder="you@example.com" required maxlength="254"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" placeholder="Tell me what you're thinking..." required maxlength="3000" rows="4"></textarea><input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn-red form-submit" type="submit">Send message <span>→</span></button><p class="form-note" id="formStatus" role="status">Contact form will be active after Supabase setup. You can email me directly meanwhile.</p></form></div>
     </section>
   </main>
+  <dialog class="command-dialog" id="commandPalette" aria-labelledby="commandTitle">
+    <div class="command-panel">
+      <div class="command-heading">
+        <div><span class="command-eyebrow">PORTFOLIO NAVIGATION</span><h2 id="commandTitle">Where would you like to go?</h2></div>
+        <button class="command-close" id="commandClose" type="button" aria-label="Close quick navigation">ESC</button>
+      </div>
+      <label class="command-input-wrap"><span aria-hidden="true">⌕</span><input id="commandSearch" type="search" placeholder="Search sections, projects, links..." autocomplete="off" spellcheck="false"></label>
+      <p class="command-group-label">QUICK LINKS</p>
+      <nav class="command-results" id="commandResults" aria-label="Quick navigation">
+        <a href="#home" data-command="Home introduction"><span class="command-result-icon">⌂</span><span>Home <small>Introduction</small></span><kbd>↵</kbd></a>
+        <a href="#about" data-command="About story"><span class="command-result-icon">✳</span><span>About <small>My story</small></span><kbd>↵</kbd></a>
+        <a href="#experience" data-command="Experience career work"><span class="command-result-icon">▤</span><span>Experience <small>Career journey</small></span><kbd>↵</kbd></a>
+        <a href="#education" data-command="Education studies"><span class="command-result-icon">⌑</span><span>Education <small>Academic background</small></span><kbd>↵</kbd></a>
+        <a href="#skills" data-command="Skills technologies toolkit"><span class="command-result-icon">⌘</span><span>Skills & technologies <small>My toolkit</small></span><kbd>↵</kbd></a>
+        <a href="#projects" data-command="Projects portfolio work"><span class="command-result-icon">◈</span><span>Projects <small>Selected work</small></span><kbd>↵</kbd></a>
+        <a href="#certifications" data-command="Certifications credentials"><span class="command-result-icon">◇</span><span>Certifications <small>Learning & recognition</small></span><kbd>↵</kbd></a>
+        <a href="#contact" data-command="Contact connect email"><span class="command-result-icon">✉</span><span>Contact <small>Let's connect</small></span><kbd>↵</kbd></a>
+        <a href="resume.html" data-command="Resume profile"><span class="command-result-icon">▧</span><span>View resume <small>Professional profile</small></span><kbd>↗</kbd></a>
+        <a href="resume.pdf" download data-command="Download CV PDF"><span class="command-result-icon">↓</span><span>Download CV <small>PDF document</small></span><kbd>↓</kbd></a>
+        <a href="https://github.com/SaiPraveen5" target="_blank" rel="noreferrer" data-command="GitHub repositories code"><span class="command-result-icon">GH</span><span>GitHub <small>Repositories</small></span><kbd>↗</kbd></a>
+        <a href="https://codepen.io/SaiPraveen5" target="_blank" rel="noreferrer" data-command="CodePen experiments frontend"><span class="command-result-icon">CP</span><span>CodePen <small>Frontend experiments</small></span><kbd>↗</kbd></a>
+      </nav>
+      <p class="command-empty" id="commandEmpty" hidden>No matching links. Try another search.</p>
+      <div class="command-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>ESC</kbd> to close</span><span>Built for quick access</span></div>
+    </div>
+  </dialog>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></button>
   <footer><a class="brand" href="#home">SP A<span>.</span></a><p>Designed & built by SaiPraveen Arjunan</p><a href="#home">BACK TO TOP ↑</a></footer>
 </body>
