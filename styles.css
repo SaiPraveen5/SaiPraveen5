@@ -1025,3 +1025,9 @@ main > .section:not(.motion-in-view):before,
 .hero:not(.motion-in-view) .hero-network-graphic .network-nodes circle{
   animation-play-state:paused;
 }
+
+
+/* Skills visibility safeguard: keep toolkit content visible independently of scroll reveal observers. */
+#skills .skill-group,
+#skills .skill-list,
+#skills .skill-list span{opacity:1!important;visibility:visible!important}
