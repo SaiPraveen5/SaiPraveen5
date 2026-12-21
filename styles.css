@@ -690,3 +690,33 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;backg
   .hero-art .code-window{rotate:0deg 0deg 0deg;transition:none}
   .hero-art .orbit-one,.hero-art .orbit-two{translate:0 0}
 }
+
+
+/* Refined interaction layer: ambient depth, soft section focus and tactile links */
+body{position:relative;isolation:isolate}
+body:before{
+  content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 16% 28%,rgba(229,9,20,.075),transparent 34%),radial-gradient(ellipse at 82% 62%,rgba(130,95,220,.065),transparent 38%);
+  opacity:.72;transform:translate3d(0,0,0);animation:ambient-drift 26s ease-in-out infinite alternate
+}
+@keyframes ambient-drift{0%{transform:translate3d(-1.5%,-1%,0) scale(1)}100%{transform:translate3d(1.5%,1%,0) scale(1.055)}}
+main>.section{position:relative}
+main>.section:before{
+  content:"";position:absolute;top:0;left:0;width:min(100%,920px);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),rgba(229,9,20,.22),transparent);
+  transform:scaleX(.28);transform-origin:left;opacity:0;
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .8s ease
+}
+main>.section.section-current:before{transform:scaleX(1);opacity:1}
+.nav-social-icon{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s ease,background .25s ease}
+.nav-social-icon:hover{transform:translateY(-4px) rotate(-5deg);border-color:rgba(255,115,122,.55);background:rgba(229,9,20,.12)}
+.btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,background .25s ease}
+.btn:hover{box-shadow:0 12px 32px rgba(229,9,20,.16)}
+.timeline-item:hover .timeline-date{color:#ff858b;transition:color .25s ease}
+.section-kicker{transition:letter-spacing .45s ease,color .45s ease}
+.section-kicker.is-visible{letter-spacing:2.8px;color:#ff858b}
+@media(max-width:650px){body:before{position:absolute;animation:none}.nav-social-icon:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){
+ body:before{animation:none!important}main>.section:before{transition:none!important}
+ .nav-social-icon,.btn,.section-kicker{transition:none!important}
+}
