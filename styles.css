@@ -513,3 +513,62 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;backg
   transform:perspective(900px) translateY(-4px)
     rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
 }
+
+
+/* Professional command palette — native HTML dialog with keyboard navigation */
+.command-trigger{
+  display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;
+  padding:8px 10px;border:1px solid rgba(255,255,255,.13);border-radius:12px;
+  color:#ddd;background:rgba(255,255,255,.045);font:600 11px "DM Sans",sans-serif;
+  cursor:pointer;transition:background .2s,border-color .2s,transform .2s;
+}
+.command-trigger:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+.command-search-icon{font-size:20px;line-height:12px}
+.command-trigger kbd,.command-close,.command-results kbd,.command-footer kbd{
+  border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:3px 6px;
+  color:#aaa;background:rgba(255,255,255,.055);font:600 10px "DM Sans",sans-serif;
+}
+.command-dialog{
+  width:min(560px,calc(100% - 28px));max-width:none;max-height:min(720px,calc(100dvh - 36px));
+  padding:0;border:1px solid rgba(255,255,255,.14);border-radius:22px;
+  color:#fff;background:#111114;box-shadow:0 28px 100px rgba(0,0,0,.65);
+  overflow:hidden;
+}
+.command-dialog[open]{animation:command-pop .2s cubic-bezier(.2,.8,.2,1) both}
+.command-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(9px);animation:command-backdrop .18s ease both}
+@keyframes command-pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes command-backdrop{from{opacity:0}to{opacity:1}}
+.command-panel{padding:22px}
+.command-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
+.command-eyebrow{font-size:9px;letter-spacing:2px;color:#ff737a;font-weight:800}
+.command-heading h2{font:600 clamp(18px,3vw,23px) "Space Grotesk",sans-serif;letter-spacing:-.7px;margin:7px 0 0}
+.command-close{cursor:pointer;padding:6px 9px}
+.command-close:hover{color:#fff;border-color:rgba(255,115,122,.55)}
+.command-input-wrap{display:flex;align-items:center;gap:11px;padding:0 14px;height:52px;
+  border:1px solid rgba(255,255,255,.14);border-radius:13px;background:rgba(255,255,255,.045);color:#aaa}
+.command-input-wrap:focus-within{border-color:rgba(255,115,122,.7);box-shadow:0 0 0 4px rgba(229,9,20,.1)}
+.command-input-wrap>span{font-size:22px}
+.command-input-wrap input{width:100%;border:0;outline:0!important;background:transparent;color:#fff;font:500 13px "DM Sans",sans-serif}
+.command-input-wrap input::placeholder{color:#777}
+.command-group-label{margin:20px 0 8px;color:#777;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.command-results{display:grid;gap:3px;max-height:min(390px,45dvh);overflow:auto;padding-right:3px}
+.command-results a{display:flex;align-items:center;gap:12px;min-height:47px;padding:7px 9px;border-radius:10px;color:#eee;text-decoration:none;font-size:12px;transition:background .15s,color .15s}
+.command-results a:hover,.command-results a:focus-visible,.command-results a.is-current{outline:0;background:rgba(229,9,20,.13);color:#fff}
+.command-result-icon{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.045);font-size:12px;font-weight:800}
+.command-results a>span:nth-child(2){display:flex;flex-direction:column;gap:2px;font-weight:700}
+.command-results small{font-size:10px;font-weight:400;color:#888}
+.command-results kbd{margin-left:auto}
+.command-empty{padding:24px 8px;text-align:center;color:#999;font-size:12px}
+.command-footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid rgba(255,255,255,.08);color:#777;font-size:9px}
+.command-footer kbd{padding:2px 5px}
+@media(max-width:1100px){.command-trigger{padding:8px}.command-trigger>span:nth-child(2){display:none}}
+@media(max-width:650px){
+  .command-dialog{border-radius:18px}
+  .command-panel{padding:17px}
+  .command-results{max-height:52dvh}
+  .command-footer span:last-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .command-dialog[open],.command-dialog::backdrop{animation:none}
+  .command-trigger{transition:none}
+}
