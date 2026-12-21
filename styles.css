@@ -406,3 +406,63 @@ footer>a:last-child:hover{color:#fff}
   .social-links{gap:10px}
   .icon-social-links a{width:43px;height:43px}
 }
+
+
+/* Final motion system — consistent, calm animation from hero to footer */
+@keyframes section-glow-in{
+  0%{opacity:0;filter:blur(5px);transform:translateY(18px)}
+  100%{opacity:1;filter:blur(0);transform:translateY(0)}
+}
+@keyframes kicker-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(229,9,20,0)}
+  50%{box-shadow:0 0 0 5px rgba(229,9,20,.09)}
+}
+@keyframes icon-hover-float{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-4px) rotate(-3deg)}
+}
+@keyframes ambient-drift{
+  0%,100%{background-position:0% 0%,100% 100%}
+  50%{background-position:8% 12%,92% 88%}
+}
+.section-kicker:before{animation:kicker-pulse 3.6s ease-in-out infinite}
+.feature-icon{display:inline-block;transition:transform .35s ease,text-shadow .35s ease}
+.feature-card:hover .feature-icon{transform:translateY(-4px) rotate(-7deg);text-shadow:0 0 20px rgba(229,9,20,.55)}
+.edu-mark{transition:transform .35s ease,box-shadow .35s ease}
+.education-card:hover .edu-mark{transform:rotate(-7deg) scale(1.06);box-shadow:0 0 0 6px rgba(229,9,20,.08),0 8px 24px rgba(0,0,0,.25)}
+.project-art{background-size:140% 140%;transition:background-position .7s ease}
+.project-card:hover .project-art{background-position:100% 0}
+.project-info h3{transition:color .25s ease}
+.project-card:hover .project-info h3{color:#fff}
+.credential-card,.feature-card,.language-item,.project-card,.education-card,.timeline-body{
+  backface-visibility:hidden;transform-style:preserve-3d
+}
+.nav a.is-active{color:#fff;background:rgba(229,9,20,.11)}
+.nav a.is-active:before{content:"";display:inline-block;width:5px;height:5px;margin:0 7px 2px 0;border-radius:50%;background:#ff5963;box-shadow:0 0 10px #e50914}
+.timeline{position:relative}
+.timeline:after{
+  content:"";position:absolute;left:9px;top:4px;bottom:40px;width:2px;
+  border-radius:99px;background:linear-gradient(180deg,#ff5963,#a78bfa);
+  transform:scaleY(var(--timeline-progress,0));transform-origin:top;
+  transition:transform .12s linear;pointer-events:none;z-index:1
+}
+.timeline-item:before{z-index:2}
+.scroll-reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.25,1)}
+.scroll-reveal.is-visible{will-change:auto}
+.section-title.scroll-reveal,.section-kicker.scroll-reveal,.section-intro.scroll-reveal{
+  animation:section-glow-in .7s cubic-bezier(.2,.75,.25,1) both;
+  animation-delay:var(--reveal-delay,0ms)
+}
+.skill-group.scroll-reveal{transition-delay:var(--reveal-delay,0ms)}
+.skill-list span.scroll-reveal{transition-delay:var(--reveal-delay,0ms)}
+footer{position:relative;overflow:hidden}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(229,9,20,.55),rgba(167,139,250,.35),transparent)}
+@media(max-width:650px){
+  .timeline:after{left:9px}
+  .nav a.is-active:before{margin-right:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .section-kicker:before,.feature-icon,.edu-mark{animation:none!important;transition:none!important}
+  .timeline:after{transition:none!important}
+  .scroll-reveal,.scroll-reveal.is-visible{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+}
