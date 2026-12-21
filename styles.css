@@ -574,3 +574,54 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;backg
 }
 
 
+
+
+/* Refined motion layer — restrained, responsive and motion-accessible */
+@keyframes orbit-drift-one{from{transform:rotate(-25deg)}to{transform:rotate(335deg)}}
+@keyframes orbit-drift-two{from{transform:rotate(35deg)}to{transform:rotate(-325deg)}}
+@keyframes code-float{0%,100%{transform:translate3d(0,0,0) rotate(-3deg)}50%{transform:translate3d(0,-9px,0) rotate(-2deg)}}
+@keyframes chip-float-a{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
+@keyframes chip-float-b{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,8px,0)}}
+@keyframes edge-sheen{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes status-blink{50%{opacity:.35;box-shadow:0 0 0 5px rgba(97,196,84,0)}}
+.hero-art .orbit-one{animation:orbit-drift-one 38s linear infinite}
+.hero-art .orbit-two{animation:orbit-drift-two 52s linear infinite}
+.hero-art .code-window{animation:code-float 7s ease-in-out infinite}
+.hero-art .chip-java{animation:chip-float-a 5.2s ease-in-out infinite}
+.hero-art .chip-api{animation:chip-float-b 6.2s ease-in-out infinite}
+.hero-art .chip-db{animation:chip-float-a 5.8s ease-in-out -2s infinite}
+.code-status .pulse{animation:status-blink 2s ease-in-out infinite}
+.code-window:before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;z-index:2;
+  background:linear-gradient(90deg,transparent,#ff737a,rgba(167,139,250,.8),transparent);
+  background-size:200% 100%;animation:edge-sheen 6s linear infinite
+}
+.feature-card,.project-card,.credential-card,.education-card,.timeline-body,.language-item{
+  --card-glow-x:50%;--card-glow-y:50%;position:relative;overflow:hidden
+}
+.feature-card:before,.project-card:before,.credential-card:before,.education-card:before,.timeline-body:before,.language-item:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:radial-gradient(280px circle at var(--card-glow-x) var(--card-glow-y),rgba(255,255,255,.085),transparent 68%);
+  transition:opacity .3s ease
+}
+.feature-card:hover:before,.project-card:hover:before,.credential-card:hover:before,.education-card:hover:before,.timeline-body:hover:before,.language-item:hover:before{opacity:1}
+.feature-card>*,.project-card>*,.credential-card>*,.education-card>*,.timeline-body>*,.language-item>*{position:relative;z-index:1}
+.skill-list span{transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
+.skill-list span:hover{transform:translateY(-3px);border-color:rgba(255,115,122,.65);background:rgba(229,9,20,.1);box-shadow:0 7px 20px rgba(229,9,20,.12)}
+.nav a{position:relative}
+.nav a:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:linear-gradient(90deg,#e50914,#a78bfa);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav a:hover:after,.nav a.is-active:after{transform:scaleX(1)}
+.project-card:hover{box-shadow:0 24px 60px rgba(0,0,0,.34),0 0 0 1px rgba(229,9,20,.12)}
+.hero-greeting .avatar-emoji{display:inline-block;transform-origin:75% 75%;animation:greeting-wave 3.8s ease-in-out 1.2s infinite}
+@keyframes greeting-wave{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(16deg)}90%{transform:rotate(-8deg)}94%{transform:rotate(12deg)}}
+@media(max-width:650px){
+  .hero-art .orbit-one{width:290px;height:205px}
+  .hero-art .orbit-two{width:340px;height:250px}
+  .hero-art .code-window{animation-duration:8s}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .orbit-one,.hero-art .orbit-two,.hero-art .code-window,.hero-art .floating-chip,
+  .code-status .pulse,.code-window:before,.hero-greeting .avatar-emoji{animation:none!important}
+  .feature-card:before,.project-card:before,.credential-card:before,.education-card:before,.timeline-body:before,.language-item:before{display:none}
+  .skill-list span,.nav a:after{transition:none!important}
+}
