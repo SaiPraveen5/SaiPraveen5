@@ -68,6 +68,7 @@
   const toggle = document.getElementById("menuToggle");
   const nav = document.getElementById("nav");
   toggle?.addEventListener("click", () => {
+    if (!nav) return;
     const open = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(open));
   });
@@ -448,4 +449,81 @@
     focusSections.forEach(section => focusObserver.observe(section));
   }
 
+})();
+
+
+/* Defensive enhancements: resilient media, form guidance and connectivity feedback. */
+(() => {
+  "use strict";
+
+  // Keep the mobile menu harmless if markup is changed or partially unavailable.
+  const menuButton = document.getElementById("menuToggle");
+  const menuPanel = document.getElementById("nav");
+  if (menuButton && !menuPanel) {
+    menuButton.disabled = true;
+    menuButton.setAttribute("aria-disabled", "true");
+  }
+
+  // Mark failed images for a quiet CSS fallback instead of repeatedly requesting them.
+  document.querySelectorAll("img").forEach(image => {
+    image.addEventListener("error", () => {
+      image.classList.add("media-unavailable");
+      image.setAttribute("data-load-error", "true");
+    }, { once: true });
+  });
+
+  // Add unobtrusive live character counts to the contact fields.
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.querySelectorAll('input[name="name"],input[name="email"],textarea[name="message"]').forEach(field => {
+      if (field.maxLength < 1 || field.nextElementSibling?.classList.contains("field-count")) return;
+      const counter = document.createElement("small");
+      counter.className = "field-count";
+      counter.setAttribute("aria-live", "polite");
+      const updateCount = () => {
+        const remaining = Math.max(0, field.maxLength - field.value.length);
+        counter.textContent = `${field.value.length} / ${field.maxLength}`;
+        counter.classList.toggle("near-limit", remaining <= Math.ceil(field.maxLength * .1));
+      };
+      field.insertAdjacentElement("afterend", counter);
+      field.addEventListener("input", updateCount, { passive: true });
+      updateCount();
+    });
+
+    const nameField = contactForm.querySelector('[name="name"]');
+    const emailField = contactForm.querySelector('[name="email"]');
+    nameField?.addEventListener("blur", () => { nameField.value = nameField.value.trim().replace(/\\s+/g, " "); });
+    emailField?.addEventListener("blur", () => { emailField.value = emailField.value.trim().toLowerCase(); });
+  }
+
+  // Notify visitors if the browser goes offline; never block portfolio navigation.
+  let connectivityNotice = null;
+  const showConnectivity = message => {
+    if (!connectivityNotice) {
+      connectivityNotice = document.createElement("div");
+      connectivityNotice.className = "portfolio-connectivity";
+      connectivityNotice.setAttribute("role", "status");
+      connectivityNotice.setAttribute("aria-live", "polite");
+      document.body.appendChild(connectivityNotice);
+    }
+    connectivityNotice.textContent = message;
+    connectivityNotice.classList.add("is-visible");
+  };
+  const hideConnectivity = () => connectivityNotice?.classList.remove("is-visible");
+  window.addEventListener("offline", () => showConnectivity("You're offline. Some external links may be unavailable."));
+  window.addEventListener("online", () => {
+    showConnectivity("Connection restored.");
+    window.setTimeout(hideConnectivity, 2600);
+  });
+  if (!navigator.onLine) showConnectivity("You're offline. Some external links may be unavailable.");
+
+  // Ensure the back-to-top control exposes its changing visibility to assistive tech.
+  const topButton = document.getElementById("backToTop");
+  if (topButton) {
+    const syncTopButton = () => {
+      topButton.setAttribute("aria-hidden", window.scrollY > 520 ? "false" : "true");
+    };
+    window.addEventListener("scroll", syncTopButton, { passive: true });
+    syncTopButton();
+  }
 })();
