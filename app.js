@@ -304,6 +304,26 @@
 
 
 
+  // Pointer-reactive depth on the hero illustration, restrained for a polished feel.
+  const interactiveHeroArt = document.querySelector(".hero-art");
+  if (interactiveHeroArt && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    interactiveHeroArt.addEventListener("pointermove", event => {
+      const rect = interactiveHeroArt.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      interactiveHeroArt.style.setProperty("--hero-depth-x", `${(-y * 5).toFixed(2)}deg`);
+      interactiveHeroArt.style.setProperty("--hero-depth-y", `${(x * 7).toFixed(2)}deg`);
+      interactiveHeroArt.style.setProperty("--hero-shift-x", `${(x * 13).toFixed(1)}px`);
+      interactiveHeroArt.style.setProperty("--hero-shift-y", `${(y * 11).toFixed(1)}px`);
+    }, { passive: true });
+    interactiveHeroArt.addEventListener("pointerleave", () => {
+      interactiveHeroArt.style.setProperty("--hero-depth-x", "0deg");
+      interactiveHeroArt.style.setProperty("--hero-depth-y", "0deg");
+      interactiveHeroArt.style.setProperty("--hero-shift-x", "0px");
+      interactiveHeroArt.style.setProperty("--hero-shift-y", "0px");
+    });
+  }
+
   // Add a restrained ambient particle field behind the hero code illustration.
   const heroArt = document.querySelector(".hero-art");
   if (heroArt && !reduceMotion) {
