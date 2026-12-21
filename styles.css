@@ -760,3 +760,49 @@ footer .brand:hover{transform:translateY(-3px);filter:drop-shadow(0 0 12px rgba(
   .feature-card,.project-card,.credential-card,.education-card,.timeline-body,.language-item,
   .skill-list span:after,footer .brand{transition:none!important}
 }
+
+
+/* Signature visual layer: animated network illustration and soft ambient grid */
+.hero{overflow:hidden}
+.hero:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:54px 54px;mask-image:linear-gradient(90deg,transparent 5%,#000 72%,transparent 100%);
+  animation:grid-drift 32s linear infinite
+}
+@keyframes grid-drift{from{background-position:0 0}to{background-position:54px 54px}}
+.hero-network-graphic{
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;
+  opacity:.82;filter:drop-shadow(0 0 12px rgba(229,9,20,.12));pointer-events:none
+}
+.network-lines path{stroke-dasharray:7 10;animation:network-flow 18s linear infinite}
+.network-lines path:nth-child(2){animation-duration:23s;animation-direction:reverse}
+.network-lines path:nth-child(3){animation-duration:28s}
+.network-nodes circle{transform-box:fill-box;transform-origin:center;animation:node-breathe 3.8s ease-in-out infinite}
+.network-nodes circle:nth-child(2n){animation-delay:-1.4s}
+.network-nodes circle:nth-child(3n){animation-delay:-2.5s}
+@keyframes network-flow{to{stroke-dashoffset:-180}}
+@keyframes node-breathe{0%,100%{opacity:.45;transform:scale(.72)}50%{opacity:1;transform:scale(1.22)}}
+.hero-art .code-window{backdrop-filter:blur(14px);background:linear-gradient(145deg,rgba(31,30,34,.94),rgba(13,13,16,.94))}
+.hero-art .floating-chip{backdrop-filter:blur(12px);animation:chip-hover 6.5s ease-in-out infinite}
+.hero-art .chip-api{animation-delay:-2.1s}.hero-art .chip-db{animation-delay:-4s}
+@keyframes chip-hover{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.section:not(.contact-section){isolation:isolate}
+.section:not(.contact-section):after{
+  content:"";position:absolute;z-index:-1;top:12%;right:4%;width:clamp(150px,24vw,310px);aspect-ratio:1;
+  border-radius:50%;pointer-events:none;opacity:.18;
+  background:radial-gradient(circle,rgba(229,9,20,.14),rgba(167,139,250,.055) 42%,transparent 70%);
+  filter:blur(12px);animation:section-aura 15s ease-in-out infinite alternate
+}
+@keyframes section-aura{from{transform:translate3d(0,-8px,0) scale(.92)}to{transform:translate3d(-24px,22px,0) scale(1.08)}}
+.topbar{box-shadow:0 8px 34px rgba(0,0,0,.12)}
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(229,9,20,.38),rgba(167,139,250,.24),transparent);opacity:.75;pointer-events:none}
+.portfolio-progress{box-shadow:0 0 12px rgba(229,9,20,.72)}
+@media(max-width:650px){
+ .hero-network-graphic{opacity:.42;transform:scale(1.08)}
+ .hero:after{background-size:38px 38px}
+ .section:not(.contact-section):after{right:-10%;opacity:.12}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero:after,.network-lines path,.network-nodes circle,.hero-art .floating-chip,.section:not(.contact-section):after{animation:none!important}
+}
