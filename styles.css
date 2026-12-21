@@ -31,9 +31,16 @@
 
 
 /* Top navigation social links */
-.nav-social{display:flex;align-items:center;gap:8px}
-.nav-social .nav-cta{white-space:nowrap}
-@media(max-width:900px){.nav-social{display:none}}
+.nav-social{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.nav-social-icon{width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;color:#e5e5e5;text-decoration:none;border:1px solid #383838;border-radius:50%;background:rgba(255,255,255,.035);transition:color .2s,border-color .2s,background .2s,transform .2s}
+.nav-social-icon:hover{color:#fff;border-color:#a34b50;background:rgba(229,9,20,.13);transform:translateY(-2px)}
+.nav-social-icon .social-lettermark{width:auto;height:auto;font-size:11px}
+.nav-social-icon .github-mark{width:19px;height:19px;font-size:10px}
+.nav-social-icon .linkedin-mark{font-size:17px}
+.nav-social-icon .email-symbol{font-size:15px;line-height:1}
+.nav-codepen-mark{font:800 10px Arial,sans-serif;letter-spacing:-.8px}
+.nav-x-mark{font:700 17px Arial,sans-serif}
+@media(max-width:1100px){.nav-social{display:none}}
 
 /* Compact person emoji greeting in the hero */
 .hero-greeting{display:flex;align-items:center;gap:9px;margin:-18px 0 16px}
