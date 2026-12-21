@@ -1016,3 +1016,12 @@ main > .section:nth-of-type(odd):before{left:42%;animation-delay:-7s}
   }
   .section-title:after,.project-card:after,.feature-card:after,.education-card:after{transition:none!important}
 }
+
+
+/* Keep decorative motion efficient and let project artwork respond to pointer movement. */
+.project-art .project-symbol{translate:var(--art-shift-x,0) var(--art-shift-y,0)}
+main > .section:not(.motion-in-view):before,
+.hero:not(.motion-in-view) .hero-network-graphic .network-lines path,
+.hero:not(.motion-in-view) .hero-network-graphic .network-nodes circle{
+  animation-play-state:paused;
+}
