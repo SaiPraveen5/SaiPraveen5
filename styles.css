@@ -312,3 +312,97 @@ footer .brand{display:inline-flex;align-items:center;justify-content:center;min-
 
 /* X (Twitter) icon in the contact links */
 .contact-x-mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;font:700 20px Arial,sans-serif;line-height:1;color:#fff}
+
+
+/* Portfolio polish — cohesive spacing, depth, readability and keyboard focus */
+:root{
+  --surface-glass:rgba(255,255,255,.045);
+  --surface-border:rgba(255,255,255,.105);
+  --accent-glow:rgba(229,9,20,.16);
+}
+::selection{background:rgba(229,9,20,.38);color:#fff}
+:focus-visible{outline:2px solid #ff737a!important;outline-offset:4px}
+.topbar{box-shadow:0 10px 35px rgba(0,0,0,.18)}
+.brand,.brand-name{transition:opacity .2s ease,transform .2s ease}
+.brand:hover,.brand-name:hover{opacity:.82;transform:translateY(-1px)}
+.nav a{font-weight:600}
+.section{position:relative}
+.section:not(.contact-section):before{
+  content:"";position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.075),transparent);
+}
+.section-kicker{font-size:11px;letter-spacing:2.4px}
+.section h2,.section-title{line-height:1.12;text-wrap:balance}
+.section-intro{line-height:1.85}
+.feature-card,.credential-card,.education-card,.language-item,.timeline-body,.project-card{
+  box-shadow:0 12px 36px rgba(0,0,0,.16);
+}
+.feature-card,.credential-card,.language-item,.timeline-body{
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  border-color:var(--surface-border);
+}
+.feature-card:after,.credential-card:after,.language-item:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.055),transparent 42%);
+}
+.feature-card,.credential-card,.language-item{isolation:isolate}
+.timeline-body{border:1px solid rgba(255,255,255,.085)}
+.timeline-top h3,.education-card h3,.project-info h3{line-height:1.35}
+.company a{color:inherit;text-decoration-color:rgba(229,9,20,.65);text-underline-offset:3px}
+.company a:hover{color:#fff}
+.skill-list span{
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  border-color:rgba(255,255,255,.13);font-weight:600;
+}
+.project-card{border-radius:25px}
+.project-art{min-height:175px}
+.project-info{padding:23px}
+.project-info p,.timeline-body p,.timeline-body li{line-height:1.8}
+.project-info h4{font-size:12px;letter-spacing:.5px;color:#eee;margin:18px 0 8px}
+.project-info ul{padding-left:18px;color:#999;font-size:12px;line-height:1.8}
+.project-source a{color:#fff;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:3px}
+.project-source a:hover{color:#ff9ba0}
+.credential-card{position:relative;overflow:hidden;border-radius:22px}
+.activity-list{display:grid;gap:10px;border:0}
+.activity-item{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);transition:transform .22s,border-color .22s,background .22s}
+.activity-item:hover{transform:translateX(4px);border-color:rgba(229,9,20,.38);background:rgba(255,255,255,.05)}
+.activity-item h3{line-height:1.35}
+.activity-item a{transition:color .2s,border-color .2s}
+.activity-item a:hover{color:#ff858b;border-color:#ff858b}
+.language-item{border-radius:22px}
+.contact-section{background:radial-gradient(ellipse at 12% 82%,rgba(229,9,20,.13),transparent 48%),radial-gradient(ellipse at 90% 15%,rgba(167,139,250,.08),transparent 42%)}
+.contact-form{border:1px solid rgba(255,255,255,.1);background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));box-shadow:0 22px 65px rgba(0,0,0,.25)}
+.contact-form label{font-weight:700;letter-spacing:.3px}
+.contact-form input,.contact-form textarea{
+  border-color:rgba(255,255,255,.14);background:rgba(8,8,10,.55);
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.contact-form input:focus,.contact-form textarea:focus{
+  border-color:rgba(255,115,122,.8);background:rgba(8,8,10,.8);
+  box-shadow:0 0 0 4px rgba(229,9,20,.1);
+}
+.btn{font-weight:700;letter-spacing:.1px}
+.btn-red{background:linear-gradient(110deg,#e50914,#b80d24)}
+.btn-red:hover{box-shadow:0 12px 34px rgba(229,9,20,.3)}
+.btn-ghost{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.22)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.45)}
+.social-links a{transition:transform .2s,border-color .2s,background .2s}
+.social-links a:hover{transform:translateY(-3px);border-color:rgba(229,9,20,.65);background:rgba(229,9,20,.1)}
+footer{background:rgba(0,0,0,.18)}
+footer>a:last-child{transition:color .2s}
+footer>a:last-child:hover{color:#fff}
+@media(max-width:900px){
+  .section:not(.contact-section):before{left:7%;right:7%}
+  .project-card{border-radius:22px}
+}
+@media(max-width:650px){
+  .hero-actions{flex-wrap:wrap;gap:10px}
+  .hero-actions .btn{padding:12px 16px;font-size:12px}
+  .section{padding-top:68px;padding-bottom:68px}
+  .section h2,.section-title{letter-spacing:-1.5px}
+  .feature-card,.credential-card{padding:21px}
+  .project-info{padding:19px}
+  .activity-item:hover{transform:translateY(-2px)}
+  .social-links{gap:10px}
+  .icon-social-links a{width:43px;height:43px}
+}
