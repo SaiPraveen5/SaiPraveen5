@@ -297,3 +297,7 @@ footer .brand{display:inline-flex;align-items:center;justify-content:center;min-
 /* Slightly reduce the hero headline while keeping it prominent */
 .hero .hero-copy>h1{font-size:clamp(44px,5.4vw,70px)!important;letter-spacing:-3.5px!important;line-height:1.1!important}
 @media(max-width:650px){.hero .hero-copy>h1{font-size:47px!important;letter-spacing:-2.8px!important}}
+
+
+/* CodePen shortcut mark, consistent with the social links */
+.social-lettermark.codepen-mark{font-size:11px;letter-spacing:-.7px;font-weight:900;border:1.7px solid currentColor;border-radius:6px;width:22px;height:18px;line-height:1}
