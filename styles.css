@@ -572,3 +572,41 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;backg
   .command-dialog[open],.command-dialog::backdrop{animation:none}
   .command-trigger{transition:none}
 }
+
+
+/* Career snapshot — evidence-led professional highlights */
+.career-snapshot{
+  position:relative;max-width:570px;margin-top:27px;padding:17px 19px 15px;
+  border:1px solid rgba(255,255,255,.12);border-radius:17px;
+  background:linear-gradient(125deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+  box-shadow:0 16px 48px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.055);
+  overflow:hidden;isolation:isolate;
+}
+.career-snapshot:before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;z-index:-1;
+  background:linear-gradient(90deg,transparent,rgba(255,115,122,.8),rgba(167,139,250,.65),transparent);
+}
+.snapshot-heading{display:flex;align-items:center;gap:9px;color:#aaa;font-size:9px;font-weight:800;letter-spacing:2px}
+.snapshot-pulse{width:7px;height:7px;border-radius:50%;background:#65d99a;box-shadow:0 0 12px rgba(101,217,154,.65)}
+.snapshot-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0 13px}
+.snapshot-stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+.snapshot-stat+.snapshot-stat{border-left:1px solid rgba(255,255,255,.1);padding-left:17px}
+.snapshot-stat strong{font:700 clamp(23px,2.6vw,31px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-1.4px;color:#fff}
+.snapshot-stat>span{font-size:10px;color:#929292;line-height:1.4}
+.snapshot-focus{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding-top:11px;border-top:1px solid rgba(255,255,255,.075)}
+.snapshot-focus>span{font-size:8px;letter-spacing:1.3px;color:#777;font-weight:800;margin-right:3px}
+.snapshot-focus b{font-size:9px;font-weight:600;color:#ddd;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:4px 8px}
+.snapshot-focus i{width:3px;height:3px;border-radius:50%;background:#e66b70;opacity:.75}
+.career-snapshot{animation:snapshot-arrive .8s .46s both}
+@keyframes snapshot-arrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.career-snapshot{max-width:100%}}
+@media(max-width:650px){
+  .career-snapshot{margin-top:22px;padding:15px 14px 13px;border-radius:15px}
+  .snapshot-stats{gap:7px;margin:13px 0 11px}
+  .snapshot-stat+.snapshot-stat{padding-left:10px}
+  .snapshot-stat strong{font-size:25px}
+  .snapshot-stat>span{font-size:9px}
+  .snapshot-focus{gap:6px}
+  .snapshot-focus b{font-size:8px;padding:4px 7px}
+}
+@media(prefers-reduced-motion:reduce){.career-snapshot{animation:none}}
