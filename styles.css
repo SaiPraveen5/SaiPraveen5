@@ -625,3 +625,40 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;backg
   .feature-card:before,.project-card:before,.credential-card:before,.education-card:before,.timeline-body:before,.language-item:before{display:none}
   .skill-list span,.nav a:after{transition:none!important}
 }
+
+
+/* Ambient developer-studio atmosphere */
+.hero-particles{position:absolute;inset:4% 2%;z-index:1;overflow:hidden;pointer-events:none}
+.hero-particle{
+  position:absolute;left:var(--particle-x);top:var(--particle-y);
+  width:3px;height:3px;border-radius:50%;opacity:0;
+  background:rgba(255,125,132,.9);
+  box-shadow:0 0 12px 2px rgba(229,9,20,.24);
+  animation:particle-rise var(--particle-duration) ease-in-out var(--particle-delay) infinite
+}
+.hero-particle:nth-child(3n){width:2px;height:2px;background:rgba(190,170,255,.9);box-shadow:0 0 10px rgba(167,139,250,.45)}
+.hero-particle:nth-child(4n){width:4px;height:4px}
+@keyframes particle-rise{
+  0%{opacity:0;transform:translate3d(0,22px,0) scale(.65)}
+  18%{opacity:.65}
+  72%{opacity:.38}
+  100%{opacity:0;transform:translate3d(12px,-52px,0) scale(1.25)}
+}
+.code-window pre{position:relative}
+.code-window pre:after{
+  content:"";display:inline-block;width:7px;height:1.05em;margin-left:3px;
+  vertical-align:-2px;background:#ff737a;opacity:0
+}
+.code-window.code-in-view pre:after{opacity:1;animation:editor-caret 1.05s steps(2,end) infinite}
+@keyframes editor-caret{50%{opacity:0}}
+.code-window.code-in-view{box-shadow:0 30px 100px #000,0 0 72px #e5091420,0 0 0 1px rgba(255,115,122,.08)}
+.timeline-item .timeline-marker,.timeline-item:before{transition:box-shadow .35s ease,transform .35s ease}
+.timeline-item:hover .timeline-marker{transform:scale(1.14);box-shadow:0 0 0 6px rgba(229,9,20,.1),0 0 22px rgba(229,9,20,.32)}
+.feature-icon,.project-symbol,.edu-mark{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+.feature-card:hover .feature-icon,.project-card:hover .project-symbol,.education-card:hover .edu-mark{
+  transform:translateY(-3px) scale(1.08);filter:drop-shadow(0 5px 12px rgba(229,9,20,.22))
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-particles{display:none}
+  .code-window.code-in-view pre:after{animation:none;opacity:0}
+}
