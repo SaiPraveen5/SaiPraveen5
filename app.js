@@ -492,7 +492,7 @@
 
     const nameField = contactForm.querySelector('[name="name"]');
     const emailField = contactForm.querySelector('[name="email"]');
-    nameField?.addEventListener("blur", () => { nameField.value = nameField.value.trim().replace(/\\s+/g, " "); });
+    nameField?.addEventListener("blur", () => { nameField.value = nameField.value.trim().replace(/\s+/g, " "); });
     emailField?.addEventListener("blur", () => { emailField.value = emailField.value.trim().toLowerCase(); });
   }
 
