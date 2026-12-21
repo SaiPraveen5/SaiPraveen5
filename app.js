@@ -146,5 +146,53 @@
     }, { passive: true });
     updateTimeline();
   }
+  // Quick copy action for the portfolio email address.
+  const copyEmailButton = document.querySelector(".copy-email-btn");
+  copyEmailButton?.addEventListener("click", async () => {
+    const email = copyEmailButton.dataset.copyEmail;
+    const label = copyEmailButton.querySelector(".copy-email-label");
+    try {
+      await navigator.clipboard.writeText(email);
+      label.textContent = "Email copied!";
+      copyEmailButton.classList.add("copied");
+    } catch {
+      label.textContent = email;
+    }
+    window.setTimeout(() => {
+      label.textContent = "Copy email";
+      copyEmailButton.classList.remove("copied");
+    }, 2200);
+  });
+
+  // Floating back-to-top control doubles as a compact reading-progress ring.
+  const backToTop = document.getElementById("backToTop");
+  const updateBackToTop = () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+    backToTop?.style.setProperty("--reading-progress", percent);
+    backToTop?.classList.toggle("is-visible", window.scrollY > 520);
+  };
+  backToTop?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+  window.addEventListener("scroll", updateBackToTop, { passive: true });
+  updateBackToTop();
+
+  // Subtle pointer tilt gives desktop cards depth without affecting touch devices.
+  if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".feature-card, .project-card, .credential-card, .education-card").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        card.style.setProperty("--tilt-x", (y * -3).toFixed(2) + "deg");
+        card.style.setProperty("--tilt-y", (x * 3).toFixed(2) + "deg");
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+      });
+    });
+  }
 
 })();
