@@ -195,4 +195,79 @@
     });
   }
 
+
+  // Native command palette: quick navigation with Ctrl/Cmd + K.
+  const commandDialog = document.getElementById("commandPalette");
+  const commandTrigger = document.getElementById("commandTrigger");
+  const commandSearch = document.getElementById("commandSearch");
+  const commandResults = document.getElementById("commandResults");
+  const commandEmpty = document.getElementById("commandEmpty");
+  const commandClose = document.getElementById("commandClose");
+  const commandItems = [...(commandResults?.querySelectorAll("a") || [])];
+  let commandActiveIndex = 0;
+
+  const visibleCommandItems = () => commandItems.filter(item => !item.hidden);
+  const setCommandActive = index => {
+    const visible = visibleCommandItems();
+    if (!visible.length) return;
+    commandActiveIndex = (index + visible.length) % visible.length;
+    visible.forEach((item, i) => {
+      item.classList.toggle("is-current", i === commandActiveIndex);
+      if (i === commandActiveIndex) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    });
+    visible[commandActiveIndex].scrollIntoView({ block: "nearest" });
+  };
+  const filterCommands = () => {
+    const query = commandSearch.value.trim().toLowerCase();
+    commandItems.forEach(item => {
+      item.hidden = !item.dataset.command.toLowerCase().includes(query);
+    });
+    commandEmpty.hidden = visibleCommandItems().length !== 0;
+    commandActiveIndex = 0;
+    setCommandActive(0);
+  };
+  const openCommandPalette = () => {
+    if (!commandDialog || typeof commandDialog.showModal !== "function") return;
+    if (!commandDialog.open) commandDialog.showModal();
+    commandSearch.value = "";
+    filterCommands();
+    requestAnimationFrame(() => commandSearch.focus());
+  };
+  commandTrigger?.addEventListener("click", openCommandPalette);
+  commandClose?.addEventListener("click", () => commandDialog.close());
+  commandSearch?.addEventListener("input", filterCommands);
+  commandSearch?.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      setCommandActive(commandActiveIndex + (event.key === "ArrowDown" ? 1 : -1));
+    } else if (event.key === "Enter") {
+      const selected = visibleCommandItems()[commandActiveIndex];
+      if (selected) {
+        event.preventDefault();
+        selected.click();
+      }
+    }
+  });
+  commandItems.forEach(item => item.addEventListener("click", () => {
+    if (commandDialog.open) commandDialog.close();
+    if (item.target === "_blank") return;
+    if (item.getAttribute("href")?.startsWith("#")) {
+      document.querySelector(item.getAttribute("href"))?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    }
+  }));
+  commandDialog?.addEventListener("click", event => {
+    if (event.target === commandDialog) commandDialog.close();
+  });
+  commandDialog?.addEventListener("close", () => commandTrigger?.focus());
+  document.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      openCommandPalette();
+    }
+  });
+
 })();
