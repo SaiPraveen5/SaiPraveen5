@@ -508,3 +508,8 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;backg
   .back-to-top,.copy-email-btn,.feature-card,.project-card,.credential-card,.education-card{transition:none!important}
   .feature-card,.project-card,.credential-card,.education-card{transform:none!important}
 }
+
+.feature-card:hover,.project-card:hover,.credential-card:hover,.education-card:hover{
+  transform:perspective(900px) translateY(-4px)
+    rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+}
