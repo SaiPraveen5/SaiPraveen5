@@ -942,3 +942,77 @@ img.media-unavailable{
 @media(prefers-reduced-motion:reduce){
   .portfolio-connectivity,.contact-form input,.contact-form textarea{transition:none!important}
 }
+
+
+
+/* Cinematic depth pass: ambient section light, animated card edges and skill motion */
+main > .section{position:relative;isolation:isolate}
+main > .section:before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:min(58vw,720px);height:300px;top:8%;left:50%;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(229,9,20,.075),rgba(126,87,194,.035) 38%,transparent 72%);
+  filter:blur(18px);opacity:.58;animation:section-aurora 16s ease-in-out infinite alternate;
+}
+main > .section:nth-of-type(odd):before{left:42%;animation-delay:-7s}
+@keyframes section-aurora{
+  0%{transform:translate(-54%,-8px) scale(.88);opacity:.35}
+  100%{transform:translate(-44%,18px) scale(1.13);opacity:.72}
+}
+.project-card,.feature-card,.education-card,.credential-card{
+  position:relative;isolation:isolate;
+}
+.project-card:after,.feature-card:after,.education-card:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(125deg,transparent 12%,rgba(255,133,139,.34) 42%,rgba(167,139,250,.25) 58%,transparent 86%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;pointer-events:none;transition:opacity .4s ease;
+}
+.project-card:hover:after,.feature-card:hover:after,
+.education-card:hover:after{opacity:1}
+#skills .skill-group{--skill-glow:rgba(229,9,20,.13)}
+#skills .skill-group:nth-child(2n){--skill-glow:rgba(167,139,250,.13)}
+#skills .skill-group:after{
+  content:"";position:absolute;right:16px;bottom:16px;width:54px;height:54px;
+  border:1px solid rgba(255,255,255,.055);border-radius:50%;
+  box-shadow:0 0 0 9px rgba(255,255,255,.018),0 0 0 18px rgba(255,255,255,.012);
+  pointer-events:none;transition:transform .6s ease,border-color .4s ease;
+}
+#skills .skill-group:hover:after{transform:scale(1.18) rotate(25deg);border-color:var(--skill-glow)}
+#skills .skill-list span{animation:skill-drift 6s ease-in-out infinite}
+#skills .skill-list span:nth-child(3n){animation-delay:-2s}
+#skills .skill-list span:nth-child(4n){animation-delay:-4s}
+@keyframes skill-drift{0%,100%{translate:0 0}50%{translate:0 -2px}}
+.section-title{position:relative;text-wrap:balance}
+.section-title:after{
+  content:"";display:block;width:clamp(34px,5vw,58px);height:2px;margin:13px auto 0;
+  border-radius:4px;background:linear-gradient(90deg,var(--red),#a78bfa);
+  transform-origin:left;transition:width .5s ease,filter .5s ease;
+  filter:drop-shadow(0 0 7px rgba(229,9,20,.32));
+}
+.section-current .section-title:after{width:clamp(58px,8vw,88px);filter:drop-shadow(0 0 11px rgba(229,9,20,.5))}
+.hero-network-graphic .network-lines path{
+  stroke-dasharray:5 10;animation:network-flow 18s linear infinite;
+}
+.hero-network-graphic .network-nodes circle{animation:network-pulse 4.8s ease-in-out infinite}
+.hero-network-graphic .network-nodes circle:nth-child(2n){animation-delay:-1.7s}
+@keyframes network-flow{to{stroke-dashoffset:-180}}
+@keyframes network-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.project-card,.feature-card,.education-card,.credential-card{
+  --pointer-x:50%;--pointer-y:50%;
+}
+.project-card:hover,.feature-card:hover,.education-card:hover,.credential-card:hover{
+  box-shadow:0 22px 55px rgba(0,0,0,.26),0 0 28px rgba(229,9,20,.055);
+}
+@media(max-width:650px){
+  main > .section:before{width:92vw;height:220px;filter:blur(24px)}
+  #skills .skill-list span{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  main > .section:before,.hero-network-graphic .network-lines path,
+  .hero-network-graphic .network-nodes circle,#skills .skill-list span{
+    animation:none!important
+  }
+  .section-title:after,.project-card:after,.feature-card:after,.education-card:after{transition:none!important}
+}
