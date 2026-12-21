@@ -85,7 +85,7 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !reduceMotion) {
     const revealTargets = document.querySelectorAll(
-      "main > .section, .section-heading-row, .feature-card, .timeline-item, .education-card, .project-card, .credential-card, .activity-item, .language-item, .contact-layout > *, .skill-list span"
+      "main > .section, .section-kicker, .section-title, .section-intro, .section-heading-row, .feature-card, .timeline-item, .education-card, .edu-details, .skill-group, .project-card, .project-info, .credential-card, .activity-item, .language-item, .contact-layout > *, .skill-list span"
     );
     revealTargets.forEach((element, index) => {
       element.classList.add("scroll-reveal");
