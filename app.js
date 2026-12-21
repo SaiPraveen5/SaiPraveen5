@@ -527,3 +527,53 @@
     syncTopButton();
   }
 })();
+
+
+
+/* Motion orchestration: stagger skill chips and pause decorative effects off-screen. */
+(() => {
+  "use strict";
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+  const skillGroups = document.querySelectorAll("#skills .skill-group");
+  skillGroups.forEach((group, groupIndex) => {
+    group.querySelectorAll(".skill-list span").forEach((chip, chipIndex) => {
+      chip.style.setProperty("--skill-index", groupIndex * 3 + chipIndex);
+      chip.style.animationDelay = `${(chipIndex % 7) * -0.32}s`;
+    });
+  });
+
+  // Pause ambient animations when a section is far outside the viewport.
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const motionSections = document.querySelectorAll("main > .section, .hero");
+    const motionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle("motion-in-view", entry.isIntersecting);
+      });
+    }, { rootMargin: "160px 0px 160px 0px", threshold: 0 });
+    motionSections.forEach(section => motionObserver.observe(section));
+  }
+
+  // Add a tiny pointer parallax to the project artwork, only for precise pointers.
+  if (!reduceMotion && window.matchMedia?.("(pointer: fine)")?.matches) {
+    document.querySelectorAll(".project-card .project-art").forEach(art => {
+      let frame = 0;
+      art.addEventListener("pointermove", event => {
+        if (frame) return;
+        frame = window.requestAnimationFrame(() => {
+          const rect = art.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / Math.max(rect.width, 1) - .5;
+          const y = (event.clientY - rect.top) / Math.max(rect.height, 1) - .5;
+          art.style.setProperty("--art-shift-x", `${(x * 7).toFixed(1)}px`);
+          art.style.setProperty("--art-shift-y", `${(y * 7).toFixed(1)}px`);
+          frame = 0;
+        });
+      }, { passive: true });
+      art.addEventListener("pointerleave", () => {
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+        art.style.setProperty("--art-shift-x", "0px");
+        art.style.setProperty("--art-shift-y", "0px");
+      });
+    });
+  }
+})();
