@@ -983,7 +983,7 @@
       main.removeAttribute("inert");
       main.classList.add("main-arriving");
       entry.classList.add("entry-leaving");
-    }, 350);
+    }, 500);
     window.setTimeout(() => {
       entry.classList.add("entry-hidden");
       entry.classList.remove("entry-leaving", "is-warping", "is-software-booting");
