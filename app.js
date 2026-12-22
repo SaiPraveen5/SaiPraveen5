@@ -1040,6 +1040,8 @@
     header?.removeAttribute("inert");
     main.removeAttribute("inert");
     stopNetwork();
+    // Consume the one-time resume return flag so a refresh starts at the lobby.
+    window.history.replaceState(null, "", window.location.pathname + window.location.hash);
     document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
   } else {
     enterButton.focus({preventScroll:true});
