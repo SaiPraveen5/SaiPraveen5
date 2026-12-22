@@ -1574,7 +1574,6 @@ body.intro-locked{overflow:hidden}
 .entry-tech-api{right:11%;top:35%;animation-delay:-3.4s}
 .entry-tech-ui{right:16%;bottom:22%;animation-delay:-2.2s}
 @keyframes entry-tag-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}}
-}
 .entry-content{translate:var(--entry-content-x,0px) var(--entry-content-y,0px);transition:translate .35s ease-out}
 .entry-monogram{animation:entry-monogram-float 5s ease-in-out infinite;box-shadow:0 14px 44px rgba(0,0,0,.3),0 0 34px rgba(229,9,20,.12),inset 0 1px rgba(255,255,255,.14)}
 @keyframes entry-monogram-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(2deg)}}
