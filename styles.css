@@ -1755,3 +1755,22 @@ body.intro-locked{overflow:hidden}
   .main-arriving .hero-copy,.main-arriving .hero-art,.main-arriving .scroll-hint{animation:none!important}
   .entry-portal{display:none}
 }
+
+
+/* AI-inspired neural synthesis transition: data nodes converge into a live core before entry. */
+.entry-ai-activation{position:absolute;z-index:6;inset:0;overflow:hidden;pointer-events:none;opacity:0;--ai-x:50%;--ai-y:50%}
+.portfolio-entry.is-ai-activating .entry-ai-activation{opacity:1}
+.entry-ai-activation:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(116,86,220,.055),transparent);transform:translateY(-100%);animation:ai-scan-sweep 1.05s ease-in-out both}
+.entry-ai-core{position:absolute;left:var(--ai-x);top:var(--ai-y);width:76px;height:76px;transform:translate(-50%,-50%) scale(.1);border-radius:50%;border:1px solid rgba(255,255,255,.8);background:radial-gradient(circle,#fff 0 3%,#ff9ca8 8%,rgba(229,9,20,.72) 25%,rgba(125,74,210,.22) 62%,transparent 72%);box-shadow:0 0 25px 8px rgba(229,9,20,.34),0 0 75px 22px rgba(167,139,250,.24);animation:ai-core-awaken .95s cubic-bezier(.16,.78,.18,1) .12s forwards}
+.entry-ai-core:before,.entry-ai-core:after{content:"";position:absolute;inset:-15px;border:1px solid rgba(255,180,194,.85);border-radius:50%;animation:ai-core-ring .9s ease-out .18s both}
+.entry-ai-core:after{inset:-29px;border-color:rgba(167,139,250,.7);animation-delay:.32s}
+.entry-ai-node{position:absolute;left:var(--node-x);top:var(--node-y);width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(255,130,160,.9);animation:ai-node-link .78s cubic-bezier(.18,.72,.22,1) var(--node-delay) forwards}
+.entry-ai-status{position:absolute;left:var(--ai-x);top:calc(var(--ai-y) + 62px);transform:translateX(-50%);white-space:nowrap;color:rgba(255,235,242,.88);font:700 8px "DM Sans",sans-serif;letter-spacing:.24em;text-shadow:0 0 15px rgba(229,9,20,.7);animation:ai-status-pulse .75s ease-in-out infinite alternate}
+@keyframes ai-scan-sweep{to{transform:translateY(100%)}}
+@keyframes ai-core-awaken{0%{transform:translate(-50%,-50%) scale(.1);opacity:0}55%{transform:translate(-50%,-50%) scale(1.35);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:.95}}
+@keyframes ai-core-ring{0%{transform:scale(.35);opacity:0}35%{opacity:1}100%{transform:scale(1.9);opacity:0}}
+@keyframes ai-node-link{0%{opacity:0;transform:translate(0,0) scale(.5)}18%{opacity:1}100%{opacity:0;transform:translate(calc(var(--ai-x) - var(--node-x)),calc(var(--ai-y) - var(--node-y))) scale(0)}}
+@keyframes ai-status-pulse{to{opacity:.42;filter:blur(.3px)}}
+.portfolio-entry.is-ai-activating .entry-content{animation:ai-interface-dim .72s ease both}
+@keyframes ai-interface-dim{0%,35%{filter:brightness(1)}100%{filter:brightness(.35) blur(2px)}}
+@media(prefers-reduced-motion:reduce){.entry-ai-activation,.entry-ai-core,.entry-ai-node,.entry-ai-status{display:none!important;animation:none!important}}
