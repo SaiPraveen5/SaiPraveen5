@@ -1332,3 +1332,39 @@ button:focus-visible,a:focus-visible{
 .toolkit-tags span{padding:5px 9px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.045);color:#ddd;font-size:.7rem}
 @media(max-width:767.98px){.toolkit-showcase{margin-top:20px}.toolkit-card{min-height:0}}
 @media(prefers-reduced-motion:reduce){.toolkit-card{transition:none!important}}
+
+
+/* Interactive motion polish — restrained 3D depth for the technology showcase. */
+.toolkit-card{
+  --tilt-x:0deg;--tilt-y:0deg;--pointer-x:50%;--pointer-y:50%;
+  transform:perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0);
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.toolkit-card:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(260px circle at var(--pointer-x) var(--pointer-y),rgba(255,255,255,.12),transparent 68%);
+  transition:opacity .3s ease;
+}
+.toolkit-card:hover:after{opacity:1}
+.toolkit-card .toolkit-icon,.toolkit-card h3,.toolkit-card p,.toolkit-card .toolkit-tags{
+  transform:translateZ(12px);
+}
+.toolkit-card .toolkit-icon{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.toolkit-card:hover .toolkit-icon{transform:translateZ(24px) rotate(-7deg) scale(1.08);box-shadow:0 8px 26px rgba(229,9,20,.2)}
+.toolkit-card .toolkit-tags span{transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.toolkit-card:hover .toolkit-tags span{border-color:rgba(255,133,139,.25)}
+.toolkit-card:hover .toolkit-tags span:nth-child(odd){transform:translateY(-2px)}
+.toolkit-card:hover .toolkit-tags span:nth-child(even){transform:translateY(2px)}
+.hero-actions .btn,.contact-form .form-submit,.command-trigger,.menu-toggle{
+  transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .25s ease;
+}
+.hero-actions .btn:active,.contact-form .form-submit:active{transform:translateY(1px) scale(.98)}
+@media(max-width:767.98px){
+  .toolkit-card{transform:none!important;will-change:auto}
+  .toolkit-card:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .toolkit-card,.toolkit-card:after,.toolkit-card .toolkit-icon,.toolkit-card .toolkit-tags span,
+  .hero-actions .btn,.contact-form .form-submit,.command-trigger,.menu-toggle{transition:none!important;transform:none!important;will-change:auto!important}
+}
