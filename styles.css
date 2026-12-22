@@ -1222,3 +1222,39 @@ section:before{
  section:before,.hero .hero-network-graphic path,.hero .hero-network path,.hero .hero-network-graphic circle,.hero .hero-network circle,.hero .hero-copy>*{animation:none!important}
  .project-card,.feature-card,.education-card,.credential-card,.project-card .project-art img,.portrait-image-wrap:after{transition:none!important}
 }
+
+
+/* Professional interaction layer: calm reveals, tactile controls and clear focus states. */
+.motion-reveal{
+  opacity:0;
+  transform:translate3d(0,22px,0);
+  transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--reveal-delay,0ms);
+}
+.motion-reveal.is-revealed{opacity:1;transform:translate3d(0,0,0)}
+.activity-item,.language-item,.contact-form{
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease,background-color .35s ease;
+}
+.activity-item:hover,.language-item:hover{
+  transform:translateY(-4px);
+  border-color:rgba(229,9,20,.3);
+  box-shadow:0 16px 36px rgba(0,0,0,.2),0 0 22px rgba(229,9,20,.055);
+}
+.contact-form:focus-within{
+  border-color:rgba(229,9,20,.38);
+  box-shadow:0 18px 50px rgba(0,0,0,.22),0 0 0 1px rgba(229,9,20,.1);
+}
+.contact-form input:focus-visible,.contact-form textarea:focus-visible{
+  outline:2px solid rgba(255,110,118,.72);
+  outline-offset:3px;
+}
+button:focus-visible,a:focus-visible{
+  outline:2px solid rgba(255,110,118,.8);
+  outline-offset:4px;
+}
+.btn{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,background-color .28s ease}
+.btn:active{transform:translateY(1px) scale(.985)}
+@media(prefers-reduced-motion:reduce){
+  .motion-reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .activity-item,.language-item,.contact-form,.btn{transition:none!important}
+}
