@@ -929,13 +929,17 @@
     entry.addEventListener("pointermove",event=>{
       const bounds=entry.getBoundingClientRect();
       pointer.x=event.clientX-bounds.left;pointer.y=event.clientY-bounds.top;
-      entry.style.setProperty("--entry-pointer-x",`${(pointer.x-bounds.width/2)*.035}px`);
-      entry.style.setProperty("--entry-pointer-y",`${(pointer.y-bounds.height/2)*.035}px`);
+      const dx=pointer.x-bounds.width/2,dy=pointer.y-bounds.height/2;
+      entry.style.setProperty("--entry-content-x",`${dx*.018}px`);
+      entry.style.setProperty("--entry-content-y",`${dy*.018}px`);
+      entry.style.setProperty("--entry-orbit-x",`${dx*-.12}px`);
+      entry.style.setProperty("--entry-orbit-y",`${dy*-.12}px`);
+      entry.style.setProperty("--entry-orbit-b-x",`${dx*-.2}px`);
+      entry.style.setProperty("--entry-orbit-b-y",`${dy*-.2}px`);
     },{passive:true});
     entry.addEventListener("pointerleave",()=>{
       pointer.x=-1000;pointer.y=-1000;
-      entry.style.setProperty("--entry-pointer-x","0px");
-      entry.style.setProperty("--entry-pointer-y","0px");
+      ["--entry-content-x","--entry-content-y","--entry-orbit-x","--entry-orbit-y","--entry-orbit-b-x","--entry-orbit-b-y"].forEach(name=>entry.style.setProperty(name,"0px"));
     });
   }
   const enterPortfolio = () => {
