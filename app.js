@@ -635,3 +635,83 @@
     link.addEventListener("blur", () => link.closest(".project-card, .activity-item")?.classList.remove("is-focused"));
   });
 })();
+
+
+/* Discoverability tools: live skill and project search plus accessible project details. */
+(() => {
+  "use strict";
+  const makeSearch = (placeholder, label) => {
+    const wrap = document.createElement("div");
+    wrap.className = "portfolio-filter";
+    const input = document.createElement("input");
+    input.type = "search";
+    input.placeholder = placeholder;
+    input.setAttribute("aria-label", label);
+    input.autocomplete = "off";
+    const status = document.createElement("p");
+    status.className = "portfolio-filter-status";
+    status.setAttribute("aria-live", "polite");
+    wrap.append(input, status);
+    return { wrap, input, status };
+  };
+
+  const skills = document.querySelector("#skills .skills-wrap");
+  if (skills) {
+    const filter = makeSearch("Search skills, tools or technologies…", "Search skills and technologies");
+    skills.parentNode.insertBefore(filter.wrap, skills);
+    const groups = [...skills.querySelectorAll(".skill-group")];
+    const updateSkills = () => {
+      const query = filter.input.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      groups.forEach(group => {
+        const chips = [...group.querySelectorAll("span")];
+        chips.forEach(chip => {
+          const show = !query || chip.textContent.toLocaleLowerCase().includes(query);
+          chip.hidden = !show;
+          if (show) visible += 1;
+        });
+        group.hidden = !chips.some(chip => !chip.hidden);
+      });
+      filter.status.textContent = query ? `${visible} matching skill${visible === 1 ? "" : "s"}` : `${visible} skills across ${groups.length} categories`;
+    };
+    filter.input.addEventListener("input", updateSkills);
+    updateSkills();
+  }
+
+  const projects = document.querySelector("#projects .project-grid");
+  if (projects) {
+    const filter = makeSearch("Find a project by name or technology…", "Search projects by name or technology");
+    projects.parentNode.insertBefore(filter.wrap, projects);
+    const cards = [...projects.querySelectorAll(".project-card")];
+    const updateProjects = () => {
+      const query = filter.input.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const show = !query || card.textContent.toLocaleLowerCase().includes(query);
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      filter.status.textContent = query ? `${visible} of ${cards.length} projects match` : `${cards.length} selected projects`;
+    };
+    filter.input.addEventListener("input", updateProjects);
+    updateProjects();
+
+    cards.forEach(card => {
+      const list = card.querySelector(".project-info ul");
+      if (!list || card.querySelector(".project-details-toggle")) return;
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "project-details-toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "Show project details";
+      list.hidden = true;
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        list.hidden = expanded;
+        toggle.textContent = expanded ? "Show project details" : "Hide project details";
+      });
+      list.insertAdjacentElement("beforebegin", toggle);
+    });
+  }
+})();
