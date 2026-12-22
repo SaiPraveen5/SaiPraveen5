@@ -1311,3 +1311,24 @@ button:focus-visible,a:focus-visible{
 
 .skip-link{position:fixed;left:16px;top:12px;z-index:1000;padding:10px 15px;border-radius:10px;background:#fff;color:#111;font-weight:700;text-decoration:none;transform:translateY(-160%);transition:transform .2s ease}
 .skip-link:focus{transform:translateY(0);outline:3px solid #ff858b;outline-offset:3px}
+
+
+/* Bootstrap-backed toolkit showcase, styled to match the portfolio's dark visual system. */
+.toolkit-showcase{margin:26px 0 34px}
+.toolkit-card{
+ position:relative;overflow:hidden;min-height:260px;padding:24px;
+ border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important;
+ background:linear-gradient(145deg,rgba(31,28,30,.96),rgba(15,15,17,.96))!important;
+ color:var(--text)!important;box-shadow:0 14px 36px rgba(0,0,0,.16);
+ transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.toolkit-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#e50914,#f87171,#a78bfa);opacity:.8}
+.toolkit-card:hover{transform:translateY(-6px);border-color:rgba(255,133,139,.35)!important;box-shadow:0 22px 45px rgba(0,0,0,.25),0 0 24px rgba(229,9,20,.07)}
+.toolkit-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:18px;border-radius:13px;background:rgba(229,9,20,.12);border:1px solid rgba(255,133,139,.22);color:#ff9ca1;font-size:1.25rem}
+.toolkit-overline{color:#ff9ca1;font-size:.65rem;font-weight:700;letter-spacing:1.5px}
+.toolkit-card h3{margin:8px 0 9px;color:#fff;font:600 1.3rem "Space Grotesk",sans-serif}
+.toolkit-card p{margin:0 0 18px;color:#aaa;font-size:.88rem;line-height:1.7}
+.toolkit-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.toolkit-tags span{padding:5px 9px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.045);color:#ddd;font-size:.7rem}
+@media(max-width:767.98px){.toolkit-showcase{margin-top:20px}.toolkit-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.toolkit-card{transition:none!important}}
