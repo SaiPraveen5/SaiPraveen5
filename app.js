@@ -577,3 +577,28 @@
     });
   }
 })();
+
+
+/* Pointer-aware card lighting; RAF throttling keeps the effect smooth and lightweight. */
+(() => {
+  const finePointer = window.matchMedia?.("(pointer: fine)")?.matches;
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  if (!finePointer || reduceMotion) return;
+  document.querySelectorAll(".feature-card,.project-card,.education-card,.credential-card").forEach(card => {
+    let pending = false;
+    card.addEventListener("pointermove", event => {
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--card-glow-x", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--card-glow-y", `${event.clientY - rect.top}px`);
+        pending = false;
+      });
+    }, { passive: true });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--card-glow-x", "50%");
+      card.style.setProperty("--card-glow-y", "50%");
+    }, { passive: true });
+  });
+})();

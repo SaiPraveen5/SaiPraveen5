@@ -1060,3 +1060,61 @@ main > .section:not(.motion-in-view):before,
 @media(max-width:900px){.hero-art.portrait-stage{min-height:410px;margin-top:18px}.portrait-shell{width:min(310px,68vw)}}
 @media(max-width:650px){.hero-art.portrait-stage{min-height:390px}.portrait-shell{width:min(285px,76vw)}.portrait-stage .chip-java{right:1%;top:8%}.portrait-stage .chip-api{right:-1%;bottom:16%}.portrait-stage .chip-db{left:0;bottom:12%}.portrait-orbit-label{left:2%;top:10%}}
 @media(prefers-reduced-motion:reduce){.portrait-stage .art-orbit,.portrait-shell,.portrait-caption-dot,.portrait-caption-spark{animation:none!important;transition:none!important}}
+
+
+/* Showcase refinement: subtle technical grid, pointer light and polished motion cues. */
+.hero{isolation:isolate;overflow:hidden}
+.hero:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 55%,#000 100%);
+  animation:hero-grid-drift 34s linear infinite;
+}
+.hero:before{
+  content:"";position:absolute;inset:-30%;z-index:0;pointer-events:none;
+  background:radial-gradient(420px circle at var(--spot-x,75%) var(--spot-y,42%),rgba(229,9,20,.13),transparent 68%);
+  opacity:.85;transition:opacity .4s ease;
+}
+.hero>*{z-index:1}
+@keyframes hero-grid-drift{to{background-position:54px 54px}}
+.hero-art:after{
+  content:"";position:absolute;z-index:1;width:250px;height:250px;border-radius:50%;
+  border:1px dashed rgba(255,255,255,.11);pointer-events:none;
+  animation:hero-ring-turn 42s linear infinite;
+}
+@keyframes hero-ring-turn{to{transform:rotate(360deg)}}
+.hero-actions .btn{position:relative;overflow:hidden;isolation:isolate}
+.hero-actions .btn:after{
+  content:"";position:absolute;top:-80%;left:-45%;width:34%;height:260%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
+  transform:rotate(22deg) translateX(-180%);transition:transform .7s ease;z-index:-1;
+}
+.hero-actions .btn:hover:after{transform:rotate(22deg) translateX(520%)}
+.feature-card:before,.project-card:before,.education-card:before,.credential-card:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:radial-gradient(280px circle at var(--card-glow-x,50%) var(--card-glow-y,50%),rgba(229,9,20,.12),transparent 70%);
+  transition:opacity .35s ease;
+}
+.feature-card:hover:before,.project-card:hover:before,.education-card:hover:before,.credential-card:hover:before{opacity:1}
+.feature-card>*,.project-card>*,.education-card>*,.credential-card>*{position:relative;z-index:1}
+.timeline-item:before{transition:transform .35s ease,box-shadow .35s ease}
+.timeline-item:hover:before{transform:scale(1.55);box-shadow:0 0 0 6px rgba(229,9,20,.1),0 0 20px rgba(229,9,20,.8)}
+.timeline-body{transition:transform .35s ease}
+.timeline-item:hover .timeline-body{transform:translateX(5px)}
+.portrait-image-wrap:before{
+  content:"";position:absolute;z-index:2;left:-20%;right:-20%;top:-35%;height:18%;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.14),transparent);
+  transform:rotate(-12deg);pointer-events:none;animation:portrait-sheen 7.5s ease-in-out infinite;
+}
+@keyframes portrait-sheen{0%,55%{top:-35%;opacity:0}65%{opacity:.8}100%{top:125%;opacity:0}}
+.section-kicker{display:inline-flex;align-items:center;gap:10px}
+.section-kicker:before{content:"";width:23px;height:1px;background:linear-gradient(90deg,var(--red),#a78bfa);box-shadow:0 0 10px rgba(229,9,20,.5)}
+@media(max-width:650px){
+  .hero:after{background-size:38px 38px;opacity:.13}
+  .hero-art:after{width:190px;height:190px}
+  .timeline-item:hover .timeline-body{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero:after,.hero-art:after,.hero-actions .btn:after,.portrait-image-wrap:before{animation:none!important;transition:none!important}
+}
