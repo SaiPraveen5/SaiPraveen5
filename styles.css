@@ -1368,3 +1368,45 @@ button:focus-visible,a:focus-visible{
   .toolkit-card,.toolkit-card:after,.toolkit-card .toolkit-icon,.toolkit-card .toolkit-tags span,
   .hero-actions .btn,.contact-form .form-submit,.command-trigger,.menu-toggle{transition:none!important;transform:none!important;will-change:auto!important}
 }
+
+
+/* Internships & activities: balanced two-column card layout */
+#activities .activity-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  border:0;
+  align-items:stretch;
+}
+#activities .activity-item{
+  min-width:0;
+  min-height:158px;
+  height:100%;
+  margin:0;
+  padding:22px 24px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:22px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.02));
+  transition:transform .28s ease,border-color .28s ease,background .28s ease,box-shadow .28s ease;
+}
+#activities .activity-item:hover{
+  transform:translateY(-5px);
+  border-color:rgba(229,9,20,.42);
+  background:linear-gradient(145deg,rgba(229,9,20,.09),rgba(255,255,255,.025));
+  box-shadow:0 16px 38px rgba(0,0,0,.22),0 0 24px rgba(229,9,20,.07);
+}
+#activities .activity-item h3{margin:0 0 8px;font-size:17px}
+#activities .activity-item p{line-height:1.65}
+#activities .activity-item a{display:inline-flex;align-items:center;gap:6px;margin-top:auto}
+@media(max-width:650px){
+  #activities .activity-list{grid-template-columns:1fr;gap:12px}
+  #activities .activity-item{min-height:unset;padding:20px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  #activities .activity-item,#activities .activity-item:hover{transition:none;transform:none}
+}
