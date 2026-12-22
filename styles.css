@@ -2043,3 +2043,58 @@ body.intro-locked{overflow:hidden}
   .entry-cinematic-portal:after,.cinematic-code-field,.cinematic-code-field span,
   .cinematic-portal-sparks i,.cinematic-portal-rim:before,.cinematic-portal-rim:after{animation:none!important;opacity:0!important}
 }
+
+
+/* Floating developer holograms: four glass code panels orbit the portal core. */
+.entry-cinematic-portal .cinematic-code-field{
+  position:absolute;inset:0;z-index:3;overflow:hidden;opacity:1;
+  perspective:900px;transform-style:preserve-3d;animation:none;
+}
+.holo-panel{
+  position:absolute;width:clamp(172px,20vw,248px);min-height:108px;padding:10px 12px 8px;
+  border:1px solid rgba(139,185,255,.48);border-radius:10px;
+  color:#dceaff;background:linear-gradient(135deg,rgba(13,27,66,.76),rgba(24,13,57,.58));
+  box-shadow:inset 0 1px 0 rgba(225,240,255,.22),0 0 26px rgba(73,129,255,.18),0 10px 35px rgba(0,0,0,.24);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;transform-style:preserve-3d;will-change:transform,opacity;
+  animation:holo-panel-materialize 1.82s cubic-bezier(.16,.76,.2,1) both;
+}
+.holo-panel:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(159,205,255,.13),transparent 42%,rgba(178,101,255,.1));
+}
+.holo-java{left:8%;top:23%;--holo-tilt:-9deg;--holo-x:-22px;--holo-y:-12px;animation-delay:.08s}
+.holo-api{right:8%;top:25%;--holo-tilt:8deg;--holo-x:22px;--holo-y:-8px;animation-delay:.18s}
+.holo-ai{left:10%;bottom:19%;--holo-tilt:7deg;--holo-x:-18px;--holo-y:16px;animation-delay:.25s}
+.holo-deploy{right:9%;bottom:18%;--holo-tilt:-8deg;--holo-x:20px;--holo-y:14px;animation-delay:.32s}
+.holo-panel-head{display:flex;align-items:center;gap:4px;padding-bottom:7px;border-bottom:1px solid rgba(157,190,255,.2)}
+.holo-panel-head i{width:4px;height:4px;border-radius:50%;background:#7bbaff;box-shadow:0 0 7px #78b9ff}
+.holo-panel-head i:nth-child(2){background:#bd8aff;box-shadow:0 0 7px #bd8aff}
+.holo-panel-head i:nth-child(3){background:#70e7e0;box-shadow:0 0 7px #70e7e0}
+.holo-panel-head b{margin-left:5px;color:#b8d5ff;font:700 7px ui-monospace,monospace;letter-spacing:.16em}
+.holo-code{display:grid;gap:4px;padding:9px 0 7px;font:500 8px/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;color:rgba(218,231,255,.8)}
+.holo-code span{white-space:nowrap}
+.holo-code em{font-style:normal;color:#a78bfa}
+.holo-code span:nth-child(2){color:#8bd8ff}
+.holo-code span:nth-child(3){color:#9de8d5}
+.holo-panel-foot{padding-top:5px;border-top:1px solid rgba(157,190,255,.15);font:600 6px ui-monospace,monospace;letter-spacing:.15em;color:rgba(166,198,255,.55)}
+@keyframes holo-panel-materialize{
+  0%{opacity:0;transform:translate3d(0,0,-90px) rotateY(0) rotateX(0) scale(.72)}
+  24%{opacity:.95}
+  66%{opacity:.9;transform:translate3d(var(--holo-x),var(--holo-y),0) rotateY(var(--holo-tilt)) rotateX(4deg) scale(1)}
+  100%{opacity:0;transform:translate3d(calc(var(--holo-x)*1.5),calc(var(--holo-y)*1.5),25px) rotateY(var(--holo-tilt)) rotateX(4deg) scale(1.04)}
+}
+@media(max-width:650px){
+  .holo-panel{width:clamp(128px,40vw,168px);min-height:88px;padding:7px 8px 6px;border-radius:8px}
+  .holo-java{left:2%;top:25%}
+  .holo-api{right:2%;top:27%}
+  .holo-ai{left:2%;bottom:21%}
+  .holo-deploy{right:2%;bottom:20%}
+  .holo-panel-head{padding-bottom:5px}
+  .holo-panel-head b{font-size:6px;letter-spacing:.1em}
+  .holo-code{font-size:6px;gap:3px;padding:7px 0 5px}
+  .holo-panel-foot{font-size:5px;letter-spacing:.08em}
+}
+@media(prefers-reduced-motion:reduce){
+  .holo-panel{animation:none!important;opacity:0!important;will-change:auto}
+}
