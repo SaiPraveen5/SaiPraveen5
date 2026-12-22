@@ -1935,3 +1935,111 @@ body.intro-locked{overflow:hidden}
   .entry-cinematic-portal{display:none!important}
   .portfolio-entry.is-cinematic-portal .entry-content{animation:none!important}
 }
+
+
+
+/* Preview 1 refinement: neon energy portal with restrained developer-code holograms. */
+.entry-cinematic-portal{
+  background:
+    radial-gradient(circle at var(--portal-x,50%) var(--portal-y,50%),rgba(94,82,255,.2),transparent 22%),
+    radial-gradient(ellipse at 50% 100%,rgba(0,170,255,.1),transparent 55%);
+}
+.entry-cinematic-portal:before{
+  background:radial-gradient(circle,
+    rgba(255,255,255,.99) 0 .8%,rgba(195,221,255,.98) 1.4%,rgba(83,148,255,.94) 3.2%,
+    rgba(121,65,255,.9) 7%,rgba(184,61,255,.68) 13%,rgba(12,18,52,.96) 27%,
+    rgba(5,7,20,.985) 46%,#030611 70%);
+  animation:cinematic-portal-open 2s cubic-bezier(.16,.76,.18,1) both;
+}
+.entry-cinematic-portal:after{
+  content:"";position:absolute;inset:-35%;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(from 0deg at var(--portal-x,50%) var(--portal-y,50%),
+    transparent 0deg 8deg,rgba(76,151,255,.12) 8.2deg 8.55deg,transparent 8.8deg 16deg,
+    rgba(183,87,255,.1) 16.2deg 16.45deg,transparent 16.8deg 24deg);
+  mask-image:radial-gradient(circle at var(--portal-x,50%) var(--portal-y,50%),#000 0 13%,transparent 53%);
+  animation:cinematic-tunnel-turn 2s ease-out both;
+}
+.cinematic-portal-rim{
+  border-color:rgba(196,222,255,.95);
+  box-shadow:0 0 14px 3px rgba(104,172,255,.7),0 0 38px 10px rgba(91,82,255,.65),
+    0 0 94px 28px rgba(190,76,255,.42),inset 0 0 34px rgba(170,210,255,.28);
+}
+.cinematic-portal-rim:before{
+  border-color:rgba(101,185,255,.9);
+  box-shadow:0 0 26px rgba(53,130,255,.45);
+  animation:cinematic-orbit-spin 1.65s linear both;
+}
+.cinematic-portal-rim:after{
+  border-color:rgba(211,132,255,.84);
+  animation:cinematic-orbit-counter 1.8s linear both;
+}
+.cinematic-portal-core{
+  background:radial-gradient(circle,#fff 0 4%,rgba(196,224,255,.98) 11%,rgba(93,130,255,.78) 31%,rgba(174,76,255,.24) 65%,transparent 74%);
+  box-shadow:0 0 38px 13px rgba(91,151,255,.42),0 0 100px 28px rgba(164,81,255,.34);
+}
+.cinematic-portal-scan{
+  background:linear-gradient(180deg,transparent 40%,rgba(100,175,255,.07) 47%,rgba(210,226,255,.3) 50%,rgba(173,112,255,.12) 53%,transparent 60%);
+}
+.cinematic-portal-label{
+  color:rgba(226,236,255,.94);
+  text-shadow:0 0 18px rgba(96,144,255,.9),0 0 34px rgba(180,83,255,.55);
+}
+.cinematic-code-field{position:absolute;inset:0;overflow:hidden;opacity:0;animation:cinematic-code-appear 1.45s .12s ease-out both}
+.cinematic-code-field span{
+  position:absolute;padding:7px 10px;border:1px solid rgba(125,169,255,.26);border-radius:7px;
+  background:rgba(7,13,35,.48);color:rgba(180,206,255,.78);
+  font:700 8px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;
+  box-shadow:0 0 22px rgba(75,117,255,.12);backdrop-filter:blur(5px);
+  animation:cinematic-code-drift 1.65s ease-in-out both;
+}
+.cinematic-code-field span:nth-child(1){left:12%;top:27%;--code-dx:-22px;--code-dy:-34px}
+.cinematic-code-field span:nth-child(2){right:12%;top:30%;--code-dx:24px;--code-dy:-26px;animation-delay:.06s}
+.cinematic-code-field span:nth-child(3){left:9%;top:65%;--code-dx:-26px;--code-dy:22px;animation-delay:.1s}
+.cinematic-code-field span:nth-child(4){right:10%;top:66%;--code-dx:28px;--code-dy:20px;animation-delay:.14s}
+.cinematic-code-field span:nth-child(5){left:26%;top:14%;--code-dx:-10px;--code-dy:-30px;animation-delay:.04s}
+.cinematic-code-field span:nth-child(6){right:25%;top:14%;--code-dx:12px;--code-dy:-30px;animation-delay:.12s}
+.cinematic-portal-sparks{position:absolute;left:var(--portal-x,50%);top:var(--portal-y,50%);width:1px;height:1px}
+.cinematic-portal-sparks i{
+  position:absolute;width:4px;height:4px;border-radius:50%;background:#e9f5ff;
+  box-shadow:0 0 10px 3px rgba(110,171,255,.85),0 0 22px 5px rgba(187,93,255,.45);
+  animation:cinematic-spark-fly 1.15s cubic-bezier(.12,.72,.2,1) .08s both;
+}
+.cinematic-portal-sparks i:nth-child(1){--spark-x:-30vw;--spark-y:-24vh}
+.cinematic-portal-sparks i:nth-child(2){--spark-x:28vw;--spark-y:-29vh;animation-delay:.12s}
+.cinematic-portal-sparks i:nth-child(3){--spark-x:-35vw;--spark-y:19vh;animation-delay:.04s}
+.cinematic-portal-sparks i:nth-child(4){--spark-x:34vw;--spark-y:22vh;animation-delay:.16s}
+.cinematic-portal-sparks i:nth-child(5){--spark-x:-12vw;--spark-y:35vh;animation-delay:.1s}
+.cinematic-portal-sparks i:nth-child(6){--spark-x:13vw;--spark-y:-37vh;animation-delay:.2s}
+.cinematic-portal-sparks i:nth-child(7){--spark-x:42vw;--spark-y:-5vh;animation-delay:.08s}
+.cinematic-portal-sparks i:nth-child(8){--spark-x:-43vw;--spark-y:2vh;animation-delay:.18s}
+@keyframes cinematic-tunnel-turn{
+  0%{opacity:0;transform:rotate(-22deg) scale(.72)}
+  25%{opacity:.8}
+  100%{opacity:0;transform:rotate(18deg) scale(1.16)}
+}
+@keyframes cinematic-orbit-spin{to{transform:rotate(150deg) scale(1.05)}}
+@keyframes cinematic-orbit-counter{to{transform:rotate(-125deg) scale(1.08)}}
+@keyframes cinematic-code-appear{0%{opacity:0}22%{opacity:.95}72%{opacity:.7}100%{opacity:0}}
+@keyframes cinematic-code-drift{
+  0%{opacity:0;transform:translate3d(0,0,0) scale(.8)}
+  22%{opacity:1}
+  100%{opacity:0;transform:translate3d(var(--code-dx),var(--code-dy),0) scale(.92)}
+}
+@keyframes cinematic-spark-fly{
+  0%{opacity:0;transform:translate3d(0,0,0) scale(.4)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate3d(var(--spark-x),var(--spark-y),0) scale(0)}
+}
+@media(max-width:600px){
+  .cinematic-code-field span{font-size:6px;padding:5px 6px;letter-spacing:.06em}
+  .cinematic-code-field span:nth-child(1){left:4%;top:25%}
+  .cinematic-code-field span:nth-child(2){right:4%;top:28%}
+  .cinematic-code-field span:nth-child(3){left:3%;top:69%}
+  .cinematic-code-field span:nth-child(4){right:3%;top:70%}
+  .cinematic-code-field span:nth-child(5){left:17%;top:12%}
+  .cinematic-code-field span:nth-child(6){right:16%;top:12%}
+}
+@media(prefers-reduced-motion:reduce){
+  .entry-cinematic-portal:after,.cinematic-code-field,.cinematic-code-field span,
+  .cinematic-portal-sparks i,.cinematic-portal-rim:before,.cinematic-portal-rim:after{animation:none!important;opacity:0!important}
+}
