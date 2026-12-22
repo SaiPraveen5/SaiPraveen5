@@ -859,6 +859,7 @@
   if (!entry || !enterButton || !main) return;
 
   let transitionTimer = 0;
+  let cleanupTimer = 0;
   const canvas = document.getElementById("entryNetwork");
   const ctx = canvas?.getContext("2d");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -962,41 +963,49 @@
       return;
     }
 
-    // Lightweight software-startup transition: brief boot overlay, no particle simulation.
+    // Cinematic software portal: the lobby opens through a luminous gateway.
+    window.clearTimeout(cleanupTimer);
     const entryBounds = entry.getBoundingClientRect();
     const buttonBounds = enterButton.getBoundingClientRect();
     const originX = buttonBounds.left + buttonBounds.width / 2 - entryBounds.left;
     const originY = buttonBounds.top + buttonBounds.height / 2 - entryBounds.top;
     entry.style.setProperty("--portal-x", originX + "px");
     entry.style.setProperty("--portal-y", originY + "px");
-    const bootOverlay = document.createElement("div");
-    bootOverlay.className = "entry-software-boot";
-    bootOverlay.setAttribute("aria-hidden", "true");
-    bootOverlay.innerHTML = '<div class="boot-console"><span class="boot-label">SYSTEM INITIALIZATION</span><strong>BUILDING YOUR EXPERIENCE<span class="boot-cursor"></span></strong><div class="boot-progress"><i></i></div><span class="boot-meta">CORE MODULES&nbsp; · &nbsp;INTERFACE&nbsp; · &nbsp;READY</span></div>';
-    entry.appendChild(bootOverlay);
-    entry.classList.add("is-software-booting");
-    entry.classList.add("is-warping");
-    // Let the software boot sequence remain visible before revealing the homepage.
+
+    const portal = document.createElement("div");
+    portal.className = "entry-cinematic-portal";
+    portal.setAttribute("aria-hidden", "true");
+    portal.innerHTML = '<div class="cinematic-portal-rim"></div><div class="cinematic-portal-core"></div><div class="cinematic-portal-scan"></div><span class="cinematic-portal-label">ESTABLISHING CONNECTION</span>';
+    entry.appendChild(portal);
+    entry.classList.add("is-cinematic-portal", "is-warping");
+    enterButton.setAttribute("aria-busy", "true");
+
+    // Reveal the homepage as the portal reaches full scale; finish the full handoff at 2 seconds.
     transitionTimer = window.setTimeout(() => {
       document.body.classList.remove("intro-locked");
       header?.removeAttribute("inert");
       main.removeAttribute("inert");
       main.classList.add("main-arriving");
       entry.classList.add("entry-leaving");
-    }, 1000);
-    window.setTimeout(() => {
+    }, 1180);
+
+    cleanupTimer = window.setTimeout(() => {
       entry.classList.add("entry-hidden");
-      entry.classList.remove("entry-leaving", "is-warping", "is-software-booting");
+      entry.classList.remove("entry-leaving", "is-warping", "is-cinematic-portal");
       enterButton.classList.remove("is-entering");
-      bootOverlay.remove();
+      enterButton.removeAttribute("aria-busy");
+      portal.remove();
       main.classList.remove("main-arriving");
       document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
-    }, 1350);
+    }, 2000);
   };
 
   const returnToLobby = () => {
     window.clearTimeout(transitionTimer);
-    entry.classList.remove("entry-hidden", "entry-leaving");
+    window.clearTimeout(cleanupTimer);
+    entry.querySelector(".entry-cinematic-portal")?.remove();
+    entry.classList.remove("is-cinematic-portal", "is-warping", "entry-hidden", "entry-leaving");
+    enterButton.removeAttribute("aria-busy");
     enterButton.classList.remove("is-entering");
     resizeNetwork();
     startNetwork();
