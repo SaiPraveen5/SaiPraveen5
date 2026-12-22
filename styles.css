@@ -1796,3 +1796,30 @@ body.intro-locked{overflow:hidden}
 @keyframes boot-content-dim{to{opacity:.12;transform:scale(.985)}}
 @media(max-width:600px){.entry-software-boot{top:calc(50% + 104px)}}
 @media(prefers-reduced-motion:reduce){.entry-software-boot,.boot-cursor,.boot-progress i{animation:none!important}.entry-portal{display:none}.portfolio-entry.is-software-booting .entry-content{animation:none!important}}
+
+
+/* Slower, clearly visible software boot sequence before homepage handoff. */
+.portfolio-entry.is-warping .entry-portal{
+  animation:software-portal-fade 1.12s .28s ease-in-out forwards!important;
+}
+.portfolio-entry.is-software-booting .entry-software-boot{
+  animation:boot-console-in .62s .38s cubic-bezier(.2,.72,.2,1) forwards;
+}
+.boot-progress i{
+  animation:boot-progress-fill 1.05s .48s cubic-bezier(.22,.7,.2,1) forwards;
+}
+.portfolio-entry.is-software-booting .entry-content{
+  animation:boot-content-dim .72s .72s ease-in-out forwards;
+}
+@keyframes boot-content-dim{
+  0%{opacity:1;transform:scale(1)}
+  100%{opacity:.08;transform:scale(.985)}
+}
+.main-arriving .hero-copy{animation:homepage-reveal 1.05s cubic-bezier(.16,.78,.18,1) both}
+.main-arriving .hero-art{animation:homepage-reveal 1.15s .12s cubic-bezier(.16,.78,.18,1) both}
+.main-arriving .scroll-hint{animation:homepage-reveal .8s .42s ease both}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-entry.is-software-booting .entry-content,
+  .portfolio-entry.is-software-booting .entry-software-boot,
+  .portfolio-entry.is-warping .entry-portal{animation:none!important}
+}
