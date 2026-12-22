@@ -871,31 +871,49 @@
 })();
 
 
-/* Full-screen portfolio welcome gate: one click opens the site, no credentials required. */
+/* Reusable portfolio lobby: enter the site, or return to the welcome screen anytime. */
 (() => {
   "use strict";
   const entry = document.getElementById("portfolioEntry");
-  const button = document.getElementById("enterPortfolio");
+  const enterButton = document.getElementById("enterPortfolio");
+  const returnButton = document.getElementById("lobbyReturn");
   const header = document.querySelector(".topbar");
   const main = document.getElementById("main-content");
-  if (!entry || !button || !main) return;
-  const openPortfolio = () => {
+  if (!entry || !enterButton || !main) return;
+
+  let transitionTimer = 0;
+  const enterPortfolio = () => {
     if (entry.classList.contains("entry-leaving")) return;
+    window.clearTimeout(transitionTimer);
+    entry.classList.remove("entry-hidden");
     entry.classList.add("entry-leaving");
     document.body.classList.remove("intro-locked");
     header?.removeAttribute("inert");
     main.removeAttribute("inert");
-    window.setTimeout(() => {
-      entry.remove();
+    transitionTimer = window.setTimeout(() => {
+      entry.classList.add("entry-hidden");
+      entry.classList.remove("entry-leaving");
       document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
-    }, 780);
+    }, 740);
   };
-  button.addEventListener("click", openPortfolio);
+
+  const returnToLobby = () => {
+    window.clearTimeout(transitionTimer);
+    entry.classList.remove("entry-hidden", "entry-leaving");
+    document.body.classList.add("intro-locked");
+    header?.setAttribute("inert", "");
+    main.setAttribute("inert", "");
+    window.scrollTo({top:0, behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? "auto" : "smooth"});
+    window.setTimeout(() => enterButton.focus({preventScroll:true}), 80);
+  };
+
+  enterButton.addEventListener("click", enterPortfolio);
+  returnButton?.addEventListener("click", returnToLobby);
   entry.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       event.preventDefault();
-      openPortfolio();
+      enterPortfolio();
     }
   });
-  button.focus({preventScroll:true});
+  enterButton.focus({preventScroll:true});
 })();
