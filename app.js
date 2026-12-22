@@ -1053,6 +1053,21 @@
     window.history.replaceState(null, "", window.location.pathname + window.location.hash);
     document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
   } else {
+    // A normal visit or refresh must always start at the welcome lobby.
+    // Clear stale transition classes left by browser back/forward cache restores
+    // or an interrupted animation, then lock the portfolio behind the lobby.
+    entry.classList.remove(
+      "entry-hidden",
+      "entry-leaving",
+      "is-warping",
+      "is-cinematic-portal"
+    );
+    entry.querySelector(".entry-cinematic-portal")?.remove();
+    enterButton.classList.remove("is-entering");
+    enterButton.removeAttribute("aria-busy");
+    document.body.classList.add("intro-locked");
+    header?.setAttribute("inert", "");
+    main.setAttribute("inert", "");
     enterButton.focus({preventScroll:true});
   }
 })();
