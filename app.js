@@ -658,6 +658,8 @@
   const skills = document.querySelector("#skills .skills-wrap");
   if (skills) {
     const filter = makeSearch("Search skills, tools or technologies…", "Search skills and technologies");
+    filter.wrap.classList.add("skill-filter");
+    filter.status.remove();
     skills.parentNode.insertBefore(filter.wrap, skills);
     const groups = [...skills.querySelectorAll(".skill-group")];
     const updateSkills = () => {
@@ -672,7 +674,7 @@
         });
         group.hidden = !chips.some(chip => !chip.hidden);
       });
-      filter.status.textContent = query ? `${visible} matching skill${visible === 1 ? "" : "s"}` : `${visible} skills across ${groups.length} categories`;
+
     };
     filter.input.addEventListener("input", updateSkills);
     updateSkills();
