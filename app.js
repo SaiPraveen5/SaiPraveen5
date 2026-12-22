@@ -983,7 +983,7 @@
       main.removeAttribute("inert");
       main.classList.add("main-arriving");
       entry.classList.add("entry-leaving");
-    }, 1480);
+    }, 350);
     window.setTimeout(() => {
       entry.classList.add("entry-hidden");
       entry.classList.remove("entry-leaving", "is-warping", "is-software-booting");
@@ -991,7 +991,7 @@
       bootOverlay.remove();
       main.classList.remove("main-arriving");
       document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
-    }, 2380);
+    }, 1350);
   };
 
   const returnToLobby = () => {
