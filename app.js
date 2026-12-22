@@ -976,14 +976,14 @@
     entry.appendChild(bootOverlay);
     entry.classList.add("is-software-booting");
     entry.classList.add("is-warping");
-    // Unlock the homepage during the short boot-to-interface handoff.
+    // Let the software boot sequence remain visible before revealing the homepage.
     transitionTimer = window.setTimeout(() => {
       document.body.classList.remove("intro-locked");
       header?.removeAttribute("inert");
       main.removeAttribute("inert");
       main.classList.add("main-arriving");
       entry.classList.add("entry-leaving");
-    }, 240);
+    }, 1480);
     window.setTimeout(() => {
       entry.classList.add("entry-hidden");
       entry.classList.remove("entry-leaving", "is-warping", "is-software-booting");
@@ -991,7 +991,7 @@
       bootOverlay.remove();
       main.classList.remove("main-arriving");
       document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
-    }, 1320);
+    }, 2380);
   };
 
   const returnToLobby = () => {
