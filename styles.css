@@ -1553,6 +1553,7 @@ body.intro-locked{overflow:hidden}
 .lobby-return.lobby-footer-link{
   margin:0;padding:6px 10px;border-color:rgba(255,255,255,.10);
   background:transparent;color:#85818a;font-size:8px;letter-spacing:.1em;
+}
 .lobby-return.lobby-footer-link>span:first-child{font-size:14px;color:#a96a70}
 .lobby-return.lobby-footer-link:hover{color:#eee;border-color:rgba(229,9,20,.35);background:rgba(229,9,20,.06);transform:translateY(-1px)}
 .footer-actions{display:flex;align-items:center;gap:18px}
