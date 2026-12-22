@@ -238,20 +238,6 @@
     }, 2200);
   });
 
-  // Floating back-to-top control doubles as a compact reading-progress ring.
-  const backToTop = document.getElementById("backToTop");
-  const updateBackToTop = () => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-    backToTop?.style.setProperty("--reading-progress", percent);
-    backToTop?.classList.toggle("is-visible", window.scrollY > 520);
-  };
-  backToTop?.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-  });
-  window.addEventListener("scroll", updateBackToTop, { passive: true });
-  updateBackToTop();
-
   // Subtle pointer tilt gives desktop cards depth without affecting touch devices.
   if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
     document.querySelectorAll(".feature-card, .project-card, .credential-card, .education-card").forEach(card => {
@@ -517,15 +503,6 @@
   });
   if (!navigator.onLine) showConnectivity("You're offline. Some external links may be unavailable.");
 
-  // Ensure the back-to-top control exposes its changing visibility to assistive tech.
-  const topButton = document.getElementById("backToTop");
-  if (topButton) {
-    const syncTopButton = () => {
-      topButton.setAttribute("aria-hidden", window.scrollY > 520 ? "false" : "true");
-    };
-    window.addEventListener("scroll", syncTopButton, { passive: true });
-    syncTopButton();
-  }
 })();
 
 
