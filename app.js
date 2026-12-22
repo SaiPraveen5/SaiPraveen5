@@ -859,9 +859,90 @@
   if (!entry || !enterButton || !main) return;
 
   let transitionTimer = 0;
+  const canvas = document.getElementById("entryNetwork");
+  const ctx = canvas?.getContext("2d");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let networkFrame = 0;
+  let networkWidth = 0;
+  let networkHeight = 0;
+  let particles = [];
+  const pointer = { x: -1000, y: -1000 };
+
+  const resizeNetwork = () => {
+    if (!canvas || !ctx) return;
+    const bounds = entry.getBoundingClientRect();
+    networkWidth = bounds.width;
+    networkHeight = bounds.height;
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(networkWidth * ratio);
+    canvas.height = Math.round(networkHeight * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = Math.min(76, Math.max(28, Math.round(networkWidth * networkHeight / 19000)));
+    particles = Array.from({length:count}, () => ({
+      x:Math.random()*networkWidth, y:Math.random()*networkHeight,
+      vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22,
+      radius:Math.random()*1.5+.5
+    }));
+    drawNetwork();
+  };
+
+  const drawNetwork = () => {
+    if (!ctx || !canvas) return;
+    ctx.clearRect(0,0,networkWidth,networkHeight);
+    for (let i=0;i<particles.length;i++) {
+      const p=particles[i];
+      if (!reducedMotion) {
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>networkWidth)p.vx*=-1;
+        if(p.y<0||p.y>networkHeight)p.vy*=-1;
+      }
+      const dx=p.x-pointer.x,dy=p.y-pointer.y;
+      const distance=Math.hypot(dx,dy);
+      if(distance<150&&!reducedMotion){p.x+=dx/distance*-.12;p.y+=dy/distance*-.12;}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+      ctx.fillStyle="rgba(255,190,198,.62)";ctx.fill();
+      for(let k=i+1;k<particles.length;k++){
+        const q=particles[k],gap=Math.hypot(p.x-q.x,p.y-q.y);
+        if(gap<138){
+          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle=`rgba(196,133,160,${(1-gap/138)*.16})`;
+          ctx.lineWidth=.7;ctx.stroke();
+        }
+      }
+    }
+    if(!reducedMotion&&!entry.classList.contains("entry-hidden")&&!entry.classList.contains("entry-leaving")){
+      networkFrame=window.requestAnimationFrame(drawNetwork);
+    }
+  };
+
+  const startNetwork = () => {
+    if(!ctx||reducedMotion||networkFrame)return;
+    networkFrame=window.requestAnimationFrame(drawNetwork);
+  };
+  const stopNetwork = () => {
+    if(networkFrame){window.cancelAnimationFrame(networkFrame);networkFrame=0;}
+  };
+  if(canvas&&ctx){
+    resizeNetwork();
+    if(!reducedMotion)startNetwork();
+    window.addEventListener("resize",resizeNetwork,{passive:true});
+    entry.addEventListener("pointermove",event=>{
+      const bounds=entry.getBoundingClientRect();
+      pointer.x=event.clientX-bounds.left;pointer.y=event.clientY-bounds.top;
+      entry.style.setProperty("--entry-pointer-x",`${(pointer.x-bounds.width/2)*.035}px`);
+      entry.style.setProperty("--entry-pointer-y",`${(pointer.y-bounds.height/2)*.035}px`);
+    },{passive:true});
+    entry.addEventListener("pointerleave",()=>{
+      pointer.x=-1000;pointer.y=-1000;
+      entry.style.setProperty("--entry-pointer-x","0px");
+      entry.style.setProperty("--entry-pointer-y","0px");
+    });
+  }
   const enterPortfolio = () => {
     if (entry.classList.contains("entry-leaving")) return;
     window.clearTimeout(transitionTimer);
+    enterButton.classList.add("is-entering");
+    stopNetwork();
     entry.classList.remove("entry-hidden");
     entry.classList.add("entry-leaving");
     document.body.classList.remove("intro-locked");
@@ -870,6 +951,7 @@
     transitionTimer = window.setTimeout(() => {
       entry.classList.add("entry-hidden");
       entry.classList.remove("entry-leaving");
+      enterButton.classList.remove("is-entering");
       document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
     }, 740);
   };
@@ -877,6 +959,9 @@
   const returnToLobby = () => {
     window.clearTimeout(transitionTimer);
     entry.classList.remove("entry-hidden", "entry-leaving");
+    enterButton.classList.remove("is-entering");
+    resizeNetwork();
+    startNetwork();
     document.body.classList.add("intro-locked");
     header?.setAttribute("inert", "");
     main.setAttribute("inert", "");
