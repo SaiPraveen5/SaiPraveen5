@@ -1540,3 +1540,26 @@ body.intro-locked{overflow:hidden}
 .entry-button:focus-visible{outline:3px solid #fff;outline-offset:5px}
 @media(max-width:600px){.portfolio-entry{padding:22px}.entry-content h1{font-size:clamp(48px,13vw,72px)}.entry-monogram{margin-bottom:26px}.entry-role{font-size:10px;letter-spacing:.11em}.entry-description{font-size:14px}.entry-footer{flex-direction:column;align-items:center;margin-top:55px;font-size:8px}.entry-ring{width:110vw}}
 @media(prefers-reduced-motion:reduce){.entry-grid,.entry-glow,.entry-live-dot,.entry-ring-two,.entry-content{animation:none!important}.entry-button,.portfolio-entry{transition:none!important}}
+
+
+/* Persistent route back to the portfolio welcome lobby. */
+.lobby-return{
+  display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
+  margin-left:14px;padding:8px 12px;border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;background:rgba(255,255,255,.045);color:#d8d2d5;
+  font:700 9px "DM Sans",sans-serif;letter-spacing:.13em;cursor:pointer;
+  transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease;
+}
+.lobby-return>span:first-child{font-size:16px;color:#ff626a;line-height:1}
+.lobby-return:hover{color:#fff;background:rgba(229,9,20,.12);border-color:rgba(229,9,20,.48);transform:translateY(-2px)}
+.lobby-return:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.portfolio-entry.entry-hidden{display:none}
+@media(max-width:1100px){
+  .topbar{gap:10px}
+  .lobby-return{margin-left:0;padding:7px 10px}
+}
+@media(max-width:650px){
+  .topbar{flex-wrap:wrap}
+  .lobby-return{order:2;margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){.lobby-return{transition:none}}
