@@ -12,14 +12,14 @@ Open `index.html` in a browser, or run a local static server (for example, VS Co
 
 ## Publish with GitHub Pages
 
-This repository uses **GitHub Actions** for deployment.
+This repository uses the GitHub Pages-managed **GitHub Actions** workflow for deployment; no custom workflow file is required in the repository.
 
 1. Open this repository on GitHub and go to **Settings → Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. The workflow in `.github/workflows/static.yml` deploys the site automatically whenever you push changes to the `main` branch. You can also start it manually from the **Actions** tab.
+3. GitHub Pages creates and manages the **pages build and deployment** workflow for this repository. It builds and deploys the site when changes are pushed to the `main` branch.
 4. Wait for the workflow to finish successfully. Your site is published at [https://saipraveen5.github.io/SaiPraveen5/](https://saipraveen5.github.io/SaiPraveen5/).
 
-If the Pages settings currently show **Deploy from a branch**, switch the source to **GitHub Actions** so it matches the repository workflow. A first deployment or a new commit can take a few minutes to appear.
+If the Pages settings currently show **Deploy from a branch**, switch the source to **GitHub Actions**. You can monitor the latest **pages build and deployment** run in the **Actions** tab; confirm that its build and deploy jobs both succeed. A first deployment or a new commit can take a few minutes to appear.
 
 ## Enable the Supabase contact form
 
