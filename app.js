@@ -962,13 +962,39 @@
       return;
     }
 
-    // Create a cinematic portal from the button, surrounded by a short particle burst.
+    // AI-inspired neural synthesis: surrounding data points converge into a core at the CTA.
     const entryBounds = entry.getBoundingClientRect();
     const buttonBounds = enterButton.getBoundingClientRect();
     const originX = buttonBounds.left + buttonBounds.width / 2 - entryBounds.left;
     const originY = buttonBounds.top + buttonBounds.height / 2 - entryBounds.top;
     entry.style.setProperty("--portal-x", `${originX}px`);
     entry.style.setProperty("--portal-y", `${originY}px`);
+    const aiSequence = document.createElement("div");
+    aiSequence.className = "entry-ai-activation";
+    aiSequence.setAttribute("aria-hidden", "true");
+    aiSequence.style.setProperty("--ai-x", `${originX}px`);
+    aiSequence.style.setProperty("--ai-y", `${originY}px`);
+    const aiCore = document.createElement("div");
+    aiCore.className = "entry-ai-core";
+    aiSequence.appendChild(aiCore);
+    for (let i = 0; i < 18; i++) {
+      const node = document.createElement("i");
+      const angle = (Math.PI * 2 * i) / 18;
+      const radius = Math.min(180, Math.max(90, window.innerWidth * .2)) * (.72 + Math.random() * .48);
+      const x = Math.max(8, Math.min(entryBounds.width - 8, originX + Math.cos(angle) * radius));
+      const y = Math.max(8, Math.min(entryBounds.height - 8, originY + Math.sin(angle) * radius));
+      node.className = "entry-ai-node";
+      node.style.setProperty("--node-x", `${x}px`);
+      node.style.setProperty("--node-y", `${y}px`);
+      node.style.setProperty("--node-delay", `${Math.random() * 180}ms`);
+      aiSequence.appendChild(node);
+    }
+    const aiStatus = document.createElement("span");
+    aiStatus.className = "entry-ai-status";
+    aiStatus.textContent = "SYNTHESIZING EXPERIENCE";
+    aiSequence.appendChild(aiStatus);
+    entry.appendChild(aiSequence);
+    entry.classList.add("is-ai-activating");
     const burst = document.createElement("div");
     burst.className = "entry-magic-burst";
     burst.setAttribute("aria-hidden", "true");
@@ -995,9 +1021,10 @@
     }, 360);
     window.setTimeout(() => {
       entry.classList.add("entry-hidden");
-      entry.classList.remove("entry-leaving", "is-warping");
+      entry.classList.remove("entry-leaving", "is-warping", "is-ai-activating");
       enterButton.classList.remove("is-entering");
       burst.remove();
+      aiSequence.remove();
       main.classList.remove("main-arriving");
       document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
     }, 1320);
