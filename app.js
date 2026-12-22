@@ -994,5 +994,20 @@
       enterPortfolio();
     }
   });
-  enterButton.focus({preventScroll:true});
+
+  // Resume-page return links open the portfolio directly, bypassing the welcome lobby.
+  const openMainPortfolio = new URLSearchParams(window.location.search).get("view") === "portfolio";
+  if (openMainPortfolio) {
+    window.clearTimeout(transitionTimer);
+    entry.classList.add("entry-hidden");
+    entry.classList.remove("entry-leaving");
+    enterButton.classList.remove("is-entering");
+    document.body.classList.remove("intro-locked");
+    header?.removeAttribute("inert");
+    main.removeAttribute("inert");
+    stopNetwork();
+    document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
+  } else {
+    enterButton.focus({preventScroll:true});
+  }
 })();
