@@ -869,3 +869,33 @@
   }, {threshold:0.1, rootMargin:"0px 0px -35px 0px"});
   targets.forEach(el => observer.observe(el));
 })();
+
+
+/* Full-screen portfolio welcome gate: one click opens the site, no credentials required. */
+(() => {
+  "use strict";
+  const entry = document.getElementById("portfolioEntry");
+  const button = document.getElementById("enterPortfolio");
+  const header = document.querySelector(".topbar");
+  const main = document.getElementById("main-content");
+  if (!entry || !button || !main) return;
+  const openPortfolio = () => {
+    if (entry.classList.contains("entry-leaving")) return;
+    entry.classList.add("entry-leaving");
+    document.body.classList.remove("intro-locked");
+    header?.removeAttribute("inert");
+    main.removeAttribute("inert");
+    window.setTimeout(() => {
+      entry.remove();
+      document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
+    }, 780);
+  };
+  button.addEventListener("click", openPortfolio);
+  entry.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      openPortfolio();
+    }
+  });
+  button.focus({preventScroll:true});
+})();
