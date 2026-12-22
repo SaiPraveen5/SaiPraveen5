@@ -962,69 +962,33 @@
       return;
     }
 
-    // AI-inspired neural synthesis: surrounding data points converge into a core at the CTA.
+    // Lightweight software-startup transition: brief boot overlay, no particle simulation.
     const entryBounds = entry.getBoundingClientRect();
     const buttonBounds = enterButton.getBoundingClientRect();
     const originX = buttonBounds.left + buttonBounds.width / 2 - entryBounds.left;
     const originY = buttonBounds.top + buttonBounds.height / 2 - entryBounds.top;
-    entry.style.setProperty("--portal-x", `${originX}px`);
-    entry.style.setProperty("--portal-y", `${originY}px`);
-    const aiSequence = document.createElement("div");
-    aiSequence.className = "entry-ai-activation";
-    aiSequence.setAttribute("aria-hidden", "true");
-    aiSequence.style.setProperty("--ai-x", `${originX}px`);
-    aiSequence.style.setProperty("--ai-y", `${originY}px`);
-    const aiCore = document.createElement("div");
-    aiCore.className = "entry-ai-core";
-    aiSequence.appendChild(aiCore);
-    for (let i = 0; i < 18; i++) {
-      const node = document.createElement("i");
-      const angle = (Math.PI * 2 * i) / 18;
-      const radius = Math.min(180, Math.max(90, window.innerWidth * .2)) * (.72 + Math.random() * .48);
-      const x = Math.max(8, Math.min(entryBounds.width - 8, originX + Math.cos(angle) * radius));
-      const y = Math.max(8, Math.min(entryBounds.height - 8, originY + Math.sin(angle) * radius));
-      node.className = "entry-ai-node";
-      node.style.setProperty("--node-x", `${x}px`);
-      node.style.setProperty("--node-y", `${y}px`);
-      node.style.setProperty("--node-delay", `${Math.random() * 180}ms`);
-      aiSequence.appendChild(node);
-    }
-    const aiStatus = document.createElement("span");
-    aiStatus.className = "entry-ai-status";
-    aiStatus.textContent = "SYNTHESIZING EXPERIENCE";
-    aiSequence.appendChild(aiStatus);
-    entry.appendChild(aiSequence);
-    entry.classList.add("is-ai-activating");
-    const burst = document.createElement("div");
-    burst.className = "entry-magic-burst";
-    burst.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 34; i++) {
-      const spark = document.createElement("i");
-      const angle = (Math.PI * 2 * i) / 34 + (Math.random() - .5) * .18;
-      const distance = 70 + Math.random() * Math.min(230, window.innerWidth * .22);
-      spark.style.setProperty("--spark-x", `${Math.cos(angle) * distance}px`);
-      spark.style.setProperty("--spark-y", `${Math.sin(angle) * distance}px`);
-      spark.style.setProperty("--spark-delay", `${Math.random() * 130}ms`);
-      spark.style.setProperty("--spark-size", `${2 + Math.random() * 4}px`);
-      burst.appendChild(spark);
-    }
-    entry.appendChild(burst);
+    entry.style.setProperty("--portal-x", originX + "px");
+    entry.style.setProperty("--portal-y", originY + "px");
+    const bootOverlay = document.createElement("div");
+    bootOverlay.className = "entry-software-boot";
+    bootOverlay.setAttribute("aria-hidden", "true");
+    bootOverlay.innerHTML = '<div class="boot-console"><span class="boot-label">SYSTEM INITIALIZATION</span><strong>BUILDING YOUR EXPERIENCE<span class="boot-cursor"></span></strong><div class="boot-progress"><i></i></div><span class="boot-meta">CORE MODULES&nbsp; · &nbsp;INTERFACE&nbsp; · &nbsp;READY</span></div>';
+    entry.appendChild(bootOverlay);
+    entry.classList.add("is-software-booting");
     entry.classList.add("is-warping");
-
-    // Reveal the homepage just as the portal reaches its brightest point.
+    // Unlock the homepage during the short boot-to-interface handoff.
     transitionTimer = window.setTimeout(() => {
       document.body.classList.remove("intro-locked");
       header?.removeAttribute("inert");
       main.removeAttribute("inert");
       main.classList.add("main-arriving");
       entry.classList.add("entry-leaving");
-    }, 360);
+    }, 240);
     window.setTimeout(() => {
       entry.classList.add("entry-hidden");
-      entry.classList.remove("entry-leaving", "is-warping", "is-ai-activating");
+      entry.classList.remove("entry-leaving", "is-warping", "is-software-booting");
       enterButton.classList.remove("is-entering");
-      burst.remove();
-      aiSequence.remove();
+      bootOverlay.remove();
       main.classList.remove("main-arriving");
       document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
     }, 1320);
