@@ -481,31 +481,15 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;backg
   background:rgba(229,9,20,.12);color:#fff;
 }
 .copy-email-btn>span:first-child{font-size:18px;line-height:1}
-.back-to-top{
-  --reading-progress:0;
-  position:fixed;right:26px;bottom:26px;z-index:80;
-  width:52px;height:52px;border:1px solid rgba(255,255,255,.2);
-  border-radius:50%;display:grid;place-items:center;
-  color:#fff;font:700 24px "DM Sans",sans-serif;cursor:pointer;
-  background:linear-gradient(#111,#111) padding-box,
-    conic-gradient(#ff5963 calc(var(--reading-progress)*1turn),rgba(255,255,255,.15) 0) border-box;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);
-  opacity:0;visibility:hidden;transform:translateY(12px) scale(.92);
-  transition:opacity .25s ease,visibility .25s ease,transform .25s ease,box-shadow .25s ease;
-}
-.back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
-.back-to-top:hover{box-shadow:0 12px 34px rgba(229,9,20,.25);transform:translateY(-3px) scale(1.03)}
-.back-to-top span{display:block;transform:translateY(-1px)}
 .feature-card,.project-card,.credential-card,.education-card{
   transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
   transition:transform .22s ease,border-color .25s ease,box-shadow .25s ease;
 }
 @media(max-width:650px){
-  .back-to-top{right:16px;bottom:16px;width:46px;height:46px}
   .copy-email-btn{min-height:43px;padding:0 12px}
 }
 @media(prefers-reduced-motion:reduce){
-  .back-to-top,.copy-email-btn,.feature-card,.project-card,.credential-card,.education-card{transition:none!important}
+  .copy-email-btn,.feature-card,.project-card,.credential-card,.education-card{transition:none!important}
   .feature-card,.project-card,.credential-card,.education-card{transform:none!important}
 }
 
