@@ -1563,10 +1563,10 @@ body.intro-locked{overflow:hidden}
 /* Lobby motion system: animated network, orbit accents and responsive HUD. */
 .portfolio-entry{--entry-pointer-x:0px;--entry-pointer-y:0px;perspective:1100px}
 .entry-network{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.72;pointer-events:none}
-.entry-orbit{position:absolute;z-index:0;left:50%;top:50%;width:min(72vw,880px);height:min(34vw,410px);border:1px solid rgba(255,255,255,.075);border-radius:50%;pointer-events:none;transform:translate(calc(-50% + var(--entry-pointer-x)*-.12),calc(-50% + var(--entry-pointer-y)*-.12)) rotate(-24deg);box-shadow:0 0 70px rgba(229,9,20,.035),inset 0 0 55px rgba(119,85,200,.025)}
+.entry-orbit{position:absolute;z-index:0;left:50%;top:50%;width:min(72vw,880px);height:min(34vw,410px);border:1px solid rgba(255,255,255,.075);border-radius:50%;pointer-events:none;transform:translate(calc(-50% + var(--entry-orbit-x,0px)),calc(-50% + var(--entry-orbit-y,0px))) rotate(-24deg);box-shadow:0 0 70px rgba(229,9,20,.035),inset 0 0 55px rgba(119,85,200,.025)}
 .entry-orbit:before,.entry-orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#ff6870;box-shadow:0 0 18px 4px rgba(229,9,20,.5);top:16%;left:18%}
 .entry-orbit:after{width:5px;height:5px;background:#a78bfa;box-shadow:0 0 18px 4px rgba(167,139,250,.45);top:auto;left:auto;right:13%;bottom:17%}
-.entry-orbit-b{width:min(86vw,1060px);height:min(42vw,520px);border-color:rgba(167,139,250,.075);transform:translate(calc(-50% + var(--entry-pointer-x)*-.2),calc(-50% + var(--entry-pointer-y)*-.2)) rotate(24deg);animation:entry-orbit-turn 42s linear infinite}
+.entry-orbit-b{width:min(86vw,1060px);height:min(42vw,520px);border-color:rgba(167,139,250,.075);transform:translate(calc(-50% + var(--entry-orbit-b-x,0px)),calc(-50% + var(--entry-orbit-b-y,0px))) rotate(24deg);animation:entry-orbit-turn 42s linear infinite}
 @keyframes entry-orbit-turn{to{rotate:360deg}}
 .entry-tech-tag{position:absolute;z-index:1;display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(18,17,22,.58);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#d8d2dc;font:700 9px "DM Sans",sans-serif;letter-spacing:.16em;box-shadow:0 12px 38px rgba(0,0,0,.2);animation:entry-tag-float 6s ease-in-out infinite}
 .entry-tag-dot{width:6px;height:6px;border-radius:50%;background:#ff626b;box-shadow:0 0 12px #e50914}
@@ -1579,7 +1579,7 @@ body.intro-locked{overflow:hidden}
 .entry-corner i{width:22px;height:1px;background:linear-gradient(90deg,#e50914,transparent)}
 .entry-corner b{font-size:15px;color:#e75b66;font-weight:400;animation:entry-spark 4s ease-in-out infinite}
 @keyframes entry-spark{50%{transform:rotate(90deg);opacity:.55}}
-.entry-content{transform:translate3d(calc(var(--entry-pointer-x)*.018),calc(var(--entry-pointer-y)*.018),0);transition:transform .35s ease-out}
+.entry-content{translate:var(--entry-content-x,0px) var(--entry-content-y,0px);transition:translate .35s ease-out}
 .entry-monogram{animation:entry-monogram-float 5s ease-in-out infinite;box-shadow:0 14px 44px rgba(0,0,0,.3),0 0 34px rgba(229,9,20,.12),inset 0 1px rgba(255,255,255,.14)}
 @keyframes entry-monogram-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(2deg)}}
 .entry-content h1{ text-shadow:0 12px 60px rgba(0,0,0,.32)}
