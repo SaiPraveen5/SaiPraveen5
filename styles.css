@@ -1774,3 +1774,25 @@ body.intro-locked{overflow:hidden}
 .portfolio-entry.is-ai-activating .entry-content{animation:ai-interface-dim .72s ease both}
 @keyframes ai-interface-dim{0%,35%{filter:brightness(1)}100%{filter:brightness(.35) blur(2px)}}
 @media(prefers-reduced-motion:reduce){.entry-ai-activation,.entry-ai-core,.entry-ai-node,.entry-ai-status{display:none!important;animation:none!important}}
+
+
+/* Lightweight software-engineering boot transition: compositor-friendly opacity and transforms. */
+.entry-portal{clip-path:none!important;filter:none!important;opacity:0;background:radial-gradient(ellipse at var(--portal-x,50%) var(--portal-y,50%),rgba(229,9,20,.22),rgba(124,58,237,.12) 28%,rgba(8,8,12,.96) 76%)}
+.portfolio-entry.is-warping .entry-portal{opacity:1;animation:software-portal-fade .82s ease-out forwards!important}
+@keyframes software-portal-fade{0%{opacity:0}28%{opacity:1}100%{opacity:0}}
+.entry-software-boot{position:absolute;z-index:7;left:50%;top:calc(50% + 112px);width:min(330px,78vw);transform:translate(-50%,12px);opacity:0;pointer-events:none}
+.portfolio-entry.is-software-booting .entry-software-boot{animation:boot-console-in .55s .08s ease-out forwards}
+.boot-console{padding:14px 17px;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:rgba(10,10,15,.72);box-shadow:0 12px 35px rgba(0,0,0,.2);text-align:left;backdrop-filter:blur(8px)}
+.boot-label,.boot-meta{display:block;color:rgba(210,202,222,.55);font:700 8px "DM Sans",sans-serif;letter-spacing:.19em}
+.boot-console strong{display:block;margin:9px 0 12px;color:#f4edf4;font:700 10px "DM Sans",sans-serif;letter-spacing:.13em}
+.boot-cursor{display:inline-block;width:6px;height:11px;margin-left:5px;vertical-align:-2px;background:#ff626b;animation:boot-cursor-blink .7s steps(2,start) infinite}
+.boot-progress{height:2px;overflow:hidden;background:rgba(255,255,255,.1)}
+.boot-progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#e50914,#a78bfa);transform:scaleX(0);transform-origin:left;animation:boot-progress-fill .72s .12s ease-out forwards}
+.boot-meta{margin-top:10px;font-size:7px;letter-spacing:.12em}
+@keyframes boot-console-in{to{opacity:1;transform:translate(-50%,0)}}
+@keyframes boot-cursor-blink{to{opacity:0}}
+@keyframes boot-progress-fill{to{transform:scaleX(1)}}
+.portfolio-entry.is-software-booting .entry-content{animation:boot-content-dim .62s ease-out forwards}
+@keyframes boot-content-dim{to{opacity:.12;transform:scale(.985)}}
+@media(max-width:600px){.entry-software-boot{top:calc(50% + 104px)}}
+@media(prefers-reduced-motion:reduce){.entry-software-boot,.boot-cursor,.boot-progress i{animation:none!important}.entry-portal{display:none}.portfolio-entry.is-software-booting .entry-content{animation:none!important}}
