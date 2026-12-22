@@ -943,21 +943,64 @@
     });
   }
   const enterPortfolio = () => {
-    if (entry.classList.contains("entry-leaving")) return;
+    if (entry.classList.contains("entry-leaving") || entry.classList.contains("is-warping")) return;
     window.clearTimeout(transitionTimer);
     enterButton.classList.add("is-entering");
     stopNetwork();
     entry.classList.remove("entry-hidden");
-    entry.classList.add("entry-leaving");
-    document.body.classList.remove("intro-locked");
-    header?.removeAttribute("inert");
-    main.removeAttribute("inert");
+    if (reducedMotion) {
+      entry.classList.add("entry-leaving");
+      document.body.classList.remove("intro-locked");
+      header?.removeAttribute("inert");
+      main.removeAttribute("inert");
+      transitionTimer = window.setTimeout(() => {
+        entry.classList.add("entry-hidden");
+        entry.classList.remove("entry-leaving");
+        enterButton.classList.remove("is-entering");
+        document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
+      }, 740);
+      return;
+    }
+
+    // Create a cinematic portal from the button, surrounded by a short particle burst.
+    const entryBounds = entry.getBoundingClientRect();
+    const buttonBounds = enterButton.getBoundingClientRect();
+    const originX = buttonBounds.left + buttonBounds.width / 2 - entryBounds.left;
+    const originY = buttonBounds.top + buttonBounds.height / 2 - entryBounds.top;
+    entry.style.setProperty("--portal-x", `${originX}px`);
+    entry.style.setProperty("--portal-y", `${originY}px`);
+    const burst = document.createElement("div");
+    burst.className = "entry-magic-burst";
+    burst.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 34; i++) {
+      const spark = document.createElement("i");
+      const angle = (Math.PI * 2 * i) / 34 + (Math.random() - .5) * .18;
+      const distance = 70 + Math.random() * Math.min(230, window.innerWidth * .22);
+      spark.style.setProperty("--spark-x", `${Math.cos(angle) * distance}px`);
+      spark.style.setProperty("--spark-y", `${Math.sin(angle) * distance}px`);
+      spark.style.setProperty("--spark-delay", `${Math.random() * 130}ms`);
+      spark.style.setProperty("--spark-size", `${2 + Math.random() * 4}px`);
+      burst.appendChild(spark);
+    }
+    entry.appendChild(burst);
+    entry.classList.add("is-warping");
+
+    // Reveal the homepage just as the portal reaches its brightest point.
     transitionTimer = window.setTimeout(() => {
+      document.body.classList.remove("intro-locked");
+      header?.removeAttribute("inert");
+      main.removeAttribute("inert");
+      main.classList.add("main-arriving");
+      entry.classList.add("entry-leaving");
+    }, 360);
+    window.setTimeout(() => {
       entry.classList.add("entry-hidden");
-      entry.classList.remove("entry-leaving");
+      entry.classList.remove("entry-leaving", "is-warping");
       enterButton.classList.remove("is-entering");
+      burst.remove();
+      main.classList.remove("main-arriving");
       document.querySelector(".hero .hero-actions a")?.focus({preventScroll:true});
-    }, 740);
+    }, 1320);
   };
 
   const returnToLobby = () => {
