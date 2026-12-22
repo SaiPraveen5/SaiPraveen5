@@ -770,3 +770,38 @@
     search.focus();
   });
 })();
+
+
+/* Technology-card motion: pointer tilt and a soft light that resets cleanly. */
+(() => {
+  "use strict";
+  const cards = document.querySelectorAll(".toolkit-card");
+  const finePointer = window.matchMedia?.("(pointer: fine)")?.matches;
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  if (!cards.length || !finePointer || reduceMotion) return;
+
+  cards.forEach(card => {
+    let frame = 0;
+    card.addEventListener("pointermove", event => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / Math.max(rect.width, 1);
+        const y = (event.clientY - rect.top) / Math.max(rect.height, 1);
+        card.style.setProperty("--tilt-y", `${((x - .5) * 5).toFixed(2)}deg`);
+        card.style.setProperty("--tilt-x", `${((.5 - y) * 5).toFixed(2)}deg`);
+        card.style.setProperty("--pointer-x", `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty("--pointer-y", `${(y * 100).toFixed(1)}%`);
+        frame = 0;
+      });
+    }, { passive: true });
+    card.addEventListener("pointerleave", () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+      card.style.setProperty("--pointer-x", "50%");
+      card.style.setProperty("--pointer-y", "50%");
+    }, { passive: true });
+  });
+})();
