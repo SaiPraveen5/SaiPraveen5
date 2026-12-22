@@ -1563,3 +1563,14 @@ body.intro-locked{overflow:hidden}
   .lobby-return{order:2;margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){.lobby-return{transition:none}}
+
+
+/* Keep the lobby shortcut discreetly in the footer, away from primary navigation. */
+.lobby-return.lobby-footer-link{
+  margin:0;padding:6px 10px;border-color:rgba(255,255,255,.10);
+  background:transparent;color:#85818a;font-size:8px;letter-spacing:.1em;
+}
+.lobby-return.lobby-footer-link>span:first-child{font-size:14px;color:#a96a70}
+.lobby-return.lobby-footer-link:hover{color:#eee;border-color:rgba(229,9,20,.35);background:rgba(229,9,20,.06);transform:translateY(-1px)}
+.footer-actions{display:flex;align-items:center;gap:18px}
+@media(max-width:650px){.footer-actions{gap:10px;flex-wrap:wrap;justify-content:center}}
