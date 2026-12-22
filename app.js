@@ -715,3 +715,58 @@
     });
   }
 })();
+
+
+/* Search polish: clear controls, useful empty states and a lightweight keyboard shortcut. */
+(() => {
+  "use strict";
+  document.querySelectorAll(".portfolio-filter").forEach((wrap, index) => {
+    const input = wrap.querySelector('input[type="search"]');
+    const status = wrap.querySelector(".portfolio-filter-status");
+    const target = wrap.nextElementSibling;
+    if (!input || !status || !target) return;
+
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "portfolio-filter-clear";
+    clear.textContent = "Clear";
+    clear.setAttribute("aria-label", "Clear search");
+    clear.hidden = true;
+    wrap.append(clear);
+
+    const empty = document.createElement("div");
+    empty.className = "portfolio-empty-state";
+    empty.hidden = true;
+    empty.setAttribute("role", "status");
+    empty.innerHTML = '<span class="empty-state-mark" aria-hidden="true">⌕</span><strong>No matches found</strong><span>Try another keyword or clear your search.</span>';
+    target.insertAdjacentElement("afterend", empty);
+
+    const sync = () => {
+      clear.hidden = input.value.length === 0;
+      const visible = index === 0
+        ? [...target.querySelectorAll(".skill-group")].some(group => !group.hidden)
+        : [...target.querySelectorAll(".project-card")].some(card => !card.hidden);
+      empty.hidden = visible || input.value.trim().length === 0;
+    };
+    input.addEventListener("input", sync);
+    clear.addEventListener("click", () => {
+      input.value = "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.focus();
+    });
+    sync();
+  });
+
+  // Press / to find projects, or skills when already browsing the skills section.
+  document.addEventListener("keydown", event => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+    const active = document.activeElement;
+    if (active && (active.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName))) return;
+    const inSkills = document.querySelector("#skills")?.getBoundingClientRect().top < window.innerHeight * .55;
+    const selector = inSkills ? '#skills .portfolio-filter input' : '#projects .portfolio-filter input';
+    const search = document.querySelector(selector);
+    if (!search) return;
+    event.preventDefault();
+    search.focus();
+  });
+})();
