@@ -1601,3 +1601,99 @@ body.intro-locked{overflow:hidden}
 @media(max-width:800px){.entry-tech-java{left:5%;top:17%}.entry-tech-api{right:4%;top:23%}.entry-tech-ui{right:7%;bottom:16%}.entry-orbit{width:110vw;height:55vw}}
 @media(max-width:600px){.entry-skill-strip{gap:9px;font-size:8px;margin-top:-6px;margin-bottom:24px}.entry-tech-tag{padding:8px 10px;font-size:8px}.entry-tech-java{top:12%;left:7%}.entry-tech-api{top:auto;right:5%;bottom:19%}.entry-tech-ui{display:none}.entry-orbit{width:135vw;height:80vw}.entry-content{width:100%}}
 @media(prefers-reduced-motion:reduce){.entry-orbit-b,.entry-tech-tag,.entry-monogram,.entry-content{transition:none!important}}
+
+
+/* Premium motion pass — restrained depth and ambient movement across both screens. */
+@keyframes portfolio-ambient-drift{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(2.2%, -1.5%, 0) scale(1.06)}
+}
+@keyframes portfolio-border-glint{
+  0%,100%{opacity:0;transform:translateX(-115%) skewX(-16deg)}
+  22%,68%{opacity:.42}
+  82%{opacity:0;transform:translateX(115%) skewX(-16deg)}
+}
+@keyframes portfolio-kicker-pulse{
+  0%,100%{opacity:.72;filter:drop-shadow(0 0 0 rgba(229,9,20,0))}
+  50%{opacity:1;filter:drop-shadow(0 0 8px rgba(229,9,20,.28))}
+}
+@keyframes portfolio-hero-glow{
+  0%,100%{opacity:.42;transform:scale(.96) translate3d(-1%,1%,0)}
+  50%{opacity:.78;transform:scale(1.05) translate3d(1%,-1%,0)}
+}
+@keyframes portfolio-lobby-orbit-glow{
+  0%,100%{box-shadow:0 0 14px 2px rgba(229,9,20,.25)}
+  50%{box-shadow:0 0 25px 6px rgba(229,9,20,.48)}
+}
+
+/* Main portfolio: ambient hero lighting, polished section markers and card highlights. */
+.hero{isolation:isolate}
+.hero:before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:min(70vw,760px);height:min(48vw,520px);left:50%;top:44%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(ellipse,rgba(229,9,20,.105),rgba(124,58,237,.055) 42%,transparent 72%);
+  filter:blur(24px);animation:portfolio-hero-glow 9s ease-in-out infinite;
+}
+.section-kicker{animation:portfolio-kicker-pulse 5.5s ease-in-out infinite}
+.section-title{position:relative}
+.section-title:after{
+  content:"";display:block;width:clamp(42px,6vw,68px);height:2px;margin-top:13px;
+  border-radius:2px;background:linear-gradient(90deg,#e50914,rgba(167,139,250,.65),transparent);
+  transform-origin:left;transition:width .55s cubic-bezier(.2,.8,.2,1),filter .4s ease;
+}
+.section:hover .section-title:after{width:clamp(76px,9vw,108px);filter:drop-shadow(0 0 7px rgba(229,9,20,.42))}
+.feature-card,.toolkit-card,.project-card,.timeline-item,.education-card,.credential-card,.activity-item,.language-item{
+  position:relative;isolation:isolate;transition:
+    transform .42s cubic-bezier(.2,.8,.2,1),
+    border-color .35s ease,box-shadow .42s ease,background-color .35s ease;
+}
+.feature-card:after,.toolkit-card:after,.project-card:after,.timeline-item:after,
+.education-card:after,.credential-card:after,.activity-item:after,.language-item:after{
+  content:"";position:absolute;z-index:2;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(112deg,transparent 20%,rgba(255,255,255,.075) 48%,transparent 72%);
+  transform:translateX(-115%) skewX(-16deg);opacity:0;
+}
+.feature-card:hover:after,.toolkit-card:hover:after,.project-card:hover:after,
+.timeline-item:hover:after,.education-card:hover:after,.credential-card:hover:after,
+.activity-item:hover:after,.language-item:hover:after{
+  animation:portfolio-border-glint 1.05s ease both;
+}
+.feature-card:hover,.toolkit-card:hover,.project-card:hover,.timeline-item:hover,
+.education-card:hover,.credential-card:hover,.activity-item:hover,.language-item:hover{
+  border-color:rgba(255,255,255,.22);
+  box-shadow:0 22px 55px rgba(0,0,0,.28),0 0 28px rgba(229,9,20,.055);
+}
+.hero .hero-actions .btn,.entry-button{will-change:transform}
+.hero .hero-actions .btn{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease}
+.hero .hero-actions .btn:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,.25),0 0 22px rgba(229,9,20,.13)}
+
+/* Lobby: layered glow and a more dimensional, gently animated welcome stage. */
+.portfolio-entry{isolation:isolate;overflow:hidden}
+.portfolio-entry:before{
+  content:"";position:absolute;z-index:-1;inset:-18%;pointer-events:none;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 48%,rgba(229,9,20,.105),transparent 42%),
+             radial-gradient(ellipse at 72% 30%,rgba(124,58,237,.09),transparent 38%);
+  filter:blur(28px);animation:portfolio-ambient-drift 17s ease-in-out infinite;
+}
+.entry-orbit:before,.entry-orbit:after{animation:portfolio-lobby-orbit-glow 4.8s ease-in-out infinite}
+.entry-orbit:after{animation-delay:-2.4s}
+.entry-tech-tag{box-shadow:0 14px 42px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.07)}
+.entry-tech-tag:hover{box-shadow:0 18px 48px rgba(0,0,0,.3),0 0 26px rgba(229,9,20,.12)}
+.entry-content .entry-overline{animation:portfolio-kicker-pulse 4.8s ease-in-out infinite}
+.entry-button{box-shadow:0 12px 34px rgba(229,9,20,.2),inset 0 1px rgba(255,255,255,.18)}
+.entry-button:hover{box-shadow:0 18px 50px rgba(229,9,20,.38),0 0 0 6px rgba(229,9,20,.075)}
+
+@media(max-width:700px){
+  .hero:before{width:110vw;height:95vw;filter:blur(18px)}
+  .feature-card:hover,.toolkit-card:hover,.project-card:hover,.timeline-item:hover,
+  .education-card:hover,.credential-card:hover,.activity-item:hover,.language-item:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero:before,.section-kicker,.feature-card:after,.toolkit-card:after,.project-card:after,
+  .timeline-item:after,.education-card:after,.credential-card:after,.activity-item:after,
+  .language-item:after,.entry-orbit:before,.entry-orbit:after,.entry-content .entry-overline,
+  .portfolio-entry:before{animation:none!important}
+  .hero .hero-actions .btn,.feature-card,.toolkit-card,.project-card,.timeline-item,
+  .education-card,.credential-card,.activity-item,.language-item{transition:none!important}
+}
