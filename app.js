@@ -602,3 +602,36 @@
     }, { passive: true });
   });
 })();
+
+
+/* Accessible scroll reveals for supporting sections; content remains visible without JS/observer support. */
+(() => {
+  "use strict";
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+  const revealTargets = document.querySelectorAll(".activity-item, .language-item, .contact-form, .contact-layout > div");
+  if (!revealTargets.length || reduceMotion || !("IntersectionObserver" in window)) return;
+
+  revealTargets.forEach((element, index) => {
+    element.classList.add("motion-reveal");
+    element.style.setProperty("--reveal-delay", `${(index % 4) * 85}ms`);
+  });
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
+
+  revealTargets.forEach(element => revealObserver.observe(element));
+})();
+
+/* Small interaction refinements for keyboard and touch users. */
+(() => {
+  "use strict";
+  document.querySelectorAll(".project-card a, .activity-item a").forEach(link => {
+    link.addEventListener("focus", () => link.closest(".project-card, .activity-item")?.classList.add("is-focused"));
+    link.addEventListener("blur", () => link.closest(".project-card, .activity-item")?.classList.remove("is-focused"));
+  });
+})();
