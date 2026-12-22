@@ -1823,3 +1823,17 @@ body.intro-locked{overflow:hidden}
   .portfolio-entry.is-software-booting .entry-software-boot,
   .portfolio-entry.is-warping .entry-portal{animation:none!important}
 }
+
+
+/* Place the lobby shortcut beside the hero availability note. */
+.hero .hero-meta .hero-lobby-return{
+  margin-left:6px;padding:7px 11px;font-size:8px;letter-spacing:.09em;
+  color:#d8d2d5;border-color:rgba(255,255,255,.17);
+  background:rgba(255,255,255,.045);white-space:nowrap;
+}
+.hero .hero-meta .hero-lobby-return>span:first-child{font-size:15px;color:#ff626a}
+.hero .hero-meta .hero-lobby-return:hover{color:#fff;background:rgba(229,9,20,.12);border-color:rgba(229,9,20,.48)}
+@media(max-width:650px){
+  .hero .hero-meta{flex-wrap:wrap;align-items:center}
+  .hero .hero-meta .hero-lobby-return{margin:4px 0 0;padding:8px 11px}
+}
