@@ -807,3 +807,36 @@
     }, { passive: true });
   });
 })();
+
+/* Portrait depth interaction: gentle pointer parallax on desktop only. */
+(() => {
+  "use strict";
+  const stage = document.querySelector(".portrait-stage");
+  const shell = stage?.querySelector(".portrait-shell");
+  const image = stage?.querySelector(".hero-portrait");
+  const finePointer = window.matchMedia?.("(pointer: fine)")?.matches;
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  if (!stage || !shell || !image || !finePointer || reduceMotion) return;
+  let frame = 0;
+  stage.addEventListener("pointermove", event => {
+    if (frame) return;
+    frame = window.requestAnimationFrame(() => {
+      const rect = stage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / Math.max(rect.width, 1) - .5;
+      const y = (event.clientY - rect.top) / Math.max(rect.height, 1) - .5;
+      shell.style.setProperty("--portrait-tilt-x", `${(-y * 3.2).toFixed(2)}deg`);
+      shell.style.setProperty("--portrait-tilt-y", `${(x * 3.2).toFixed(2)}deg`);
+      image.style.setProperty("--portrait-shift-x", `${(x * -5).toFixed(1)}px`);
+      image.style.setProperty("--portrait-shift-y", `${(y * -5).toFixed(1)}px`);
+      frame = 0;
+    });
+  }, { passive: true });
+  stage.addEventListener("pointerleave", () => {
+    if (frame) window.cancelAnimationFrame(frame);
+    frame = 0;
+    shell.style.setProperty("--portrait-tilt-x", "0deg");
+    shell.style.setProperty("--portrait-tilt-y", "0deg");
+    image.style.setProperty("--portrait-shift-x", "0px");
+    image.style.setProperty("--portrait-shift-y", "0px");
+  }, { passive: true });
+})();
