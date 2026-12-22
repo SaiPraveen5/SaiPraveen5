@@ -975,7 +975,7 @@
     const portal = document.createElement("div");
     portal.className = "entry-cinematic-portal";
     portal.setAttribute("aria-hidden", "true");
-    portal.innerHTML = '<div class="cinematic-portal-rim"></div><div class="cinematic-portal-core"></div><div class="cinematic-portal-scan"></div><span class="cinematic-portal-label">ESTABLISHING CONNECTION</span>';
+    portal.innerHTML = '<div class="cinematic-code-field" aria-hidden="true"><span>&lt;JAVA /&gt;</span><span>API.CONNECT()</span><span>{ BUILD: READY }</span><span>SPRING.BOOT</span><span>01001001</span><span>DEPLOY();</span></div><div class="cinematic-portal-rim"></div><div class="cinematic-portal-core"></div><div class="cinematic-portal-scan"></div><div class="cinematic-portal-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="cinematic-portal-label">OPENING DIGITAL EXPERIENCE</span>';
     entry.appendChild(portal);
     entry.classList.add("is-cinematic-portal", "is-warping");
     enterButton.setAttribute("aria-busy", "true");
