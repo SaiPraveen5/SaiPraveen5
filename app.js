@@ -973,6 +973,19 @@
     window.setTimeout(() => enterButton.focus({preventScroll:true}), 80);
   };
 
+  if(!reducedMotion){
+    enterButton.addEventListener("pointermove",event=>{
+      const rect=enterButton.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      enterButton.style.setProperty("--cta-x",`${x*5}px`);
+      enterButton.style.setProperty("--cta-y",`${y*4}px`);
+    },{passive:true});
+    enterButton.addEventListener("pointerleave",()=>{
+      enterButton.style.setProperty("--cta-x","0px");
+      enterButton.style.setProperty("--cta-y","0px");
+    });
+  }
   enterButton.addEventListener("click", enterPortfolio);
   returnButton?.addEventListener("click", returnToLobby);
   entry.addEventListener("keydown", event => {
