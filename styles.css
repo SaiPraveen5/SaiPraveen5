@@ -2234,3 +2234,19 @@ body.intro-locked{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .menu-toggle,.menu-toggle span,.top-menu-panel,.top-menu-panel .nav a{transition:none!important}
 }
+
+
+/* Center the portfolio wordmark in the top bar, independently of the menu. */
+.topbar{position:sticky;justify-content:flex-start}
+.topbar-brand{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:inline-block;margin:0;white-space:nowrap;text-align:center;
+  font-size:16px;letter-spacing:1.15px;z-index:1;
+}
+.top-menu-panel .brand{display:none}
+@media(max-width:650px){
+  .topbar-brand{font-size:13px;letter-spacing:.75px}
+}
+@media(max-width:360px){
+  .topbar-brand{font-size:11px;letter-spacing:.45px}
+}
