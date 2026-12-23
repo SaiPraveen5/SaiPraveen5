@@ -2600,3 +2600,93 @@ body::before{
   .entry-button::after,.hero-actions .btn-primary::after,.nav-cta::after{display:none}
   .project-art::after{transition:none}
 }
+
+
+/* === Aurora studio layer: expressive type, richer surfaces and lobby motion === */
+:root{
+  --gradient-spectrum:linear-gradient(105deg,#f7fbff 0%,#8be9ff 22%,#9b9cff 48%,#e5a5ff 72%,#ff9bba 100%);
+  --gradient-warm:linear-gradient(110deg,#ffb199 0%,#ff6b83 42%,#c5a4ff 100%);
+}
+.gradient-text,.entry-content h1 span,.entry-monogram span,.section-kicker,.project-type,.credential-year,.edu-year{
+  background:var(--gradient-spectrum);background-size:220% 220%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:spectrum-flow 9s ease-in-out infinite alternate;
+}
+@keyframes spectrum-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.section h2,.section-title,.contact-section h2{
+  background:linear-gradient(100deg,#fff 0%,#b6dfff 42%,#d2b4ff 76%,#fff 100%);
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:heading-shimmer 13s ease-in-out infinite alternate;
+}
+@keyframes heading-shimmer{to{background-position:100% center}}
+.entry-content h1{
+  background:linear-gradient(110deg,#fff 4%,#a8eaff 32%,#b9a5ff 65%,#ffb3d0 96%);
+  background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:lobby-title-glow 8s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 22px rgba(107,170,255,.12));
+}
+@keyframes lobby-title-glow{to{background-position:100% center;filter:drop-shadow(0 0 30px rgba(163,129,255,.25))}}
+.portfolio-entry{isolation:isolate}
+.portfolio-entry::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.42;
+  background:repeating-linear-gradient(180deg,transparent 0 5px,rgba(150,205,255,.025) 6px 7px);
+  mask-image:linear-gradient(transparent,black 18%,black 82%,transparent);
+  animation:lobby-scan 16s linear infinite;
+}
+.portfolio-entry::after{
+  content:"";position:absolute;inset:8% 5%;z-index:0;pointer-events:none;border:1px solid rgba(142,185,255,.09);
+  border-radius:28px;box-shadow:inset 0 0 90px rgba(68,126,255,.035),0 0 70px rgba(111,92,255,.04);
+  animation:lobby-frame 7s ease-in-out infinite alternate;
+}
+@keyframes lobby-scan{from{transform:translateY(-2%)}to{transform:translateY(2%)}}
+@keyframes lobby-frame{to{border-color:rgba(175,139,255,.2);box-shadow:inset 0 0 120px rgba(68,126,255,.07),0 0 90px rgba(111,92,255,.1)}}
+.entry-content{z-index:2}
+.entry-tech-tag{
+  border:1px solid rgba(117,193,255,.32);
+  background:linear-gradient(120deg,rgba(13,24,45,.82),rgba(35,20,58,.72));
+  box-shadow:0 8px 34px rgba(0,0,0,.28),0 0 24px rgba(81,157,255,.1);
+  backdrop-filter:blur(12px);
+  animation:tag-hover 5s ease-in-out infinite alternate,tag-border 7s linear infinite;
+}
+.entry-tech-api{animation-delay:-1.4s}
+.entry-tech-ui{animation-delay:-2.8s}
+@keyframes tag-hover{to{transform:translate3d(0,-9px,0)}}
+@keyframes tag-border{50%{border-color:rgba(190,137,255,.5)}}
+.entry-button{
+  background:linear-gradient(105deg,#e50914 0%,#a22be2 48%,#267eea 100%);
+  background-size:220% 100%;box-shadow:0 12px 36px rgba(110,58,210,.28),0 0 0 1px rgba(255,255,255,.12) inset;
+  transition:background-position .6s ease,transform .35s ease,box-shadow .35s ease;
+}
+.entry-button:hover{background-position:100% 0;transform:translateY(-3px);box-shadow:0 16px 44px rgba(83,111,255,.32),0 0 28px rgba(153,104,255,.2)}
+.entry-monogram{box-shadow:0 0 30px rgba(111,153,255,.12),inset 0 0 24px rgba(163,119,255,.08);animation:monogram-pulse 4s ease-in-out infinite}
+@keyframes monogram-pulse{50%{box-shadow:0 0 48px rgba(111,153,255,.24),inset 0 0 32px rgba(163,119,255,.16)}}
+.feature-card,.project-card,.credential-card,.toolkit-card,.education-card,.language-item{
+  background-image:linear-gradient(145deg,rgba(36,47,72,.42),rgba(18,17,27,.94) 58%,rgba(37,20,39,.38));
+}
+.feature-card::after,.credential-card::after,.language-item::after,.education-card::after{
+  content:"";position:absolute;top:0;left:-130%;width:65%;height:100%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(151,203,255,.09),transparent);
+  transform:skewX(-18deg);transition:left .85s cubic-bezier(.2,.7,.2,1);
+}
+.feature-card:hover::after,.credential-card:hover::after,.language-item:hover::after,.education-card:hover::after{left:150%}
+.skill-list span,.current-tag{
+  background:linear-gradient(115deg,rgba(40,55,84,.62),rgba(43,24,49,.58));
+  border-color:rgba(138,171,230,.25);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.skill-list span:hover{border-color:rgba(128,197,255,.7);box-shadow:0 0 20px rgba(81,151,255,.13)}
+.timeline-item:before{background:linear-gradient(145deg,#7ce6ff,#a68aff,#ff879e);box-shadow:0 0 18px rgba(119,164,255,.65)}
+.timeline{border-image:linear-gradient(to bottom,rgba(100,190,255,.65),rgba(168,120,255,.3),rgba(255,120,160,.15)) 1}
+.project-red .project-art{background:radial-gradient(circle at 25% 25%,#a34a70,#27121d 72%)}
+.project-purple .project-art{background:radial-gradient(circle at 72% 30%,#6554a7,#171326 72%)}
+.project-blue .project-art{background:radial-gradient(circle at 48% 35%,#287b91,#101b2c 72%)}
+@media(max-width:650px){
+  .portfolio-entry::after{inset:3% 3%;border-radius:18px}
+  .entry-tech-tag{backdrop-filter:blur(7px)}
+  .section h2,.section-title,.contact-section h2{animation-duration:18s}
+}
+@media(prefers-reduced-motion:reduce){
+  .gradient-text,.entry-content h1 span,.entry-monogram span,.section-kicker,.project-type,.credential-year,.edu-year,
+  .section h2,.section-title,.contact-section h2,.entry-content h1,.portfolio-entry::before,.portfolio-entry::after,
+  .entry-tech-tag,.entry-monogram{animation:none!important}
+  .feature-card::after,.credential-card::after,.language-item::after,.education-card::after{display:none}
+}
