@@ -1643,6 +1643,42 @@ section:nth-of-type(even){background:linear-gradient(115deg,rgba(99,102,241,.035
 @media(hover:none){.stack-chip{animation:none}}
 @media(prefers-reduced-motion:reduce){.stack-chip{animation:none;transition:none}.stack-chip:hover{transform:none}.stack-chip:after{display:none}}
 
+
+/* Professional cinematic polish: layered gradients, restrained motion and depth */
+:root{--pro-indigo:#6366f1;--pro-cyan:#06b6d4;--pro-violet:#8b5cf6;--pro-rose:#ec4899;--pro-glass:rgba(15,23,42,.62)}
+html{scroll-behavior:smooth}
+body{background-color:#080b14;background-image:radial-gradient(ellipse at 8% 12%,rgba(99,102,241,.19),transparent 34%),radial-gradient(ellipse at 92% 22%,rgba(6,182,212,.13),transparent 30%),radial-gradient(ellipse at 50% 92%,rgba(139,92,246,.12),transparent 38%),linear-gradient(145deg,#080b14 0%,#0b1020 52%,#090d19 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,black,transparent 78%)}
+#portfolio-header{background:rgba(8,11,20,.76);border-bottom:1px solid rgba(148,163,184,.13);backdrop-filter:blur(22px);box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.portfolio-brand{background:linear-gradient(100deg,#fff 8%,#a5b4fc 48%,#67e8f9 92%);background-size:180% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:pro-gradient 8s ease-in-out infinite}
+.portfolio-navigation a{transition:color .25s ease,text-shadow .25s ease,transform .25s ease}
+.portfolio-navigation a:hover{color:#67e8f9;text-shadow:0 0 18px rgba(6,182,212,.38);transform:translateY(-2px)}
+.container.hero{position:relative;isolation:isolate}
+.container.hero:before{content:"";position:absolute;z-index:-1;inset:-5% -8%;pointer-events:none;background:radial-gradient(ellipse at 18% 48%,rgba(99,102,241,.2),transparent 42%),radial-gradient(ellipse at 78% 44%,rgba(6,182,212,.16),transparent 38%);filter:blur(26px);animation:pro-aurora 13s ease-in-out infinite alternate}
+.container.hero h1,.container.hero h2{letter-spacing:-.045em}
+.container.hero h1 span,.container.hero h1 strong{background:linear-gradient(105deg,#f8fafc 4%,#a5b4fc 38%,#67e8f9 72%,#c4b5fd 100%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:pro-gradient 9s ease-in-out infinite}
+section{position:relative}
+.section-head h2{background:linear-gradient(100deg,#f8fafc 0%,#c7d2fe 52%,#a5f3fc 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.section-head .kicker{color:#67e8f9;text-shadow:0 0 18px rgba(6,182,212,.22)}
+.card{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(148,163,184,.16);background:linear-gradient(145deg,rgba(17,24,39,.82),rgba(15,23,42,.66));backdrop-filter:blur(16px);box-shadow:0 12px 34px rgba(0,0,0,.16);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .35s ease}
+.card:after{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;opacity:.55;background:linear-gradient(90deg,transparent,#818cf8,#22d3ee,transparent);transform:scaleX(.35);transform-origin:center;transition:transform .45s ease,opacity .45s ease;pointer-events:none}
+.card:hover{transform:translateY(-7px) perspective(1000px) rotateX(1.5deg);border-color:rgba(103,232,249,.42);box-shadow:0 24px 58px rgba(2,6,23,.38),0 0 28px rgba(99,102,241,.12)}
+.card:hover:after{transform:scaleX(1);opacity:1}
+.card h3{color:#f1f5f9;transition:color .25s ease}
+.card:hover h3{color:#a5f3fc}
+.chip{border-color:rgba(148,163,184,.2);background:linear-gradient(120deg,rgba(99,102,241,.10),rgba(6,182,212,.07));color:#dbeafe;transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.chip:hover{transform:translateY(-3px);border-color:rgba(103,232,249,.55);background:linear-gradient(120deg,rgba(99,102,241,.24),rgba(6,182,212,.18));box-shadow:0 8px 20px rgba(6,182,212,.1)}
+.pill,button,.button{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.pill:hover,button:hover,.button:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12px 28px rgba(99,102,241,.2)}
+a:focus-visible,button:focus-visible{outline:2px solid #67e8f9;outline-offset:4px;border-radius:8px}
+.reveal{transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1),filter .75s ease}
+.reveal.visible{animation:pro-rise .75s both}
+@keyframes pro-gradient{0%,100%{background-position:0% center}50%{background-position:100% center}}
+@keyframes pro-aurora{0%{transform:translate3d(-1.5%,0,0) scale(.96);opacity:.68}100%{transform:translate3d(1.5%,1%,0) scale(1.04);opacity:1}}
+@keyframes pro-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.card:hover{transform:translateY(-3px)}body:after{background-size:38px 38px}}
+@media(prefers-reduced-motion:reduce){.portfolio-brand,.container.hero:before,.container.hero h1 span,.container.hero h1 strong,.reveal.visible{animation:none!important}.card,.chip,.pill,button,.button{transition:none!important}.card:hover,.chip:hover,.pill:hover,button:hover,.button:hover{transform:none}}
+
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
