@@ -298,9 +298,79 @@ body{
  .contact-link:before{transition:none}
 }
 
+
+ 
+/* Site-wide visual refinement: layered gradients, editorial cards and responsive navigation */
+:root{--glass-edge:rgba(255,255,255,.2);--soft-shadow:0 24px 70px rgba(0,0,0,.16)}
+html{scroll-behavior:smooth}
+::selection{background:rgba(229,9,20,.35);color:#fff}
+.nav{border-bottom-color:rgba(255,255,255,.11)}
+.navin{gap:14px}
+.brand{font-size:.9rem;letter-spacing:.11em;text-shadow:0 3px 18px rgba(229,9,20,.18)}
+.nav-resume{border-radius:999px;background:linear-gradient(120deg,rgba(255,255,255,.12),rgba(255,255,255,.045));border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px rgba(255,255,255,.17),0 8px 24px rgba(0,0,0,.1)}
+.menu-toggle{display:none;width:44px;height:44px;padding:11px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);cursor:pointer}
+.menu-toggle span{display:block;height:2px;margin:4px 0;border-radius:5px;background:var(--text);transition:transform .25s,opacity .25s}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(6px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6px) rotate(-45deg)}
+.hero{min-height:min(760px,calc(100svh - 70px));padding-top:clamp(58px,8vw,108px);padding-bottom:clamp(58px,8vw,108px)}
+.hero>div:first-child{position:relative;z-index:2}
+.hero h1{max-width:900px}
+.hero .actions{gap:14px}
+.hero .actions .pill{min-height:52px;padding-inline:22px;border-radius:17px}
+.hero .actions .primary{box-shadow:0 14px 34px rgba(229,9,20,.28),inset 0 1px rgba(255,255,255,.28)}
+.portrait-wrap{filter:drop-shadow(0 28px 40px rgba(0,0,0,.14))}
+section{padding-top:clamp(62px,7vw,92px);padding-bottom:clamp(62px,7vw,92px)}
+.section-head{position:relative;padding-bottom:6px}
+.section-head .kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--red) 27%,var(--line));background:linear-gradient(110deg,rgba(229,9,20,.09),rgba(120,87,255,.08));box-shadow:inset 0 1px rgba(255,255,255,.08)}
+.section-head h2{margin-top:14px}
+.section-head p{font-size:1rem;line-height:1.8}
+.grid{gap:clamp(14px,2vw,21px)}
+.card{border-radius:clamp(20px,2.5vw,30px);padding:clamp(20px,2.4vw,28px);box-shadow:0 12px 34px rgba(0,0,0,.09),inset 0 1px rgba(255,255,255,.045)}
+.card:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.045);pointer-events:none}
+.card h3{letter-spacing:-.025em}
+.card p{line-height:1.75}
+.meta{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:8px;background:rgba(229,9,20,.075);font-size:.7rem}
+.chip{border-radius:12px;padding:8px 12px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.07)}
+.timeline{gap:21px}
+.timeline .card{border-radius:25px}
+.footer{align-items:center}
+.footer a{transition:transform .25s,color .25s}
+.footer a:hover{color:var(--text)}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:25;width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.24);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.06));color:var(--text);font-size:1.25rem;box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.2);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,border-color .25s}
+.back-top.visible{opacity:1;visibility:visible;transform:none}
+.back-top:hover{transform:translateY(-5px);border-color:var(--red)}
+@media(max-width:850px){
+ .menu-toggle{display:block;margin-left:auto}
+ .nav-resume{display:none}
+ .links{display:flex;position:absolute;top:calc(100% + 9px);left:15px;right:15px;flex-direction:column;align-items:stretch;gap:3px;padding:12px;border:1px solid var(--line);border-radius:23px;background:rgba(11,16,32,.94);box-shadow:0 22px 55px rgba(0,0,0,.32);backdrop-filter:blur(24px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s,transform .22s,visibility .22s}
+ .links.open{opacity:1;visibility:visible;transform:none}
+ .links a{padding:10px 13px;border-radius:12px;font-size:.92rem}
+ .links a:hover,.links a.active{background:rgba(255,255,255,.08)}
+ .links a:after{display:none}
+ .navin{position:relative}
+}
+@media(prefers-color-scheme:light){
+ .links{background:rgba(250,252,255,.96);box-shadow:0 22px 55px rgba(49,64,110,.18)}
+ .menu-toggle{background:rgba(255,255,255,.75)}
+ .card{box-shadow:0 14px 36px rgba(49,64,110,.075),inset 0 1px rgba(255,255,255,.8)}
+ .chip{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(238,242,252,.82))}
+ .back-top{background:rgba(255,255,255,.8);color:#17213a;border-color:rgba(42,59,96,.18)}
+}
+@media(max-width:700px){
+ .hero{min-height:unset;padding-top:48px;padding-bottom:64px}
+ .hero .actions{display:grid;grid-template-columns:1fr;max-width:330px;margin:25px auto 0}
+ .hero .actions .pill{width:100%}
+ .section-head h2{font-size:clamp(1.9rem,9vw,2.6rem)}
+ .back-top{right:14px;bottom:14px;width:44px;height:44px;border-radius:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .menu-toggle span,.links,.back-top{transition:none}
+}
+
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
-<header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav><a class="pill" href="./resume.html">View Resume ↗</a><a class="pill icon-link social-linkedin" href="https://www.linkedin.com/in/saipraveen-arjunan-6938b5188/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V8.99h3.56v11.46ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.19 0 22.21 0h.01Z"/></svg></a></div></header>
+<header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" id="primary-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button><a class="pill nav-resume" href="./resume.html">View Resume ↗</a><a class="pill icon-link social-linkedin" href="https://www.linkedin.com/in/saipraveen-arjunan-6938b5188/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V8.99h3.56v11.46ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.19 0 22.21 0h.01Z"/></svg></a></div></header>
 <main id="home" tabindex="-1"><div class="wrap hero"><div><div class="hello-greeting" aria-label="Hello, I am SaiPraveen"><span class="hello-avatar" aria-hidden="true"><span class="avatar-person">🧑🏻‍💻</span><span class="wave-hand">👋</span></span><span class="hello-copy"><span class="hello-small">A warm welcome</span><strong>Hello, I’m <span>SaiPraveen</span></strong></span><span class="hello-spark" aria-hidden="true">✦</span></div><div class="eyebrow">Java Software Engineer · Backend & Full-Stack Development</div><h1>Turning Bold Ideas Into<br><span>Powerful Digital Experiences.</span></h1><p class="lead">SaiPraveen Arjunan — Technologist.</p><div class="actions"><a class="pill primary" href="#experience">Explore my journey ↓</a><a class="pill" href="./resume.html">View my resume ↗</a></div></div><div class="portrait-wrap"><div class="orbit"></div><div class="portrait" role="img" aria-label="SaiPraveen Arjunan profile photo placeholder">SA</div><div class="tech-orbit" aria-hidden="true"><span class="tech-tag java"><b>☕</b> JAVA</span><span class="tech-tag js"><b>JS</b> JAVASCRIPT</span><span class="tech-tag spring"><b>✦</b> SPRING BOOT</span></div></div></div>
 <section id="about"><div class="wrap"><div class="section-head reveal"><div class="kicker">01 / Profile</div><h2>About me.</h2><p>Java Developer with 3+ years of experience in Java development, specialising in Java, Spring Boot and RESTful API design. Experienced in building scalable, enterprise-grade applications, with a focus on full-stack development, machine learning and IoT systems. My work has grown from primarily Java development into broader polyglot engineering, supported by database and cloud infrastructure experience across MySQL, MongoDB, Oracle and AWS. I value adaptability, continuous learning and collaborative problem-solving, and enjoy turning complex requirements into reliable software.</p></div><div class="grid"><article class="card reveal"><div class="meta">ENGINEERING FOCUS</div><h3>Backend & API development</h3><p>Java services, Spring Boot applications, REST API design, integration and maintainable application architecture.</p></article><article class="card reveal"><div class="meta">BROAD TECH INTERESTS</div><h3>Beyond the backend</h3><p>Full-stack development, relational and NoSQL databases, cloud infrastructure, machine learning, IoT and process automation.</p></article></div></div></section>
 <section id="experience"><div class="wrap"><div class="section-head reveal"><div class="kicker">02 / Career</div><h2>Experience.</h2><p>Professional roles and internships, presented in reverse chronological order.</p></div><div class="timeline">
@@ -376,4 +446,27 @@ if('IntersectionObserver'in window){const revealObserver=new IntersectionObserve
 const sections=[...document.querySelectorAll('main section[id]')];const navLinks=[...document.querySelectorAll('.links a')];const sectionObserver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>sectionObserver.observe(s));
 }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
 if(!reduceMotion){document.querySelectorAll('.card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')});card.addEventListener('pointerleave',()=>{card.style.removeProperty('--mx');card.style.removeProperty('--my')})})}
+
+ 
+/* Accessible mobile navigation and quick return-to-top control */
+const menuButton=document.querySelector('.menu-toggle');
+const primaryNav=document.getElementById('primary-navigation');
+if(menuButton&&primaryNav){
+ const closeMenu=()=>{menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');primaryNav.classList.remove('open')};
+ menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');primaryNav.classList.toggle('open',open)});
+ primaryNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+ window.addEventListener('resize',()=>{if(window.innerWidth>850)closeMenu()},{passive:true});
+}
+const backTop=document.createElement('a');
+backTop.className='back-top';
+backTop.href='#home';
+backTop.setAttribute('aria-label','Back to top');
+backTop.title='Back to top';
+backTop.textContent='↑';
+document.body.appendChild(backTop);
+function updateBackTop(){backTop.classList.toggle('visible',window.scrollY>520)}
+window.addEventListener('scroll',updateBackTop,{passive:true});
+updateBackTop();
+
 </script></body></html>
