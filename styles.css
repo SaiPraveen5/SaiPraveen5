@@ -2167,3 +2167,45 @@ body.intro-locked{overflow:hidden}
 :root[data-theme="light"] .resume-heading,:root[data-theme="light"] .resume-block{border-color:#e0e3e9}
 :root[data-theme="light"] .resume-heading>p,:root[data-theme="light"] .resume-block p,:root[data-theme="light"] .resume-role li{color:#626b78}
 :root[data-theme="light"] .resume-contact,:root[data-theme="light"] .resume-contact a{color:#4c5562}
+
+
+/* Readable text contrast for both appearance modes. */
+:root[data-theme="dark"]{color-scheme:dark;--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--text:#f5f5f5;--muted:#b0b0b0;--line:#292929}
+:root[data-theme="dark"] body{background:#090909;color:#f5f5f5}
+:root[data-theme="dark"] .section h2,:root[data-theme="dark"] .section-title,:root[data-theme="dark"] .timeline-top h3,:root[data-theme="dark"] .education-card h3,:root[data-theme="dark"] .feature-card h3,:root[data-theme="dark"] .project-info h3,:root[data-theme="dark"] .credential-card h3,:root[data-theme="dark"] .activity-item h3,:root[data-theme="dark"] .language-item h3{color:#f5f5f5}
+:root[data-theme="dark"] .section-intro,:root[data-theme="dark"] .feature-card p,:root[data-theme="dark"] .timeline-body p,:root[data-theme="dark"] .timeline-body li,:root[data-theme="dark"] .education-card p,:root[data-theme="dark"] .project-info p,:root[data-theme="dark"] .credential-card p,:root[data-theme="dark"] .activity-item p,:root[data-theme="dark"] .language-item span,:root[data-theme="dark"] .resume-block p,:root[data-theme="dark"] .resume-role li{color:#b8b8b8}
+:root[data-theme="dark"] .company,:root[data-theme="dark"] .timeline-date,:root[data-theme="dark"] .skill-group h3,:root[data-theme="dark"] .muted,:root[data-theme="dark"] .edu-grade,:root[data-theme="dark"] .credential-note,:root[data-theme="dark"] .form-note{color:#a3a3a3}
+:root[data-theme="dark"] .text-link,:root[data-theme="dark"] .activity-item a,:root[data-theme="dark"] .social-links a,:root[data-theme="dark"] .resume-contact a{color:#f0f0f0}
+:root[data-theme="dark"] .project-info li,:root[data-theme="dark"] .project-info h4{color:#dedede}
+:root[data-theme="dark"] .toolkit-card,:root[data-theme="dark"] .toolkit-card h3,:root[data-theme="dark"] .toolkit-card p,:root[data-theme="dark"] .toolkit-overline{color:#f1f1f1}
+:root[data-theme="dark"] .toolkit-card p{color:#b5b5b5}
+:root[data-theme="dark"] .toolkit-tags span{color:#e5e5e5}
+:root[data-theme="light"] .project-info li,:root[data-theme="light"] .project-info h4{color:#4d5663}
+:root[data-theme="light"] .toolkit-card{background:linear-gradient(145deg,#fff,#f1f3f6);border-color:#e0e3e9;color:#242832}
+:root[data-theme="light"] .toolkit-card h3{color:#242832}
+:root[data-theme="light"] .toolkit-card p{color:#626b78}
+:root[data-theme="light"] .toolkit-overline{color:#a52b36}
+:root[data-theme="light"] .toolkit-tags span{background:#fff;color:#3d4551;border-color:#d9dde5}
+:root[data-theme="light"] .project-source a{color:#343b47}
+:root[data-theme="light"] .resume-block h2,:root[data-theme="light"] .resume-role h3,:root[data-theme="light"] .resume-project h3{color:#242832}
+:root[data-theme="light"] .resume-role span,:root[data-theme="light"] .resume-skills h3{color:#a52b36}
+:root[data-theme="light"] .resume-disclaimer{color:#68717d}
+:root[data-theme="light"] .edu-grade{color:#59616d}
+:root[data-theme="light"] .skill-group{background:linear-gradient(145deg,#fff,#f1f3f6);border-color:#e0e3e9}
+:root[data-theme="light"] .timeline-body{background:linear-gradient(145deg,#fff,#f1f3f6);border-color:#e0e3e9}
+:root[data-theme="light"] .timeline-body a,:root[data-theme="light"] .company a{color:#414b59}
+:root[data-theme="light"] .project-info h4{color:#303743}
+:root[data-theme="light"] .project-status{color:#68717d}
+:root[data-theme="light"] .credential-year,:root[data-theme="light"] .credential-id{color:#a52b36}
+:root[data-theme="light"] .activity-item{background:#fff}
+:root[data-theme="light"] .edu-mark{background:#fff0f1;color:#b42332;border-color:#f0cbd0}
+:root[data-theme="light"] .edu-score{background:#fff0f1;color:#9e2632;border-color:#efcbd0}
+:root[data-theme="light"] .btn-red{color:#fff}
+:root[data-theme="light"] .btn-ghost:hover{background:#fff;color:#17191e}
+:root[data-theme="light"] .nav a:after{background:#d52c39}
+:root[data-theme="light"] .topbar .brand span{color:#d52c39}
+:root[data-theme="light"] .section-kicker{color:#bd2633}
+:root[data-theme="light"] .hero-meta i{background:#d52c39}
+:root[data-theme="light"] .portrait-orbit-label{color:#59616d}
+:root[data-theme="light"] .project-card .project-info{color:#242832}
+:root[data-theme="light"] .contact-form input:focus,:root[data-theme="light"] .contact-form textarea:focus{border-color:#bd3541;box-shadow:0 0 0 3px rgba(189,53,65,.1)}
