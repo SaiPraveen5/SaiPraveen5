@@ -3567,3 +3567,74 @@ header.topbar>.topbar-brand span{
   header.topbar>a.topbar-brand,header.topbar>.topbar-brand{ text-shadow:none!important; }
   header.topbar>.topbar-brand span{ text-shadow:none!important; }
 }
+
+/* Cinematic glass evolution across the welcome lobby, portfolio and resume surfaces. */
+@keyframes portfolio-aurora{0%,100%{background-position:0% 50%,100% 50%,50% 0%}50%{background-position:100% 35%,0% 65%,55% 100%}}
+@keyframes lobby-content-rise{from{opacity:0;transform:translate3d(0,22px,0);filter:blur(4px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes holo-drift{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:-.4deg}}
+@keyframes footer-aura{0%,100%{opacity:.25;transform:scale(.94)}50%{opacity:.58;transform:scale(1.08)}}
+.portfolio-entry{
+ background-image:radial-gradient(ellipse at 18% 18%,rgba(75,171,255,.15),transparent 38%),radial-gradient(ellipse at 84% 76%,rgba(164,103,255,.15),transparent 42%),radial-gradient(ellipse at 55% 105%,rgba(255,112,164,.09),transparent 40%);
+ background-size:160% 160%,160% 160%,160% 160%;animation:portfolio-aurora 22s ease-in-out infinite;
+}
+.entry-content>*{animation:lobby-content-rise .78s cubic-bezier(.2,.75,.25,1) both}
+.entry-content>.entry-monogram{animation:lobby-content-rise .75s .06s both,monogram-pulse 4s ease-in-out infinite}
+.entry-content>.entry-overline{animation:lobby-content-rise .75s .14s both}
+.entry-content>h1{animation:lobby-content-rise .82s .22s both,signature-typeflow 14s ease-in-out infinite alternate}
+.entry-content>.entry-description{animation:lobby-content-rise .82s .3s both}
+.entry-content>.entry-skill-strip{animation:lobby-content-rise .82s .38s both}
+.entry-content>.entry-button{animation:lobby-content-rise .82s .46s both}
+.entry-content>.entry-footer{animation:lobby-content-rise .82s .54s both}
+.holo-panel{
+ transform-style:preserve-3d;border-color:rgba(151,194,255,.3);
+ background:linear-gradient(145deg,rgba(125,178,255,.16),rgba(22,29,51,.62) 52%,rgba(179,125,255,.14));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 48px rgba(0,0,0,.28),0 0 28px rgba(105,161,255,.1);
+ animation:holo-drift 7s ease-in-out infinite;
+}
+.holo-panel:nth-of-type(2){animation-delay:-1.6s}.holo-panel:nth-of-type(3){animation-delay:-3.2s}.holo-panel:nth-of-type(4){animation-delay:-4.8s}
+.top-menu-panel,.command-panel{
+ border-color:rgba(163,196,255,.25);
+ background:radial-gradient(ellipse at 0% 0%,rgba(92,162,255,.15),transparent 48%),linear-gradient(145deg,rgba(20,28,45,.98),rgba(12,14,25,.98) 62%,rgba(37,22,48,.97));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 90px rgba(0,0,0,.48),0 0 40px rgba(100,145,255,.1);
+}
+/* Unified dimensional card finish for every portfolio section and resume block. */
+#about .feature-card,#experience .timeline-body,#education .education-card,#skills .toolkit-card,#skills .skill-group,#projects .project-card,#certifications .credential-card,#activities .activity-item,#languages .language-item,#contact .contact-form,.resume-block,.resume-role,.resume-project{
+ position:relative;isolation:isolate;border-color:rgba(160,194,247,.24);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 15px 42px rgba(0,0,0,.22);
+ transition:transform .38s cubic-bezier(.2,.75,.25,1),border-color .38s ease,box-shadow .38s ease,background-color .38s ease;
+}
+#about .feature-card,#skills .toolkit-card,#projects .project-card,#certifications .credential-card,#education .education-card,#languages .language-item{
+ background-image:linear-gradient(145deg,rgba(44,67,103,.34),rgba(17,22,37,.12) 48%,rgba(101,59,108,.16));
+}
+#experience .timeline-body,#activities .activity-item,#contact .contact-form{
+ background-image:linear-gradient(125deg,rgba(69,112,169,.13),rgba(20,24,39,.12) 55%,rgba(143,91,154,.11));
+}
+#about .feature-card:hover,#experience .timeline-body:hover,#education .education-card:hover,#skills .toolkit-card:hover,#skills .skill-group:hover,#projects .project-card:hover,#certifications .credential-card:hover,#activities .activity-item:hover,#languages .language-item:hover,#contact .contact-form:focus-within,.resume-block:hover,.resume-role:hover,.resume-project:hover{
+ transform:translate3d(0,-6px,0) scale(1.008);border-color:rgba(143,207,255,.55);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 58px rgba(0,0,0,.35),0 0 30px rgba(106,160,255,.11);
+}
+#about .feature-icon,#skills .toolkit-icon,.edu-mark,.project-symbol,.credential-year,.footer-monogram{filter:drop-shadow(0 0 13px rgba(117,190,255,.2))}
+#skills .toolkit-tags span,#skills .skill-list span{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background .24s ease}
+#skills .toolkit-tags span:hover,#skills .skill-list span:hover{transform:translateY(-3px) scale(1.035);border-color:rgba(131,204,255,.6);box-shadow:0 8px 22px rgba(72,144,255,.13),inset 0 1px 0 rgba(255,255,255,.12)}
+#projects .project-art{isolation:isolate;background-size:170% 170%;transition:background-position .8s ease,filter .8s ease}
+#projects .project-card:hover .project-art{background-position:100% 0;filter:saturate(1.18) brightness(1.08)}
+#projects .project-card:hover .project-label{color:#fff;text-shadow:0 0 12px rgba(151,206,255,.5)}
+#contact .contact-layout{
+ background-image:radial-gradient(ellipse at 8% 0%,rgba(89,171,255,.19),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(184,117,225,.17),transparent 45%),linear-gradient(145deg,rgba(22,37,61,.97),rgba(12,17,29,.98));
+ background-size:160% 160%,160% 160%,100% 100%;animation:portfolio-aurora 24s ease-in-out infinite;
+}
+.site-footer{isolation:isolate}.site-footer::after{animation:footer-aura 8s ease-in-out infinite}
+.footer-monogram{transition:transform .35s ease,box-shadow .35s ease}
+.footer-signature:hover .footer-monogram{transform:translateY(-4px) rotate(-5deg);box-shadow:0 14px 35px rgba(91,158,255,.22),inset 0 1px 0 rgba(255,255,255,.2)}
+.footer-note{background:linear-gradient(100deg,#f4f8ff,#b9dfff 48%,#d9baff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(hover:hover) and (pointer:fine){
+ #about .feature-card:hover,#experience .timeline-body:hover,#education .education-card:hover,#skills .toolkit-card:hover,#skills .skill-group:hover,#projects .project-card:hover,#certifications .credential-card:hover,#activities .activity-item:hover,#languages .language-item:hover{will-change:transform,box-shadow}
+}
+@media(max-width:760px){
+ .portfolio-entry{background-size:210% 210%,210% 210%,210% 210%}.entry-content>*{animation-duration:.65s}.holo-panel{animation-duration:9s}
+ #about .feature-card:hover,#experience .timeline-body:hover,#education .education-card:hover,#skills .toolkit-card:hover,#skills .skill-group:hover,#projects .project-card:hover,#certifications .credential-card:hover,#activities .activity-item:hover,#languages .language-item:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .portfolio-entry,.entry-content>*,.holo-panel,#contact .contact-layout,.site-footer::after{animation:none!important}
+ #about .feature-card,#experience .timeline-body,#education .education-card,#skills .toolkit-card,#skills .skill-group,#projects .project-card,#certifications .credential-card,#activities .activity-item,#languages .language-item,#contact .contact-form,.resume-block,.resume-role,.resume-project{transition:none!important;transform:none!important;will-change:auto!important}
+}
