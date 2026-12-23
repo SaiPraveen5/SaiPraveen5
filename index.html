@@ -1448,6 +1448,42 @@ button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
 @media(hover:none){.card:hover,.ai-lab-card:hover,.contact-link:hover{transform:none}.pill:hover,.primary:hover,.connect-submit:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero:before{animation:none!important}.card,.ai-lab-card,.pill,.primary,.connect-submit,.contact-link{transition:none!important}.pill:before,.primary:before,.connect-submit:before{display:none}}
 
+
+/* ===== IMMERSIVE EXPERIENCE LAYER: gradients, spatial depth and adaptive motion ===== */
+:root{--immersive-cyan:#5df1df;--immersive-violet:#9b8cff;--immersive-rose:#ff78b8;--immersive-spot-x:50%;--immersive-spot-y:30%;--immersive-progress:0}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{isolation:isolate;background-color:#080c19;background-image:radial-gradient(ellipse at 8% 5%,rgba(94,115,255,.19),transparent 33%),radial-gradient(ellipse at 92% 18%,rgba(255,79,155,.12),transparent 31%),radial-gradient(ellipse at 48% 78%,rgba(45,222,205,.075),transparent 38%),linear-gradient(180deg,#080c19 0%,#0c1021 48%,#080c19 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.34;background:radial-gradient(520px circle at var(--immersive-spot-x) var(--immersive-spot-y),rgba(104,137,255,.13),transparent 72%);transition:opacity .35s ease}
+#immersive-progress{position:fixed;z-index:9999;top:0;left:0;width:100%;height:3px;pointer-events:none;background:rgba(255,255,255,.07)}
+#immersive-progress span{display:block;width:100%;height:100%;transform:scaleX(var(--immersive-progress));transform-origin:left center;background:linear-gradient(90deg,var(--red,#e50914),var(--immersive-violet),var(--immersive-cyan),var(--immersive-rose));box-shadow:0 0 18px rgba(113,145,255,.75)}
+main{perspective:1400px}
+main>section{position:relative;isolation:isolate;scroll-margin-top:104px}
+main>section:before{content:"";position:absolute;z-index:-1;inset:8% -5vw;border-radius:48px;pointer-events:none;opacity:.42;background:radial-gradient(ellipse at 12% 25%,rgba(105,125,255,.105),transparent 48%),radial-gradient(ellipse at 88% 75%,rgba(60,225,204,.07),transparent 48%);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+main>section:nth-of-type(3n+2):before{background:radial-gradient(ellipse at 82% 22%,rgba(255,91,161,.10),transparent 48%),radial-gradient(ellipse at 15% 80%,rgba(116,100,255,.09),transparent 48%)}
+.section-head h2,.hero h1,.hello-copy strong{background-image:linear-gradient(110deg,#fff 5%,#d9e3ff 36%,#9cafff 62%,#7cebdc 88%,#fff);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:immersive-text-flow 12s linear infinite}
+@keyframes immersive-text-flow{to{background-position:220% center}}
+.card,.ai-lab-card,.project-card,.skill-card,.experience-card{transform-style:preserve-3d;backface-visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),border-color .4s ease,box-shadow .5s ease,background .5s ease}
+.card:hover,.ai-lab-card:hover,.project-card:hover,.skill-card:hover,.experience-card:hover{border-color:rgba(137,164,255,.48);box-shadow:0 26px 70px rgba(0,0,0,.28),0 0 34px rgba(108,131,255,.12)}
+a,button{transition:color .25s ease,background-color .3s ease,border-color .3s ease,box-shadow .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.portfolio-navigation a{position:relative;isolation:isolate}
+.portfolio-navigation a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;border-radius:4px;background:linear-gradient(90deg,var(--immersive-violet),var(--immersive-cyan));transition:right .3s ease}
+.portfolio-navigation a:hover:after,.portfolio-navigation a:focus-visible:after{right:0}
+.hero .portrait,.portrait{transform-style:preserve-3d;filter:drop-shadow(0 24px 42px rgba(74,103,255,.2))}
+.hero .portrait img,.portrait img{transform:translateZ(22px);transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s ease}
+.hero .portrait:hover img,.portrait:hover img{transform:translateZ(38px) scale(1.035);filter:saturate(1.12)}
+button:active,.primary:active,.connect-submit:active{transform:translateY(1px) scale(.985)}
+input,textarea,select{transition:border-color .25s ease,box-shadow .3s ease,background .3s ease}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(115,137,255,.14),0 0 24px rgba(115,137,255,.10)!important}
+.reveal{will-change:transform,opacity}
+@supports(animation-timeline:view()){
+ main>section .section-head{animation:section-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 42%}
+ @keyframes section-arrive{from{opacity:.45;transform:translateY(28px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+}
+@media(max-width:900px){main>section:before{inset:5% -2vw;border-radius:30px}.hero{gap:28px}.card,.ai-lab-card,.project-card,.skill-card,.experience-card{transform:none!important}}
+@media(max-width:680px){html{scroll-padding-top:84px}body:after{display:none}main>section:before{inset:3% 0;border-radius:22px;opacity:.25}.section-head h2,.hero h1,.hello-copy strong{animation:none;background-size:100% auto}.portfolio-navigation a:after{display:none}}
+@media(max-width:420px){#immersive-progress{height:2px}.hero{padding-top:24px}.hello-copy strong{line-height:1.15}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:after{display:none}#immersive-progress span{transition:none}.section-head h2,.hero h1,.hello-copy strong{animation:none}main>section .section-head{animation:none!important}.card,.ai-lab-card,.project-card,.skill-card,.experience-card,.hero .portrait img,.portrait img{transition:none!important;transform:none!important}}
+
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
@@ -1693,4 +1729,16 @@ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entr
 })();
 </script>
 
+<script>
+
+/* Accessible scroll state + subtle pointer atmosphere; motion adapts to device preferences */
+(()=>{const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const root=document.documentElement;
+ const bar=document.createElement('div');bar.id='immersive-progress';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Page reading progress');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.innerHTML='<span></span>';document.body.prepend(bar);
+ let ticking=false;const update=()=>{const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);const p=Math.min(1,Math.max(0,scrollY/max));root.style.setProperty('--immersive-progress',p);bar.setAttribute('aria-valuenow',String(Math.round(p*100)));ticking=false};
+ addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});addEventListener('resize',update,{passive:true});update();
+ const sections=[...document.querySelectorAll('main section[id]')];sections.forEach(s=>{const h=s.querySelector('h2,h1');if(h&&!s.hasAttribute('aria-label'))s.setAttribute('aria-label',h.textContent.trim())});
+ if(!reduce&&matchMedia('(pointer:fine)').matches){let queued=false,x=50,y=30;addEventListener('pointermove',e=>{x=e.clientX/innerWidth*100;y=e.clientY/innerHeight*100;if(!queued){requestAnimationFrame(()=>{root.style.setProperty('--immersive-spot-x',x+'%');root.style.setProperty('--immersive-spot-y',y+'%');queued=false});queued=true}},{passive:true})}
+})();
+
+</script>
 </body></html>
