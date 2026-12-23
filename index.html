@@ -1626,6 +1626,23 @@ section:nth-of-type(even){background:linear-gradient(115deg,rgba(99,102,241,.035
 @media(max-width:700px){.hero:after{right:-16%;top:2%;opacity:.55}.hero:before{inset:0 -8%}.card{backdrop-filter:blur(10px)}}
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero h1,.hero h1 span,.hello-copy strong span{animation:none!important}.reveal{transform:none;transition:none}}
 
+
+/* Animated 3D frontend stack chips — kept inside the original Frameworks & APIs card */
+.frameworks-card{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,rgba(6,182,212,.12),transparent 43%),linear-gradient(145deg,rgba(17,24,39,.96),rgba(22,25,53,.9))}
+.frameworks-card:after{content:"";position:absolute;z-index:-1;right:-34px;top:-48px;width:142px;height:142px;border:1px solid rgba(103,232,249,.18);border-radius:50%;box-shadow:0 0 0 12px rgba(99,102,241,.035),0 0 0 27px rgba(6,182,212,.025),inset 0 0 28px rgba(99,102,241,.08);pointer-events:none}
+.stack-chip{position:relative;display:inline-flex!important;align-items:center;gap:8px;overflow:hidden;border:1px solid rgba(129,140,248,.42)!important;background:linear-gradient(120deg,rgba(99,102,241,.25),rgba(6,182,212,.18),rgba(99,102,241,.2))!important;background-size:220% 220%!important;color:#f8fafc!important;box-shadow:0 7px 18px rgba(3,7,18,.28),inset 0 1px rgba(255,255,255,.16);transform-style:preserve-3d;animation:stack-chip-float 4.8s ease-in-out infinite,stack-chip-shimmer 7s ease-in-out infinite;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease}
+.stack-chip:nth-of-type(5){animation-delay:-1.1s,-2s}
+.stack-chip:nth-of-type(6){animation-delay:-2.2s,-4s}
+.stack-chip:nth-of-type(7){animation-delay:-3.1s,-5s}
+.stack-chip:before{content:attr(data-mark);display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 4px;border-radius:7px;background:linear-gradient(145deg,#6366f1,#06b6d4);color:white;font-size:10px;font-weight:900;letter-spacing:-.5px;box-shadow:0 2px 10px rgba(6,182,212,.25);transform:translateZ(9px)}
+.stack-chip:after{content:"";position:absolute;inset:0;left:-130%;width:70%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-22deg);transition:left .65s ease;pointer-events:none}
+.stack-chip:hover{z-index:2;transform:perspective(650px) rotateX(9deg) rotateY(-9deg) translateY(-5px) scale(1.045);border-color:rgba(103,232,249,.85)!important;box-shadow:0 15px 28px rgba(6,182,212,.18),0 7px 18px rgba(99,102,241,.2),inset 0 1px rgba(255,255,255,.24)}
+.stack-chip:hover:after{left:150%}
+@keyframes stack-chip-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes stack-chip-shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(hover:none){.stack-chip{animation:none}}
+@media(prefers-reduced-motion:reduce){.stack-chip{animation:none;transition:none}.stack-chip:hover{transform:none}.stack-chip:after{display:none}}
+
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
@@ -1640,7 +1657,7 @@ section:nth-of-type(even){background:linear-gradient(115deg,rgba(99,102,241,.035
 </div><p class="subtle" style="margin-top:18px"></p></div></section>
 <section id="skills"><div class="wrap"><div class="section-head reveal"><div class="kicker">03 / Toolkit</div><h2>Technical skills.</h2></div><div class="grid">
 <article class="card reveal"><h3>Programming & web</h3><div class="chips"><span class="chip">Java</span><span class="chip">J2EE</span><span class="chip">JavaScript</span><span class="chip">Kotlin</span><span class="chip">HTML</span><span class="chip">HTML5</span><span class="chip">CSS</span><span class="chip">CSS3</span><span class="chip">Web3 Fundamentals</span><span class="chip">Bootstrap</span><span class="chip">ASP.NET MVC</span></div></article>
-<article class="card reveal"><h3>Frameworks & APIs</h3><div class="chips"><span class="chip">Spring Boot</span><span class="chip">Spring Cloud</span><span class="chip">RESTful APIs</span><span class="chip">Full-Stack Development</span></div></article>
+<article class="card reveal frameworks-card"><h3>Frameworks & APIs</h3><div class="chips"><span class="chip">Spring Boot</span><span class="chip">Spring Cloud</span><span class="chip">RESTful APIs</span><span class="chip">Full-Stack Development</span><span class="chip stack-chip" data-mark="R">React.js + Tailwind CSS</span><span class="chip stack-chip" data-mark="N">Next.js + Tailwind CSS</span><span class="chip stack-chip" data-mark="&lt;/&gt;">HTML + CSS + JavaScript</span></div></article>
 <article class="card reveal"><h3>Databases & cloud</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Oracle</span><span class="chip">PostgreSQL</span><span class="chip">AWS</span></div></article>
 <article class="card reveal"><h3>Tools & automation</h3><div class="chips"><span class="chip">Git</span><span class="chip">Maven</span><span class="chip">Docker</span><span class="chip">Kafka</span><span class="chip">UiPath</span><span class="chip">RPA</span></div></article>
 <article class="card reveal"><h3>Artificial intelligence</h3><p class="subtle">Core AI concepts and applications.</p><div class="chips"><span class="chip">Artificial Intelligence Fundamentals</span><span class="chip">AI Applications</span><span class="chip">Knowledge Representation Concepts</span><span class="chip">Automation & AI Applications</span></div></article>
