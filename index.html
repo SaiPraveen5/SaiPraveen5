@@ -501,6 +501,61 @@ section{padding-block:var(--section-space);scroll-margin-top:88px}
  .card:hover,.language-card:hover{transform:none}
 }
 
+
+/* Cinematic visual polish — subtle motion and depth throughout the page */
+main{position:relative;isolation:isolate}
+main section{position:relative;isolation:isolate}
+main section:before{content:"";position:absolute;z-index:-1;top:8%;right:max(-95px,calc((100vw - 1320px)/2));width:clamp(170px,24vw,330px);aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--a) 18%,transparent);background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--a) 13%,transparent),transparent 68%);box-shadow:0 0 0 18px color-mix(in srgb,var(--a) 2%,transparent),0 0 0 42px color-mix(in srgb,var(--b) 2%,transparent);opacity:.65;pointer-events:none;animation:ambientOrbit 24s linear infinite}
+main section:nth-of-type(even):before{right:auto;left:max(-110px,calc((100vw - 1340px)/2));top:24%;border-color:color-mix(in srgb,var(--b) 18%,transparent);animation-duration:30s;animation-direction:reverse}
+main section:nth-of-type(3n):before{top:5%;width:clamp(130px,18vw,240px);opacity:.42}
+@keyframes ambientOrbit{0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(0,16px,0) rotate(12deg) scale(1.045)}}
+.hero{position:relative;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(1px)}
+.hero:before{width:clamp(220px,34vw,440px);aspect-ratio:1;right:-7%;top:4%;border:1px solid color-mix(in srgb,var(--a) 20%,transparent);box-shadow:0 0 0 22px color-mix(in srgb,var(--a) 2%,transparent),0 0 0 54px color-mix(in srgb,var(--b) 2%,transparent);animation:heroOrbit 18s ease-in-out infinite}
+.hero:after{width:9px;height:9px;right:13%;top:18%;background:var(--b);box-shadow:0 0 18px var(--b),-125px 185px 0 2px color-mix(in srgb,var(--a) 75%,transparent),-125px 185px 18px var(--a);animation:floatSpark 5s ease-in-out infinite}
+@keyframes heroOrbit{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(16deg) scale(1.06)}}
+@keyframes floatSpark{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(-18px);opacity:1}}
+.portrait-wrap{animation:morph 10s ease-in-out infinite,portraitFloat 6s ease-in-out infinite;will-change:transform}
+@keyframes portraitFloat{0%,100%{translate:0 0}50%{translate:0 -11px}}
+.card{position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);transition:transform .38s cubic-bezier(.2,.8,.2,1),border-color .38s,box-shadow .38s}
+.card:before{content:"";position:absolute;z-index:-1;inset:0;opacity:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--a) 15%,transparent),transparent 72%);transition:opacity .35s}
+.card:hover:before{opacity:1}
+.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--a) 48%,var(--line));box-shadow:0 22px 48px rgba(0,0,0,.16),0 0 28px color-mix(in srgb,var(--a) 10%,transparent),inset 0 1px rgba(255,255,255,.1)}
+.card:after{transition:border-color .3s}
+.card:hover:after{border-color:color-mix(in srgb,var(--a) 25%,transparent)}
+.timeline{position:relative}
+.timeline:before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--a),var(--b),var(--a));background-size:100% 220%;animation:timelineFlow 7s linear infinite;opacity:.65}
+@keyframes timelineFlow{to{background-position:0 220%}}
+.timeline .card:before{transition:box-shadow .3s,transform .3s}
+.timeline .card:hover:before{box-shadow:0 0 0 7px color-mix(in srgb,var(--b) 13%,var(--bg)),0 0 22px var(--b);transform:scale(1.18)}
+.chip{transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+.chip:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--a) 42%,var(--line));box-shadow:0 8px 20px color-mix(in srgb,var(--a) 12%,transparent)}
+.language-card{transform:translateZ(0)}
+.language-card:hover{transform:translateY(-7px) rotateX(1deg);border-color:color-mix(in srgb,var(--b) 45%,var(--line));box-shadow:0 22px 46px rgba(0,0,0,.15),0 0 30px color-mix(in srgb,var(--b) 10%,transparent)}
+.language-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid rgba(255,255,255,.07);opacity:.65}
+.section-head .kicker{position:relative;overflow:hidden}
+.section-head .kicker:after{content:"";position:absolute;top:-80%;bottom:-80%;left:-35%;width:24%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);animation:kickerSweep 6s ease-in-out infinite}
+@keyframes kickerSweep{0%,62%{left:-35%}100%{left:130%}}
+.contact-link:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 22px 42px rgba(0,0,0,.26),0 0 26px color-mix(in srgb,var(--a) 18%,transparent),inset 0 1px 0 rgba(255,255,255,.36)}
+.footer{position:relative}
+.footer:before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--a),var(--b),transparent);background-size:200% 100%;animation:footerGlow 8s linear infinite}
+@keyframes footerGlow{to{background-position:200% 0}}
+.progress-track{height:3px!important;background:color-mix(in srgb,var(--a) 12%,transparent)!important}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--red),var(--a),var(--b))!important;box-shadow:0 0 12px color-mix(in srgb,var(--a) 55%,transparent);border-radius:0 8px 8px 0}
+.back-top:hover{box-shadow:0 14px 34px color-mix(in srgb,var(--a) 22%,transparent),inset 0 1px rgba(255,255,255,.24)}
+@media(max-width:700px){
+ main section:before{width:145px;right:-75px;opacity:.35}
+ main section:nth-of-type(even):before{left:-90px}
+ .hero:before{right:-34%;top:2%;opacity:.7}
+ .hero:after{right:8%;top:12%}
+ .card:hover,.language-card:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ main section:before,.hero:before,.hero:after,.portrait-wrap,.timeline:before,.section-head .kicker:after,.footer:before{animation:none!important}
+ .card,.language-card,.chip,.contact-link{transition:none!important}
+ .card:hover,.language-card:hover,.chip:hover,.contact-link:hover{transform:none!important}
+}
+
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" id="primary-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button></div></header>
