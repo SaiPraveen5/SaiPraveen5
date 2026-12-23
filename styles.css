@@ -2100,3 +2100,87 @@ body.intro-locked{overflow:hidden}
 }
 
 
+
+
+/* Cinematic gradient polish — subtle colour movement with low-cost transforms. */
+.hero{
+  background-size:160% 160%;
+  animation:hero-atmosphere-drift 18s ease-in-out infinite alternate;
+}
+.hero .gradient-text{
+  background-size:220% 100%;
+  animation:headline-spectrum 9s ease-in-out infinite alternate;
+}
+.hero-network-graphic{
+  filter:drop-shadow(0 0 13px rgba(229,9,20,.16));
+  animation:network-breathe 7s ease-in-out infinite alternate;
+}
+.art-orbit.orbit-one{animation:orbit-drift-one 22s linear infinite}
+.art-orbit.orbit-two{animation:orbit-drift-two 28s linear infinite}
+.floating-chip{
+  animation:chip-float 6s ease-in-out infinite;
+}
+.chip-api{animation-delay:-2s}
+.chip-db{animation-delay:-4s}
+.feature-card,.credential-card,.toolkit-card,.education-card,.language-item{
+  position:relative;
+  isolation:isolate;
+  transition:transform .35s cubic-bezier(.2,.75,.25,1),border-color .35s ease,box-shadow .35s ease;
+}
+.feature-card:hover,.credential-card:hover,.toolkit-card:hover,.education-card:hover,.language-item:hover{
+  transform:translateY(-5px);
+  border-color:rgba(229,9,20,.48);
+  box-shadow:0 18px 42px rgba(0,0,0,.28),0 0 28px rgba(229,9,20,.075);
+}
+.project-card{
+  position:relative;
+  transition:transform .4s cubic-bezier(.2,.75,.25,1),border-color .35s ease,box-shadow .35s ease;
+}
+.project-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(167,139,250,.5);
+  box-shadow:0 20px 50px rgba(0,0,0,.34),0 0 32px rgba(167,139,250,.09);
+}
+.project-card .project-art:after{
+  transition:transform .65s cubic-bezier(.2,.75,.25,1),box-shadow .65s ease;
+}
+.project-card:hover .project-art:after{
+  transform:scale(1.18) rotate(18deg);
+  box-shadow:0 0 0 32px #ffffff0b,0 0 0 64px #ffffff07,0 0 34px #ffffff12;
+}
+.btn-red{
+  background:linear-gradient(110deg,#c90817 0%,#f02d48 48%,#8d35c7 100%);
+  background-size:200% 100%;
+  animation:button-gradient-flow 7s ease-in-out infinite alternate;
+}
+.btn-red:hover{box-shadow:0 10px 34px rgba(229,9,20,.32),0 0 24px rgba(167,139,250,.14)}
+.section-kicker{
+  text-shadow:0 0 18px rgba(229,9,20,.22);
+}
+@keyframes hero-atmosphere-drift{
+  0%{background-position:0% 45%}
+  100%{background-position:100% 55%}
+}
+@keyframes headline-spectrum{
+  0%{background-position:0% 50%;filter:drop-shadow(0 0 0 rgba(229,9,20,0))}
+  100%{background-position:100% 50%;filter:drop-shadow(0 0 13px rgba(229,9,20,.16))}
+}
+@keyframes network-breathe{
+  0%{opacity:.72;transform:translateY(0) scale(.985)}
+  100%{opacity:1;transform:translateY(-5px) scale(1.015)}
+}
+@keyframes orbit-drift-one{from{rotate:0deg}to{rotate:360deg}}
+@keyframes orbit-drift-two{from{rotate:0deg}to{rotate:-360deg}}
+@keyframes chip-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes button-gradient-flow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@media(max-width:650px){
+  .hero{background-size:220% 220%;animation-duration:24s}
+  .hero-network-graphic{opacity:.75}
+  .floating-chip{animation-duration:8s}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero,.hero .gradient-text,.hero-network-graphic,.art-orbit.orbit-one,.art-orbit.orbit-two,
+  .floating-chip,.btn-red{animation:none!important;filter:none!important}
+  .feature-card,.credential-card,.toolkit-card,.education-card,.language-item,.project-card,
+  .project-card .project-art:after{transition:none!important}
+}
