@@ -1679,6 +1679,46 @@ a:focus-visible,button:focus-visible{outline:2px solid #67e8f9;outline-offset:4p
 @media(max-width:700px){.card:hover{transform:translateY(-3px)}body:after{background-size:38px 38px}}
 @media(prefers-reduced-motion:reduce){.portfolio-brand,.container.hero:before,.container.hero h1 span,.container.hero h1 strong,.reveal.visible{animation:none!important}.card,.chip,.pill,button,.button{transition:none!important}.card:hover,.chip:hover,.pill:hover,button:hover,.button:hover{transform:none}}
 
+
+/* === Cohesive portfolio art direction: depth, light and motion === */
+:root{--art-indigo:#818cf8;--art-cyan:#67e8f9;--art-violet:#c084fc;--art-pink:#f0abfc;--art-glass:rgba(15,23,42,.62)}
+body{background-color:#080d1b;background-image:radial-gradient(ellipse at 8% 18%,rgba(79,70,229,.19),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(8,145,178,.15),transparent 30%),radial-gradient(ellipse at 52% 92%,rgba(147,51,234,.11),transparent 38%),linear-gradient(145deg,#080d1b 0%,#0b1224 48%,#090e1d 100%);background-attachment:fixed}
+section{isolation:isolate;transform-style:preserve-3d}
+section:before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(34vw,430px);height:min(34vw,430px);right:-9%;top:4%;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.105),rgba(34,211,238,.045) 42%,transparent 70%);filter:blur(14px);animation:art-float 16s ease-in-out infinite alternate}
+section:nth-of-type(odd):before{right:auto;left:-12%;top:22%;background:radial-gradient(circle,rgba(192,132,252,.10),rgba(34,211,238,.035) 45%,transparent 72%);animation-delay:-6s}
+.section-head{position:relative}
+.section-head:after{content:"";display:block;width:clamp(76px,11vw,132px);height:3px;margin:15px auto 0;border-radius:99px;background:linear-gradient(90deg,transparent,var(--art-indigo),var(--art-cyan),var(--art-violet),transparent);background-size:200% 100%;box-shadow:0 0 18px rgba(103,232,249,.24);animation:art-line 6s ease-in-out infinite}
+.card{transform-style:preserve-3d;will-change:transform;background:linear-gradient(145deg,rgba(23,32,58,.82),rgba(11,19,38,.72));box-shadow:0 18px 48px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.045)}
+.card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--tilt-glow-x,50%) var(--tilt-glow-y,50%),rgba(129,140,248,.18),transparent 62%);transition:opacity .35s ease}
+.card:hover:before{opacity:1}
+.card>*{transform:translateZ(12px)}
+.hero .portrait-wrap{filter:drop-shadow(0 22px 38px rgba(79,70,229,.22))}
+.hero .portrait-wrap:before{content:"";position:absolute;inset:-12px;border-radius:42% 58% 55% 45% / 45% 42% 58% 55%;border:1px solid rgba(103,232,249,.48);background:conic-gradient(from 0deg,rgba(129,140,248,.28),transparent 24%,rgba(103,232,249,.3) 48%,transparent 72%,rgba(192,132,252,.3));mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;padding:2px;animation:art-orbit 18s linear infinite;pointer-events:none}
+.hero .portrait{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 22px 70px rgba(79,70,229,.25)}
+.hero .orbit,.hero .tech-orbit{filter:drop-shadow(0 0 12px rgba(103,232,249,.25))}
+.chip{position:relative;overflow:hidden;transform-style:preserve-3d}
+.chip:after{content:"";position:absolute;inset:-80% -35%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.19) 50%,transparent 58%);transform:translateX(-65%) rotate(12deg);transition:transform .65s ease}
+.chip:hover:after{transform:translateX(65%) rotate(12deg)}
+.pill,.button,button{position:relative;isolation:isolate;overflow:hidden}
+.pill:after,.button:after,button:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.15) 50%,transparent 80%);transform:translateX(-130%);transition:transform .7s ease}
+.pill:hover:after,.button:hover:after,button:hover:after{transform:translateX(130%)}
+.timeline{position:relative}
+.timeline:before{background:linear-gradient(180deg,var(--art-cyan),var(--art-indigo),var(--art-violet))!important;box-shadow:0 0 18px rgba(129,140,248,.35)}
+.ai-lab-visual,.ai-lab-card,.dev-code-screen{transform-style:preserve-3d;box-shadow:0 20px 55px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06)}
+.ai-node,.ai-core{filter:drop-shadow(0 0 14px rgba(103,232,249,.25))}
+.contact-layout{perspective:1200px}
+.contact,.contact-layout .card{backdrop-filter:blur(20px)}
+.contact-link{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.contact-link:hover{transform:translateY(-5px) rotateX(3deg);box-shadow:0 16px 34px rgba(79,70,229,.18);border-color:rgba(103,232,249,.48)}
+footer{position:relative}
+footer:before{content:"";display:block;width:min(360px,48vw);height:1px;margin:0 auto 22px;background:linear-gradient(90deg,transparent,rgba(129,140,248,.7),rgba(103,232,249,.7),transparent)}
+a,button,.card,.chip,.contact-link{-webkit-tap-highlight-color:transparent}
+@keyframes art-float{0%{transform:translate3d(0,-2%,0) scale(.9)}100%{transform:translate3d(-8%,7%,0) scale(1.12)}}
+@keyframes art-orbit{to{transform:rotate(360deg)}}
+@keyframes art-line{0%,100%{background-position:0% 50%;opacity:.72}50%{background-position:100% 50%;opacity:1}}
+@media(max-width:700px){section:before{width:58vw;height:58vw;opacity:.65}.hero .portrait-wrap:before{inset:-7px}.card>*{transform:none}}
+@media(prefers-reduced-motion:reduce){section:before,.hero .portrait-wrap:before,.section-head:after{animation:none!important}.chip:after,.pill:after,.button:after,button:after{display:none}.contact-link:hover{transform:none}}
+
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
