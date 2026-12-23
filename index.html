@@ -1342,6 +1342,39 @@ button:hover:before,.btn:hover:before,.hero a:hover:before,.contact a:hover:befo
 @media(max-width:760px){.contact-layout{grid-template-columns:1fr}.contact-layout>.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}.contact-layout>.contact .contact-link{justify-content:center;gap:8px;padding:12px 9px;min-height:48px}.contact-layout>.contact .contact-link svg{width:18px;height:18px;flex-basis:18px}}
 @media(max-width:420px){.contact-layout>.contact{grid-template-columns:1fr}.contact-layout>.contact .contact-link{justify-content:flex-start}}
 
+
+/* ===== CINEMATIC 3D DEPTH EXPERIENCE ===== */
+:root{--depth-glow-x:50%;--depth-glow-y:50%}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .grid>.card,.language-showcase>.language-card,.project-card,.skill-card,.experience-card,.certificate-card,.education-card{
+    transform-style:preserve-3d;backface-visibility:hidden;will-change:transform;
+    transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .3s ease,border-color .3s ease;
+    position:relative;isolation:isolate;
+  }
+  .grid>.card::after,.language-showcase>.language-card::after,.project-card::after,.skill-card::after,.experience-card::after,.certificate-card::after,.education-card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+    background:radial-gradient(360px circle at var(--depth-glow-x) var(--depth-glow-y),rgba(153,190,255,.2),transparent 62%);
+    opacity:0;transition:opacity .25s ease;
+  }
+  .grid>.card:hover::after,.language-showcase>.language-card:hover::after,.project-card:hover::after,.skill-card:hover::after,.experience-card:hover::after,.certificate-card:hover::after,.education-card:hover::after{opacity:1}
+  .grid>.card:hover,.language-showcase>.language-card:hover,.project-card:hover,.skill-card:hover,.experience-card:hover,.certificate-card:hover,.education-card:hover{
+    box-shadow:0 28px 70px rgba(0,0,0,.32),0 0 32px rgba(108,139,255,.12);
+  }
+  .portrait-wrap{transform-style:preserve-3d;will-change:transform;transition:transform .24s cubic-bezier(.2,.75,.25,1)}
+  .portrait,.tech-orbit,.orbit{transform-style:preserve-3d}
+  .portrait{transform:translateZ(24px)}
+  .tech-orbit{transform:translateZ(46px)}
+  .hello-greeting{transform-style:preserve-3d;animation:greeting-float 6s ease-in-out infinite}
+  .hello-avatar{transform:translateZ(18px)}
+  .actions .pill,.contact-link{transform:translateZ(0);transition:transform .25s ease,box-shadow .25s ease}
+  .actions .pill:hover,.contact-link:hover{transform:translateY(-4px) translateZ(12px)}
+}
+@keyframes greeting-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes depth-orbit{0%{transform:rotate(0deg) translateX(7px) rotate(0deg)}100%{transform:rotate(360deg) translateX(7px) rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .hello-greeting{animation:none!important}
+  .grid>.card,.language-showcase>.language-card,.project-card,.skill-card,.experience-card,.certificate-card,.education-card,.portrait-wrap{transition:none!important;transform:none!important}
+}
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
@@ -1494,4 +1527,49 @@ document.querySelectorAll('.card,.project-card,.skill-card,.experience-card,.cer
 (()=>{const form=document.getElementById('connect-form');if(!form)return;const note=document.getElementById('connect-form-note');form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const name=String(data.get('name')||'').trim();const email=String(data.get('email')||'').trim();const subject=String(data.get('subject')||'').trim();const message=String(data.get('message')||'').trim();const body='Name: '+name+'\nEmail: '+email+'\n\n'+message;const url='mailto:sairasu5@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);if(note)note.textContent='Opening your email app. Please review and send the prepared message.';window.location.href=url;});})();
 </script>
 
+
+<script>
+/* 3D interaction layer: pointer-driven card tilt, depth lighting and hero parallax */
+(()=> {
+ const motionOK=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(!motionOK||!finePointer)return;
+ const selectors='.grid>.card,.language-showcase>.language-card,.project-card,.skill-card,.experience-card,.certificate-card,.education-card';
+ const cards=[...new Set(document.querySelectorAll(selectors))];
+ cards.forEach(card=>{
+   card.addEventListener('pointermove',event=>{
+     const rect=card.getBoundingClientRect();
+     const px=(event.clientX-rect.left)/rect.width;
+     const py=(event.clientY-rect.top)/rect.height;
+     const rx=(.5-py)*7;
+     const ry=(px-.5)*8;
+     card.style.setProperty('--depth-glow-x',(px*100)+'%');
+     card.style.setProperty('--depth-glow-y',(py*100)+'%');
+     card.style.transform='perspective(1100px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-5px) translateZ(5px)';
+   },{passive:true});
+   card.addEventListener('pointerleave',()=>{
+     card.style.transform='';
+     card.style.removeProperty('--depth-glow-x');
+     card.style.removeProperty('--depth-glow-y');
+   },{passive:true});
+ });
+ const hero=document.querySelector('.portrait-wrap');
+ if(hero){
+   let frame=0,x=0,y=0;
+   hero.addEventListener('pointermove',event=>{
+     const rect=hero.getBoundingClientRect();
+     x=(event.clientX-rect.left)/rect.width-.5;
+     y=(event.clientY-rect.top)/rect.height-.5;
+     if(!frame)frame=requestAnimationFrame(()=>{
+       hero.style.transform='perspective(1000px) rotateY('+(x*11)+'deg) rotateX('+(-y*9)+'deg) translateZ(8px)';
+       frame=0;
+     });
+   },{passive:true});
+   hero.addEventListener('pointerleave',()=>{
+     if(frame)cancelAnimationFrame(frame);
+     frame=0;hero.style.transform='';
+   },{passive:true});
+ }
+})();
+</script>
 </body></html>
