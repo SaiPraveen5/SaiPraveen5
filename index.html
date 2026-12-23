@@ -1233,6 +1233,32 @@ body{overflow-x:hidden}
 .hero .btn,.actions .btn{font-weight:700}.wrap.container{padding-left:0;padding-right:0}
 @media(prefers-reduced-motion:reduce){#code-particle-canvas{display:none}.reveal{opacity:1;transform:none;filter:none;transition:none}.tech-tag,.hello-spark{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:680px){.java-js-ribbon{gap:7px}.java-js-ribbon span{font-size:.68rem;padding:7px 10px}#code-particle-canvas{opacity:.15}}
+
+/* AURORA GRADIENTS, GRAPHIC DEPTH & CODE SHOWCASE */
+:root{--aurora-1:rgba(103,124,255,.23);--aurora-2:rgba(48,215,190,.16);--aurora-3:rgba(248,152,32,.11)}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;inset:4% -12%;pointer-events:none;background:radial-gradient(ellipse at 18% 35%,var(--aurora-1),transparent 38%),radial-gradient(ellipse at 82% 65%,var(--aurora-2),transparent 35%),radial-gradient(ellipse at 52% 8%,var(--aurora-3),transparent 30%);filter:blur(24px);animation:aurora-breathe 12s ease-in-out infinite alternate}
+@keyframes aurora-breathe{0%{transform:translate3d(-2%,1%,0) scale(.96);filter:blur(24px) hue-rotate(0)}100%{transform:translate3d(2%,-2%,0) scale(1.06);filter:blur(32px) hue-rotate(24deg)}}
+.cinema-reel{position:relative;isolation:isolate;border-block:1px solid rgba(145,168,255,.15);background:linear-gradient(90deg,rgba(248,152,32,.08),rgba(103,124,255,.12),rgba(48,215,190,.08));box-shadow:0 12px 55px rgba(55,80,170,.08)}
+.cinema-reel:before,.cinema-reel:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:10%;pointer-events:none}.cinema-reel:before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}.cinema-reel:after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.java-js-ribbon span{position:relative;isolation:isolate}.java-js-ribbon span:after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(120deg,rgba(248,152,32,.65),rgba(145,168,255,.55),rgba(114,226,208,.65));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}.java-js-ribbon span:hover:after{opacity:1}
+.dev-code-stage{width:min(920px,calc(100% - 40px));margin:30px auto 34px;padding:0;border:1px solid rgba(145,168,255,.24);border-radius:22px;overflow:hidden;background:linear-gradient(135deg,rgba(18,27,51,.96),rgba(10,17,34,.94));box-shadow:0 24px 70px rgba(0,0,0,.25),0 0 42px rgba(103,124,255,.1);transform:translateZ(0)}
+.dev-code-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;border-bottom:1px solid rgba(174,194,255,.13);background:rgba(255,255,255,.025)}
+.dev-code-dots{display:flex;gap:6px}.dev-code-dots i{width:9px;height:9px;border-radius:50%;background:#ff6b6b}.dev-code-dots i:nth-child(2){background:#ffd166}.dev-code-dots i:nth-child(3){background:#55d6a2}
+.dev-code-label{font:700 .72rem/1.2 ui-monospace,SFMono-Regular,monospace;letter-spacing:.13em;color:#aebde0;text-transform:uppercase}
+.dev-code-body{display:grid;grid-template-columns:150px 1fr;min-height:136px}
+.dev-code-tabs{display:flex;flex-direction:column;padding:12px;border-right:1px solid rgba(174,194,255,.12);gap:5px}
+.dev-code-tab{border:0;text-align:left;background:transparent;color:#aab6cf;border-radius:9px;padding:8px 10px;font:600 .76rem ui-monospace,monospace;cursor:pointer;transition:background .25s,color .25s}
+.dev-code-tab[aria-selected="true"]{background:rgba(145,168,255,.14);color:#fff;box-shadow:inset 2px 0 #72e2d0}
+.dev-code-screen{padding:18px 20px;min-width:0;display:flex;align-items:center}
+.dev-code-screen pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#dce7ff;font:500 .82rem/1.85 ui-monospace,SFMono-Regular,Consolas,monospace}
+.dev-code-screen code{color:#9ce8d7}.dev-code-caret{display:inline-block;width:7px;height:1.05em;vertical-align:-.15em;background:#72e2d0;margin-left:3px;animation:caret-blink .85s steps(2) infinite}
+@keyframes caret-blink{50%{opacity:0}}
+.card{background-image:linear-gradient(145deg,rgba(255,255,255,.035),transparent 52%);box-shadow:0 12px 38px rgba(0,0,0,.09),inset 0 1px rgba(255,255,255,.045)}
+.card:hover{box-shadow:0 22px 65px rgba(35,55,130,.2),0 0 0 1px rgba(114,226,208,.12),inset 0 1px rgba(255,255,255,.08)}
+.section-head h2{background:linear-gradient(100deg,var(--text) 25%,var(--a),var(--b));background-clip:text;-webkit-background-clip:text;color:transparent;width:fit-content}
+@media(max-width:600px){.dev-code-stage{width:calc(100% - 28px);border-radius:16px}.dev-code-body{grid-template-columns:1fr}.dev-code-tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(174,194,255,.12)}.dev-code-tab{white-space:nowrap}.dev-code-screen{padding:14px}.dev-code-screen pre{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.hero:before{animation:none}.dev-code-caret{animation:none;opacity:1}}
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
@@ -1341,4 +1367,20 @@ function updateBackTop(){backTop.classList.toggle('visible',window.scrollY>520)}
 window.addEventListener('scroll',updateBackTop,{passive:true});
 updateBackTop();
 
+
+/* Interactive code showcase: Java, JavaScript, HTML5, CSS3 and Bootstrap */
+(()=>{const snippets={
+ Java:'public class Portfolio {\n  public static void main(String[] args) {\n    System.out.println("Building bold ideas.");\n  }\n}',
+ JavaScript:'const createExperience = () => {\n  return { motion: true, creativity: true,\n    performance: "smooth" };\n};\nrequestAnimationFrame(animate);',
+ HTML5:'<main class="portfolio">\n  <section aria-label="My work">\n    <h1>Digital experiences</h1>\n  </section>\n</main>',
+ CSS3:'.experience-card {\n  background: linear-gradient(135deg,\n    #627cf0, #3bbcae);\n  animation: float 5s ease-in-out infinite;\n}',
+ Bootstrap:'<div class="container">\n  <div class="row g-4">\n    <div class="col-md-6">\n      <div class="card shadow-lg">...</div>\n    </div>\n  </div>\n</div>'
+};
+const stage=document.createElement('section');stage.className='dev-code-stage reveal';stage.setAttribute('aria-label','Interactive code showcase');
+stage.innerHTML='<div class="dev-code-top"><div class="dev-code-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="dev-code-label">SAIPRAVEEN.DEV / CODE LAB</span><span class="dev-code-label">LIVE PREVIEW</span></div><div class="dev-code-body"><div class="dev-code-tabs" role="tablist" aria-label="Choose a technology">'+Object.keys(snippets).map((name,i)=>'<button class="dev-code-tab" type="button" role="tab" aria-selected="'+(!i)+'" data-code-tab="'+name+'">'+name+'</button>').join('')+'</div><div class="dev-code-screen" aria-live="polite"><pre><code></code><span class="dev-code-caret" aria-hidden="true"></span></pre></div></div>';
+const ribbon=document.querySelector('.java-js-ribbon');if(ribbon&&!document.querySelector('.dev-code-stage'))ribbon.insertAdjacentElement('afterend',stage);
+const code=stage.querySelector('code');let timer=0;const render=name=>{clearInterval(timer);stage.querySelectorAll('[data-code-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.codeTab===name)));const full=snippets[name];code.textContent='';let i=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced){code.textContent=full;return}timer=setInterval(()=>{code.textContent=full.slice(0,++i);if(i>=full.length)clearInterval(timer)},13)};
+stage.querySelectorAll('[data-code-tab]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.codeTab)));render('Java');
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}}),{threshold:.08});observer.observe(stage)}else stage.classList.add('is-visible');
+})();
 </script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>\n</body></html>
