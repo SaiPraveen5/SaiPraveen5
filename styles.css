@@ -3546,3 +3546,24 @@ header.topbar>.topbar-lobby-return:hover{transform:translateY(-2px)!important}
 @media(prefers-reduced-motion:reduce){
   header.topbar>.topbar-brand{filter:none}
 }
+
+/* High-contrast header wordmark: crisp ivory with a vivid cyan signature accent. */
+header.topbar>a.topbar-brand,
+header.topbar>.topbar-brand{
+  color:#ffffff!important;
+  background:none!important;
+  -webkit-background-clip:initial!important;
+  background-clip:initial!important;
+  -webkit-text-fill-color:#ffffff!important;
+  text-shadow:0 0 1px rgba(255,255,255,.9),0 0 12px rgba(112,205,255,.42),0 1px 18px rgba(112,205,255,.22)!important;
+  filter:none!important;
+}
+header.topbar>.topbar-brand span{
+  color:#63d8ff!important;
+  -webkit-text-fill-color:#63d8ff!important;
+  text-shadow:0 0 10px rgba(99,216,255,.72),0 0 20px rgba(99,216,255,.35)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  header.topbar>a.topbar-brand,header.topbar>.topbar-brand{ text-shadow:none!important; }
+  header.topbar>.topbar-brand span{ text-shadow:none!important; }
+}
