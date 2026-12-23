@@ -2,10 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909"><title>Resume | SaiPraveen Arjunan</title>
+<meta name="theme-color" content="#090909">
+<script>
+(() => {
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const apply = () => {
+    let saved = "system";
+    try { saved = localStorage.getItem("portfolio-theme") || "system"; } catch {}
+    root.dataset.themePreference = saved;
+    root.dataset.theme = saved === "system" ? (media.matches ? "dark" : "light") : saved;
+  };
+  apply();
+  if (media.addEventListener) media.addEventListener("change", apply);
+  window.addEventListener("storage", event => { if (event.key === "portfolio-theme") apply(); });
+})();
+</script><title>Resume | SaiPraveen Arjunan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=light-final-contrast-20261223">
 </head>
 <body class="resume-page">
 <header class="topbar"><a class="brand brand-name" href="./index.html?view=portfolio">SAIPRAVEEN ARJUNAN<span>.</span></a><a class="nav-cta" href="./index.html?view=portfolio">← Back to portfolio</a></header>
