@@ -925,9 +925,56 @@ header.nav nav#primary-navigation.links > a.active{
 }
 @media(prefers-reduced-motion:reduce){
  header.nav nav#primary-navigation.links > a{transition:none!important}
-}</style></head><body>
+}
+/* Single rebuilt portfolio header; replaces legacy header markup and styles. */
+#portfolio-header{
+ position:sticky!important;top:0!important;z-index:1000!important;width:100%!important;
+ background:color-mix(in srgb,var(--bg) 88%,transparent)!important;
+ border-bottom:1px solid var(--line)!important;
+ -webkit-backdrop-filter:blur(22px)!important;backdrop-filter:blur(22px)!important;
+}
+#portfolio-header .portfolio-header-inner{
+ width:min(1200px,calc(100% - 40px))!important;margin:0 auto!important;
+ min-height:76px!important;display:flex!important;flex-direction:column!important;
+ align-items:stretch!important;justify-content:center!important;gap:9px!important;padding:10px 0!important;
+}
+#portfolio-header .portfolio-brand{
+ display:inline-flex!important;align-self:flex-start!important;color:var(--text)!important;
+ font-size:.95rem!important;font-weight:900!important;letter-spacing:.13em!important;
+ white-space:nowrap!important;text-decoration:none!important;
+}
+#portfolio-header .portfolio-brand span{color:var(--red)!important}
+#portfolio-header .portfolio-navigation{
+ display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;
+ gap:7px!important;width:100%!important;min-width:0!important;
+}
+#portfolio-header .portfolio-navigation a{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;min-height:39px!important;padding:7px 5px!important;
+ border:1px solid var(--line)!important;border-radius:12px!important;
+ color:var(--text)!important;background:rgba(255,255,255,.045)!important;
+ font-size:clamp(.68rem,.85vw,.84rem)!important;font-weight:750!important;
+ line-height:1.2!important;white-space:nowrap!important;text-decoration:none!important;
+}
+#portfolio-header .portfolio-navigation a:hover,
+#portfolio-header .portfolio-navigation a:focus-visible,
+#portfolio-header .portfolio-navigation a.active{
+ border-color:var(--red)!important;
+ background:linear-gradient(120deg,rgba(229,9,20,.16),rgba(120,87,255,.13))!important;
+}
+@media(max-width:900px){
+ #portfolio-header .portfolio-header-inner{width:calc(100% - 28px)!important}
+ #portfolio-header .portfolio-navigation{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:480px){
+ #portfolio-header .portfolio-header-inner{width:calc(100% - 20px)!important;gap:7px!important}
+ #portfolio-header .portfolio-navigation{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+ #portfolio-header .portfolio-navigation a{font-size:.78rem!important}
+}
+
+</style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
-<header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" id="primary-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
+<header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
 <main id="home" tabindex="-1"><div class="wrap hero"><div><div class="hello-greeting" aria-label="Hello, I am SaiPraveen"><span class="hello-avatar" aria-hidden="true"><span class="avatar-person">🧑🏻‍💻</span><span class="wave-hand">👋</span></span><span class="hello-copy"><span class="hello-small">A warm welcome</span><strong>Hello, I’m <span>SaiPraveen</span></strong></span><span class="hello-spark" aria-hidden="true">✦</span></div><div class="eyebrow">Java Software Engineer · Backend & Full-Stack Development</div><h1>Turning Bold Ideas Into<br><span>Powerful Digital Experiences.</span></h1><p class="lead">SaiPraveen Arjunan — Technologist.</p><div class="actions"><a class="pill primary" href="#experience">Explore my journey ↓</a><a class="pill" href="./resume.html">View my resume ↗</a></div></div></div><div class="portrait-wrap"><div class="orbit"></div><div class="portrait" role="img" aria-label="SaiPraveen Arjunan profile photo placeholder">SA</div><div class="tech-orbit" aria-hidden="true"><span class="tech-tag java"><b>☕</b> JAVA</span><span class="tech-tag js"><b>JS</b> JAVASCRIPT</span><span class="tech-tag spring"><b>✦</b> SPRING BOOT</span></div></div></div>
 <section id="about"><div class="wrap"><div class="section-head reveal"><div class="kicker">01 / Profile</div><h2>About me.</h2><p>Java Developer with 3+ years of experience in Java development, specialising in Java, Spring Boot and RESTful API design. Experienced in building scalable, enterprise-grade applications, with a focus on full-stack development, machine learning and IoT systems. My work has grown from primarily Java development into broader polyglot engineering, supported by database and cloud infrastructure experience across MySQL, MongoDB, Oracle and AWS. I value adaptability, continuous learning and collaborative problem-solving, and enjoy turning complex requirements into reliable software.</p></div><div class="grid"><article class="card reveal"><div class="meta">ENGINEERING FOCUS</div><h3>Backend & API development</h3><p>Java services, Spring Boot applications, REST API design, integration and maintainable application architecture.</p></article><article class="card reveal"><div class="meta">BROAD TECH INTERESTS</div><h3>Beyond the backend</h3><p>Full-stack development, relational and NoSQL databases, cloud infrastructure, machine learning, IoT and process automation.</p></article></div></div></section>
 <section id="experience"><div class="wrap"><div class="section-head reveal"><div class="kicker">02 / Career</div><h2>Experience.</h2></div><div class="timeline">
@@ -994,7 +1041,7 @@ resize();raf=requestAnimationFrame(draw);addEventListener('resize',resize,{passi
 
 document.getElementById('year').textContent=new Date().getFullYear();
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nav=document.querySelector('.nav');
+const nav=document.querySelector('#portfolio-header');
 const progress=document.createElement('div');progress.className='progress-track';progress.innerHTML='<div class="progress-bar"></div>';document.body.prepend(progress);
 const bar=progress.firstElementChild;
 function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%';nav.classList.toggle('scrolled',scrollY>18)}
