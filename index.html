@@ -1409,6 +1409,45 @@ button:hover:before,.btn:hover:before,.hero a:hover:before,.contact a:hover:befo
 @keyframes aiOrbit{to{transform:rotateX(67deg) rotateZ(342deg)}}@keyframes aiCoreFloat{0%,100%{transform:translateY(0) rotateX(12deg) rotateY(-12deg)}50%{transform:translateY(-9px) rotateX(17deg) rotateY(-5deg)}}@keyframes aiNodeFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @media(max-width:760px){.ai-lab-grid{grid-template-columns:1fr}.ai-lab-visual{min-height:250px}.ai-node{min-width:88px;padding:8px 9px;font-size:.68rem}.ai-node.n1{left:calc(50% - 148px)}.ai-node.n2{right:calc(50% - 148px)}.ai-node.n3{left:calc(50% - 155px)}.ai-node.n4{right:calc(50% - 155px)}.ai-core{width:94px;height:94px}}@media(max-width:430px){.ai-lab-visual{min-height:235px}.ai-node{min-width:78px;font-size:.61rem}.ai-node small{font-size:.5rem}.ai-node.n1,.ai-node.n3{left:1%}.ai-node.n2,.ai-node.n4{right:1%}.ai-orbit{width:210px;height:210px}.ai-orbit.orbit-b{width:250px;height:250px}}@media(prefers-reduced-motion:reduce){.ai-orbit,.ai-core,.ai-node{animation:none!important}.ai-lab-card:hover{transform:none}}
 
+
+/* ===== PRO INTERACTION PASS: responsive polish, layered gradients and 3D depth ===== */
+:root{--pro-ease:cubic-bezier(.2,.75,.25,1)}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{overflow-x:clip}
+img,video,canvas,svg{max-width:100%}
+button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(143,129,255,.9)!important;outline-offset:4px!important}
+.portfolio-header-inner{backdrop-filter:blur(22px) saturate(150%)}
+.portfolio-navigation a{position:relative;transition:color .25s var(--pro-ease),background .25s var(--pro-ease)}
+.portfolio-navigation a:after{content:"";position:absolute;left:14%;right:14%;bottom:-5px;height:2px;border-radius:4px;background:linear-gradient(90deg,#8e78ff,#54d8c4);transform:scaleX(0);transform-origin:center;transition:transform .28s var(--pro-ease)}
+.portfolio-navigation a:hover:after,.portfolio-navigation a:focus-visible:after{transform:scaleX(1)}
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;inset:-12% -8%;pointer-events:none;background:radial-gradient(ellipse at 18% 18%,rgba(111,93,255,.18),transparent 34%),radial-gradient(ellipse at 84% 62%,rgba(52,210,194,.13),transparent 32%);filter:blur(8px);animation:proAurora 15s ease-in-out infinite alternate}
+@keyframes proAurora{0%{transform:translate3d(-1%,0,0) scale(1)}100%{transform:translate3d(1.5%,2%,0) scale(1.06)}}
+.section-head h2,.hero h1{ text-wrap:balance}
+.section-head .kicker{letter-spacing:.2em}
+.card,.ai-lab-card{position:relative;isolation:isolate;overflow:hidden;transform-style:preserve-3d;will-change:transform;transition:transform .32s var(--pro-ease),border-color .32s,box-shadow .32s}
+.card:after,.ai-lab-card:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--pro-x,50%) var(--pro-y,50%),rgba(139,119,255,.19),transparent 62%);transition:opacity .3s}
+.card:hover:after,.ai-lab-card:hover:after{opacity:1}
+.card:hover,.ai-lab-card:hover{box-shadow:0 22px 48px rgba(12,18,48,.2),inset 0 1px rgba(255,255,255,.12)}
+.pill,.primary,.connect-submit{position:relative;isolation:isolate;overflow:hidden;transition:transform .25s var(--pro-ease),box-shadow .25s var(--pro-ease),filter .25s}
+.pill:hover,.primary:hover,.connect-submit:hover{transform:translateY(-3px);filter:saturate(1.15);box-shadow:0 12px 30px rgba(104,91,220,.26)}
+.pill:before,.primary:before,.connect-submit:before{content:"";position:absolute;z-index:-1;inset:-2px;transform:translateX(-120%) skewX(-18deg);background:linear-gradient(100deg,transparent,rgba(255,255,255,.24),transparent);transition:transform .65s var(--pro-ease)}
+.pill:hover:before,.primary:hover:before,.connect-submit:hover:before{transform:translateX(120%) skewX(-18deg)}
+.portrait-wrap{transform-style:preserve-3d;filter:drop-shadow(0 25px 45px rgba(62,83,190,.2))}
+.tech-tag,.universe-node{transition:transform .28s var(--pro-ease),filter .28s,border-color .28s}
+.tech-tag:hover,.universe-node:hover{transform:translateY(-5px) translateZ(12px) scale(1.04);filter:brightness(1.16)}
+.contact-link{transition:transform .25s var(--pro-ease),border-color .25s,box-shadow .25s}
+.contact-link:hover{transform:translateY(-4px) rotateX(3deg);box-shadow:0 14px 30px rgba(25,34,70,.16)}
+.connect-form input,.connect-form textarea,.connect-form select{transition:border-color .2s,box-shadow .2s,background .2s}
+.connect-form input:focus,.connect-form textarea:focus,.connect-form select:focus{border-color:rgba(139,119,255,.8);box-shadow:0 0 0 4px rgba(139,119,255,.13)}
+.progress-bar{transform-origin:left center;will-change:width}
+@media(max-width:900px){.portfolio-navigation{gap:clamp(8px,2vw,16px)}.hero{gap:28px}}
+@media(max-width:680px){html{scroll-padding-top:78px}.wrap,.container{width:min(100% - 32px,100%)}.hero{padding-top:34px}.section-head{margin-bottom:22px}.grid{grid-template-columns:1fr!important}.card,.ai-lab-card{min-width:0}.contact-layout{grid-template-columns:1fr!important}.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.contact-link{min-width:0;overflow-wrap:anywhere}.connect-form-grid{grid-template-columns:1fr!important}.connect-form-bottom{align-items:stretch;flex-direction:column}.connect-submit{width:100%}.footer{flex-wrap:wrap}}
+@media(max-width:420px){.wrap,.container{width:calc(100% - 24px)}.hero h1{font-size:clamp(2.35rem,12vw,3.4rem)}.contact{grid-template-columns:1fr}.contact-link{justify-content:flex-start}.ai-lab{padding:18px}.ai-code-tabs{gap:6px}.ai-code-tab{padding:7px 9px}}
+@media(hover:none){.card:hover,.ai-lab-card:hover,.contact-link:hover{transform:none}.pill:hover,.primary:hover,.connect-submit:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero:before{animation:none!important}.card,.ai-lab-card,.pill,.primary,.connect-submit,.contact-link{transition:none!important}.pill:before,.primary:before,.connect-submit:before{display:none}}
+
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
@@ -1617,6 +1656,40 @@ anchor.insertAdjacentElement('afterend',section);
 const examples={python:'# Illustrative data preparation workflow\nrecords = [\n    {"sensor": "A1", "value": 24.8},\n    {"sensor": "A2", "value": 27.1},\n]\nvalues = [row["value"] for row in records]\naverage = sum(values) / len(values)\nprint(f"Average reading: {average:.1f}")',javascript:'// Turn incoming readings into a useful summary\nconst readings = [24.8, 27.1, 25.6, 26.2];\nconst summary = readings.reduce((result, value) => ({\n  count: result.count + 1, total: result.total + value\n}), { count: 0, total: 0 });\nconsole.log("Mean:", summary.total / summary.count);',java:'// A small Java service-layer example\nimport java.util.List;\nclass ReadingSummary {\n  double average(List<Double> values) {\n    return values.stream().mapToDouble(Double::doubleValue)\n      .average().orElse(0.0);\n  }\n}'};const output=section.querySelector('#ai-code-output');const tabs=[...section.querySelectorAll('[data-ai-code]')];const render=key=>{output.textContent=examples[key];tabs.forEach(tab=>tab.setAttribute('aria-selected',String(tab.dataset.aiCode===key)))};tabs.forEach(tab=>tab.addEventListener('click',()=>render(tab.dataset.aiCode)));render('python');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover:hover) and (pointer:fine)').matches){const visual=section.querySelector('.ai-lab-visual');let frame=0,x=0,y=0;visual.addEventListener('pointermove',event=>{const rect=visual.getBoundingClientRect();x=(event.clientX-rect.left)/rect.width-.5;y=(event.clientY-rect.top)/rect.height-.5;if(!frame)frame=requestAnimationFrame(()=>{visual.style.transform='perspective(1100px) rotateX('+(-y*4)+'deg) rotateY('+(x*5)+'deg)';frame=0})},{passive:true});visual.addEventListener('pointerleave',()=>{if(frame)cancelAnimationFrame(frame);frame=0;visual.style.transform=''},{passive:true})}
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08});section.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else section.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+})();
+</script>
+
+
+<script>
+/* Lightweight pointer lighting and 3D card response; disabled for touch/reduced motion */
+(()=> {
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(reduce||!fine)return;
+ const targets=document.querySelectorAll('.card,.ai-lab-card');
+ targets.forEach(card=>{
+  let frame=0,px=0,py=0;
+  card.addEventListener('pointermove',event=>{
+   const r=card.getBoundingClientRect();
+   px=(event.clientX-r.left)/r.width;
+   py=(event.clientY-r.top)/r.height;
+   if(!frame)frame=requestAnimationFrame(()=>{
+    card.style.setProperty('--pro-x',(px*100)+'%');
+    card.style.setProperty('--pro-y',(py*100)+'%');
+    const rx=(.5-py)*3.2,ry=(px-.5)*4;
+    card.style.transform='perspective(950px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-2px)';
+    frame=0;
+   });
+  },{passive:true});
+  const reset=()=>{
+   if(frame)cancelAnimationFrame(frame);frame=0;
+   card.style.transform='';
+   card.style.setProperty('--pro-x','50%');
+   card.style.setProperty('--pro-y','50%');
+  };
+  card.addEventListener('pointerleave',reset,{passive:true});
+  card.addEventListener('blur',reset,true);
+ });
 })();
 </script>
 
