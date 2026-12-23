@@ -1293,21 +1293,26 @@ button:hover:before,.btn:hover:before,.hero a:hover:before,.contact a:hover:befo
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
-/* JAVA INTERFACE STUDIO — luminous developer-console treatment */
-.dev-code-stage{overflow:hidden;border-radius:26px;padding:clamp(18px,3vw,30px);margin:clamp(28px,5vw,64px) auto;max-width:1100px}
-.dev-code-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
-.dev-code-label{font:600 10px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.17em;color:#a9c9e9}
-.dev-code-dots{display:flex;gap:7px}.dev-code-dots i{width:9px;height:9px;border-radius:50%;background:#ff7185;box-shadow:0 0 12px rgba(255,113,133,.4)}.dev-code-dots i:nth-child(2){background:#ffd36e}.dev-code-dots i:nth-child(3){background:#65e6b2}
-.dev-code-body{display:grid;grid-template-columns:minmax(125px,190px) minmax(0,1fr);gap:18px;padding-top:18px}
-.dev-code-tabs{display:flex;flex-direction:column;gap:8px}
-.dev-code-tab{border:1px solid rgba(255,255,255,.09)!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important;color:#b8c7df!important;padding:11px 13px!important;text-align:left;font:600 12px/1.2 ui-monospace,monospace;transition:all .25s ease}
-.dev-code-tab[aria-selected=true]{color:#fff!important;border-color:rgba(104,222,255,.55)!important;background:linear-gradient(110deg,rgba(53,187,230,.2),rgba(151,105,255,.18))!important;box-shadow:0 0 22px rgba(92,197,255,.12),inset 0 1px rgba(255,255,255,.15)}
-.dev-code-screen{min-height:220px;border:1px solid rgba(157,192,255,.13);border-radius:18px;padding:clamp(16px,2.5vw,26px);background:radial-gradient(ellipse at 90% 0%,rgba(120,93,255,.15),transparent 42%),linear-gradient(145deg,rgba(4,11,26,.94),rgba(14,24,46,.92));box-shadow:inset 0 1px rgba(255,255,255,.07),0 14px 36px rgba(0,0,0,.22);overflow:auto}
-.dev-code-screen pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#b9f4dc;font:500 clamp(11px,1.2vw,14px)/1.9 ui-monospace,SFMono-Regular,Consolas,monospace}
-.dev-code-caret{display:inline-block;width:7px;height:1.1em;vertical-align:-.18em;background:#76e7ff;margin-left:3px;box-shadow:0 0 12px #76e7ff;animation:javaCaret .85s steps(2,end) infinite}
-@keyframes javaCaret{50%{opacity:0}}
-.dev-code-stage:after{content:"JAVA  •  SPRING BOOT  •  REST API";display:block;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font:600 9px/1.5 ui-monospace,monospace;letter-spacing:.18em;color:rgba(160,208,244,.65)}
-@media(max-width:640px){.dev-code-body{grid-template-columns:1fr}.dev-code-tabs{flex-direction:row;overflow-x:auto;padding-bottom:5px}.dev-code-tab{flex:0 0 auto;text-align:center}.dev-code-screen{min-height:190px}}
+
+/* NEXT JAVA / CSS SHOWCASE — editorial glass console */
+.dev-code-stage{max-width:1120px;margin:clamp(34px,6vw,76px) auto;padding:clamp(20px,3.5vw,38px);border-radius:30px;overflow:hidden;background:linear-gradient(135deg,rgba(14,24,47,.96),rgba(19,17,43,.94) 58%,rgba(30,22,55,.94));border:1px solid rgba(159,194,255,.2);box-shadow:0 30px 90px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.13);position:relative}
+.dev-code-stage:before{content:"";position:absolute;inset:-1px;pointer-events:none;background:radial-gradient(ellipse at 0 0,rgba(72,210,255,.18),transparent 38%),radial-gradient(ellipse at 100% 100%,rgba(184,102,255,.17),transparent 40%);opacity:.9}
+.dev-code-top,.dev-code-body{position:relative;z-index:1}
+.dev-code-top{padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.11)}
+.dev-code-label{color:#b8d8fa;letter-spacing:.16em;text-shadow:0 0 16px rgba(92,202,255,.35)}
+.dev-code-body{gap:22px}
+.dev-code-tabs{gap:10px}
+.dev-code-tab{border-radius:14px!important;padding:13px 15px!important;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:inset 0 1px rgba(255,255,255,.09),0 8px 20px rgba(0,0,0,.12);transition:transform .25s,background .25s,border-color .25s,box-shadow .25s!important}
+.dev-code-tab:hover{transform:translateX(4px);border-color:rgba(111,221,255,.42)!important}
+.dev-code-tab[aria-selected=true]{background:linear-gradient(110deg,rgba(35,184,224,.24),rgba(139,99,255,.26))!important;border-color:rgba(116,222,255,.62)!important;box-shadow:0 0 28px rgba(74,192,255,.17),inset 0 1px rgba(255,255,255,.2)}
+.dev-code-screen{min-height:245px;border-radius:22px;padding:clamp(18px,3vw,30px);background:linear-gradient(145deg,rgba(3,10,24,.96),rgba(10,18,38,.95));border:1px solid rgba(126,194,255,.2);box-shadow:inset 0 1px rgba(255,255,255,.08),0 18px 45px rgba(0,0,0,.25);position:relative}
+.dev-code-screen:before{content:"JAVA • OBJECT-ORIENTED • ENTERPRISE";position:absolute;right:18px;top:15px;color:rgba(145,193,229,.48);font:600 8px/1.4 ui-monospace,monospace;letter-spacing:.12em}
+.dev-code-screen pre{padding-top:20px;color:#c2f5e4;text-shadow:0 0 16px rgba(103,235,196,.12);font:500 clamp(11px,1.15vw,14px)/2 ui-monospace,SFMono-Regular,Consolas,monospace}
+.dev-code-caret{background:linear-gradient(#8ff3ff,#b59cff);box-shadow:0 0 15px #7be5ff}
+@keyframes codeLabGlow{0%,100%{box-shadow:0 30px 90px rgba(0,0,0,.34),0 0 22px rgba(85,186,255,.06),inset 0 1px rgba(255,255,255,.13)}50%{box-shadow:0 30px 90px rgba(0,0,0,.34),0 0 42px rgba(139,105,255,.15),inset 0 1px rgba(255,255,255,.13)}}
+.dev-code-stage.is-visible{animation:codeLabGlow 7s ease-in-out infinite}
+@media(max-width:640px){.dev-code-body{grid-template-columns:1fr}.dev-code-tabs{flex-direction:row;overflow-x:auto}.dev-code-tab{flex:0 0 auto}.dev-code-tab:hover{transform:translateY(-2px)}.dev-code-screen{min-height:210px}.dev-code-screen:before{display:none}}
+@media(prefers-reduced-motion:reduce){.dev-code-stage.is-visible{animation:none}}
 
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
@@ -1424,7 +1429,7 @@ updateBackTop();
  JavaScript:'const createExperience = () => {\n  return { motion: true, creativity: true,\n    performance: "smooth" };\n};\nrequestAnimationFrame(animate);',
  HTML5:'<main class="portfolio">\n  <section aria-label="My work">\n    <h1>Digital experiences</h1>\n  </section>\n</main>',
  CSS3:'.experience-card {\n  background: linear-gradient(135deg,\n    #627cf0, #3bbcae);\n  animation: float 5s ease-in-out infinite;\n}',
- Bootstrap:'<div class="container">\n  <div class="row g-4">\n    <div class="col-md-6">\n      <div class="card shadow-lg">...</div>\n    </div>\n  </div>\n</div>',\n 'Spring Boot':'@RestController\n@RequestMapping("/api")\nclass PortfolioController {\n  @GetMapping("/hello")\n  String hello() {\n    return "Hello, world!";\n  }\n}'
+ Bootstrap:'<div class="container">\n  <div class="row g-4">\n    <div class="col-md-6">\n      <div class="card shadow-lg">...</div>\n    </div>\n  </div>\n</div>'
 };
 const stage=document.createElement('section');stage.className='dev-code-stage reveal';stage.setAttribute('aria-label','Interactive code showcase');
 stage.innerHTML='<div class="dev-code-top"><div class="dev-code-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="dev-code-label">SAIPRAVEEN.DEV / CODE LAB</span><span class="dev-code-label">LIVE PREVIEW</span></div><div class="dev-code-body"><div class="dev-code-tabs" role="tablist" aria-label="Choose a technology">'+Object.keys(snippets).map((name,i)=>'<button class="dev-code-tab" type="button" role="tab" aria-selected="'+(!i)+'" data-code-tab="'+name+'">'+name+'</button>').join('')+'</div><div class="dev-code-screen" aria-live="polite"><pre><code></code><span class="dev-code-caret" aria-hidden="true"></span></pre></div></div>';
