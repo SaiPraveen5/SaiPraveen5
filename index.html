@@ -1719,6 +1719,35 @@ a,button,.card,.chip,.contact-link{-webkit-tap-highlight-color:transparent}
 @media(max-width:700px){section:before{width:58vw;height:58vw;opacity:.65}.hero .portrait-wrap:before{inset:-7px}.card>*{transform:none}}
 @media(prefers-reduced-motion:reduce){section:before,.hero .portrait-wrap:before,.section-head:after{animation:none!important}.chip:after,.pill:after,.button:after,button:after{display:none}.contact-link:hover{transform:none}}
 
+
+/* Immersive multi-plane "6D/8D-inspired" visual layer */
+:root{--depth-cyan:rgba(34,211,238,.24);--depth-violet:rgba(139,92,246,.24);--depth-pink:rgba(217,70,239,.16)}
+html{perspective:1400px}
+body{overflow-x:hidden}
+#immersive-depth-field{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+#immersive-depth-field:before,#immersive-depth-field:after{content:"";position:absolute;width:42vw;height:42vw;min-width:280px;min-height:280px;border-radius:50%;filter:blur(70px);opacity:.17;will-change:transform}
+#immersive-depth-field:before{left:-15vw;top:12vh;background:radial-gradient(circle,var(--depth-violet),transparent 68%);animation:depth-drift-a 24s ease-in-out infinite alternate}
+#immersive-depth-field:after{right:-15vw;bottom:4vh;background:radial-gradient(circle,var(--depth-cyan),transparent 68%);animation:depth-drift-b 29s ease-in-out infinite alternate}
+.hero{transform-style:preserve-3d}
+.hero .portrait-wrap{transform-style:preserve-3d;transition:transform .22s ease-out;will-change:transform}
+.hero .portrait{transform:translateZ(34px);transition:filter .35s ease}
+.hero .orbit{transform:translateZ(54px)}
+.hero .tech-orbit{transform:translateZ(70px)}
+section .section-head{transform:translateZ(24px)}
+#projects .card,#skills .card,.timeline .card,.contact .card{transform-style:preserve-3d;backface-visibility:hidden;transition:transform .22s ease-out,border-color .3s ease,box-shadow .3s ease}
+#projects .card:after,#skills .card:after,.timeline .card:after{background:linear-gradient(90deg,transparent,#818cf8,#67e8f9,#f0abfc,transparent);height:2px}
+.depth-visual{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0;opacity:.7}
+.depth-visual:before,.depth-visual:after{content:"";position:absolute;border:1px solid rgba(165,180,252,.17);border-radius:50%;width:clamp(110px,16vw,230px);aspect-ratio:1;right:-6%;top:-18%;transform:rotateX(68deg) rotateZ(-25deg);box-shadow:0 0 34px rgba(99,102,241,.09),inset 0 0 24px rgba(34,211,238,.06)}
+.depth-visual:after{width:clamp(70px,10vw,145px);right:9%;top:12%;border-color:rgba(103,232,249,.18);transform:rotateY(68deg) rotateZ(24deg);animation:depth-ring 13s linear infinite}
+.card>*{position:relative;z-index:1}
+#portfolio-depth-cursor{position:fixed;left:0;top:0;width:260px;height:260px;border-radius:50%;pointer-events:none;z-index:3;opacity:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(99,102,241,.10),rgba(34,211,238,.045) 36%,transparent 70%);mix-blend-mode:screen;transition:opacity .25s}
+@media(hover:hover) and (pointer:fine){body.depth-pointer-active #portfolio-depth-cursor{opacity:1}}
+@keyframes depth-drift-a{0%{transform:translate3d(0,0,0) scale(.82)}100%{transform:translate3d(28vw,18vh,0) scale(1.2)}}
+@keyframes depth-drift-b{0%{transform:translate3d(0,0,0) scale(1.05)}100%{transform:translate3d(-24vw,-20vh,0) scale(.78)}}
+@keyframes depth-ring{to{transform:rotateY(68deg) rotateZ(384deg)}}
+@media(max-width:700px){#portfolio-depth-cursor{display:none}.hero .portrait-wrap{transition:none}.depth-visual{opacity:.35}}
+@media(prefers-reduced-motion:reduce){#immersive-depth-field:before,#immersive-depth-field:after,.depth-visual:after{animation:none!important}.hero .portrait-wrap,#projects .card,#skills .card,.timeline .card,.contact .card{transition:none!important}}
+
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
@@ -1998,6 +2027,24 @@ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entr
  if(hero){let raf=0;hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;if(raf)return;raf=requestAnimationFrame(()=>{hero.style.setProperty('--hero-x',(x*18)+'px');hero.style.setProperty('--hero-y',(y*14)+'px');const portrait=hero.querySelector('.portrait-wrap');if(portrait)portrait.style.transform='perspective(1000px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg)';raf=0})},{passive:true});hero.addEventListener('pointerleave',()=>{hero.style.removeProperty('--hero-x');hero.style.removeProperty('--hero-y');const p=hero.querySelector('.portrait-wrap');if(p)p.style.removeProperty('transform')},{passive:true})}
  document.querySelectorAll('#projects .card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(1050px) rotateX('+(-y*7)+'deg) rotateY('+(x*8)+'deg) translateY(-7px)';card.style.setProperty('--tilt-glow-x',(x*50+50)+'%');card.style.setProperty('--tilt-glow-y',(y*50+50)+'%')},{passive:true});card.addEventListener('pointerleave',()=>{card.style.removeProperty('transform');card.style.removeProperty('--tilt-glow-x');card.style.removeProperty('--tilt-glow-y')},{passive:true})});
  const orbit=document.querySelector('.tech-universe');if(orbit){orbit.addEventListener('pointermove',e=>{const r=orbit.getBoundingClientRect();orbit.style.setProperty('--orbit-pointer-x',((e.clientX-r.left)/r.width*100)+'%');orbit.style.setProperty('--orbit-pointer-y',((e.clientY-r.top)/r.height*100)+'%')},{passive:true});}
+})();
+</script>
+
+<script>
+/* Lightweight multi-plane parallax: desktop pointer only, throttled to one frame. */
+(()=>{const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+ const field=document.createElement('div');field.id='immersive-depth-field';field.setAttribute('aria-hidden','true');document.body.prepend(field);
+ const cursor=document.createElement('div');cursor.id='portfolio-depth-cursor';cursor.setAttribute('aria-hidden','true');document.body.append(cursor);
+ if(reduce||!fine)return;
+ let px=innerWidth/2,py=innerHeight/2,raf=0;
+ const move=e=>{px=e.clientX;py=e.clientY;if(raf)return;raf=requestAnimationFrame(()=>{cursor.style.left=px+'px';cursor.style.top=py+'px';document.body.classList.add('depth-pointer-active');const nx=(px/innerWidth-.5),ny=(py/innerHeight-.5);
+  const hero=document.querySelector('.hero');if(hero){const portrait=hero.querySelector('.portrait-wrap');if(portrait)portrait.style.transform='perspective(1100px) rotateY('+(nx*7)+'deg) rotateX('+(-ny*6)+'deg) translate3d('+(nx*9)+'px,'+(ny*7)+'px,18px)';}
+  document.querySelectorAll('#projects .card,#skills .card,.timeline .card,.contact .card').forEach(card=>{const r=card.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)return;const x=(px-r.left)/r.width-.5,y=(py-r.top)/r.height-.5;if(x<-.15||x>1.15||y<-.15||y>1.15)return;card.style.transform='perspective(1150px) rotateX('+(-y*4.5)+'deg) rotateY('+(x*5.5)+'deg) translate3d(0,-4px,10px)';card.style.setProperty('--tilt-glow-x',(x*100)+'%');card.style.setProperty('--tilt-glow-y',(y*100)+'%');});
+  raf=0;});};
+ window.addEventListener('pointermove',move,{passive:true});
+ window.addEventListener('pointerleave',()=>{document.body.classList.remove('depth-pointer-active');const p=document.querySelector('.hero .portrait-wrap');if(p)p.style.removeProperty('transform');document.querySelectorAll('#projects .card,#skills .card,.timeline .card,.contact .card').forEach(c=>c.style.removeProperty('transform'));},{passive:true});
+ document.querySelectorAll('#projects .card,#skills .card,.timeline .card,.contact .card').forEach(card=>{const ornament=document.createElement('span');ornament.className='depth-visual';ornament.setAttribute('aria-hidden','true');card.prepend(ornament);});
 })();
 </script>
 </body></html>
