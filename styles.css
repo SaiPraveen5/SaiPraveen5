@@ -3952,3 +3952,96 @@ main>.section::before{content:"";position:absolute;z-index:-1;inset:0;pointer-ev
 .footer-signature:hover .footer-monogram{transform:translateY(-5px) rotate(-6deg);box-shadow:0 15px 38px rgba(88,164,235,.28),inset 0 1px 0 rgba(255,255,255,.25)}
 @media(max-width:760px){body::before{position:absolute;inset:0 0 auto;height:100vh}.portfolio-entry,main>.section,#home{animation:none;background-size:auto}#about .feature-card,#experience .timeline-body,#education .education-card,#skills .toolkit-card,#skills .skill-group,#projects .project-card,#certifications .credential-card,#activities .activity-item,#languages .language-item,#contact .contact-form,.resume-block,.resume-role,.resume-project{border-radius:19px 10px 19px 10px!important}#about .feature-card:hover,#experience .timeline-body:hover,#education .education-card:hover,#skills .toolkit-card:hover,#skills .skill-group:hover,#projects .project-card:hover,#certifications .credential-card:hover,#activities .activity-item:hover,#languages .language-item:hover{transform:translateY(-2px);filter:none}}
 @media(prefers-reduced-motion:reduce){body::before,.portfolio-entry,.entry-portal,.entry-ring-one,.entry-ring-two,main>.section,#home,#experience .timeline-body::before,#about .feature-card::before,#education .education-card::before,#skills .toolkit-card::before,#skills .skill-group::before,#projects .project-card::before,#certifications .credential-card::before,#activities .activity-item::before,#languages .language-item::before,.site-footer::after{animation:none!important}#about .feature-card,#experience .timeline-body,#education .education-card,#skills .toolkit-card,#skills .skill-group,#projects .project-card,#certifications .credential-card,#activities .activity-item,#languages .language-item,#contact .contact-form,.resume-block,.resume-role,.resume-project,#skills .skill-list span,#skills .toolkit-tags span{transition:none!important;transform:none!important;filter:none!important}}
+
+
+/* Final selector-aligned polish for the actual portfolio markup. */
+@keyframes sp-background-flow{
+  0%,100%{background-position:0% 0%,100% 100%,50% 50%}
+  50%{background-position:100% 35%,0% 65%,50% 50%}
+}
+@keyframes sp-orbit-drift{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-12px,0) rotate(3deg)}}
+@keyframes sp-border-glimmer{0%,100%{opacity:.35}50%{opacity:.95}}
+@keyframes sp-sweep{0%{left:-60%;opacity:0}15%{opacity:.7}65%,100%{left:125%;opacity:0}}
+.portfolio-entry{
+  background-image:radial-gradient(ellipse at 14% 18%,rgba(54,156,244,.23),transparent 36%),radial-gradient(ellipse at 88% 82%,rgba(173,100,225,.2),transparent 40%),linear-gradient(145deg,#070c17,#14233b 52%,#080d18)!important;
+  background-size:170% 170%,170% 170%,100% 100%!important;
+  animation:sp-background-flow 24s ease-in-out infinite;
+}
+.entry-grid{opacity:.34;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.entry-glow{filter:blur(8px);animation:sp-orbit-drift 11s ease-in-out infinite}
+.entry-glow-two{animation-delay:-5s;animation-direction:alternate-reverse}
+.entry-network{opacity:.8;filter:drop-shadow(0 0 16px rgba(91,182,255,.3))}
+.entry-portal{box-shadow:0 0 65px rgba(68,162,245,.16),inset 0 0 35px rgba(129,193,255,.1)}
+.entry-orbit-a,.entry-orbit-b,.entry-ring{filter:drop-shadow(0 0 18px rgba(112,190,255,.28))}
+.entry-orbit-a{animation:sp-orbit-drift 14s ease-in-out infinite}
+.entry-orbit-b{animation:sp-orbit-drift 18s ease-in-out infinite reverse}
+.entry-ring-one{animation:sp-orbit-drift 12s ease-in-out infinite}
+.entry-ring-two{animation:sp-orbit-drift 16s ease-in-out infinite reverse}
+.entry-tech-tag{background:linear-gradient(135deg,rgba(37,62,94,.72),rgba(17,26,44,.62));border:1px solid rgba(142,204,255,.4);box-shadow:0 12px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(14px)}
+.entry-button{box-shadow:0 12px 35px rgba(229,9,20,.25),0 0 24px rgba(81,164,239,.12),inset 0 1px 0 rgba(255,255,255,.2)}
+.topbar{background:rgba(8,14,25,.78);border-bottom:1px solid rgba(145,197,244,.16);box-shadow:0 12px 40px rgba(0,0,0,.18);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+#home{background-image:radial-gradient(ellipse at 12% 18%,rgba(58,149,232,.18),transparent 40%),radial-gradient(ellipse at 92% 84%,rgba(157,96,211,.14),transparent 40%),linear-gradient(145deg,#0d192b,#080e19)!important;background-size:160% 160%,160% 160%,100% 100%;animation:sp-background-flow 34s ease-in-out infinite}
+.hero-art{filter:drop-shadow(0 18px 40px rgba(55,142,224,.17))}
+.hero-art .art-orbit{filter:drop-shadow(0 0 18px rgba(107,191,255,.35));animation:sp-orbit-drift 13s ease-in-out infinite}
+.hero-art .orbit-two{animation-duration:17s;animation-direction:reverse}
+.hero-network-graphic{filter:drop-shadow(0 0 20px rgba(91,169,239,.24))}
+#about,#experience,#education,#skills,#projects,#certifications,#activities,#languages,#contact{
+  background-image:radial-gradient(ellipse at 7% 10%,rgba(52,143,226,.12),transparent 38%),radial-gradient(ellipse at 94% 90%,rgba(148,93,197,.1),transparent 40%),linear-gradient(145deg,#0d1727,#080e18)!important;
+  background-size:165% 165%,165% 165%,100% 100%;
+  animation:sp-background-flow 42s ease-in-out infinite;
+}
+#experience,#projects,#languages,#contact{animation-direction:alternate}
+#about .feature-card,#experience .timeline-body,#education .education-card,
+#skills .toolkit-card,#skills .skill-group,#projects .project-card,
+#certifications .credential-card,#activities .activity-item,
+#languages .language-item,#contact .contact-form{
+  background:linear-gradient(145deg,rgba(37,62,94,.92),rgba(14,23,39,.97) 58%,rgba(67,43,83,.76))!important;
+  border:1px solid rgba(145,203,250,.42)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 16px 42px rgba(0,0,0,.32),0 0 22px rgba(70,150,220,.1);
+}
+#about .feature-card::before,#experience .timeline-body::before,#education .education-card::before,
+#skills .toolkit-card::before,#skills .skill-group::before,#projects .project-card::before,
+#certifications .credential-card::before,#activities .activity-item::before,
+#languages .language-item::before{
+  content:"";position:absolute;top:0;left:8%;right:8%;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(126,207,255,.95),rgba(194,155,255,.8),transparent);
+  animation:sp-border-glimmer 4.8s ease-in-out infinite;
+}
+#about .feature-card::after,#experience .timeline-body::after,#education .education-card::after,
+#skills .toolkit-card::after,#skills .skill-group::after,#projects .project-card::after,
+#certifications .credential-card::after,#activities .activity-item::after,
+#languages .language-item::after,#contact .contact-form::after{
+  content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;z-index:3;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(235,247,255,.14),transparent);
+}
+#about .feature-card:hover::after,#experience .timeline-body:hover::after,#education .education-card:hover::after,
+#skills .toolkit-card:hover::after,#skills .skill-group:hover::after,#projects .project-card:hover::after,
+#certifications .credential-card:hover::after,#activities .activity-item:hover::after,
+#languages .language-item:hover::after,#contact .contact-form:focus-within::after{animation:sp-sweep 1s ease-out}
+#about .feature-card:hover,#experience .timeline-body:hover,#education .education-card:hover,
+#skills .toolkit-card:hover,#skills .skill-group:hover,#projects .project-card:hover,
+#certifications .credential-card:hover,#activities .activity-item:hover,
+#languages .language-item:hover{
+  transform:translateY(-6px) scale(1.012);border-color:rgba(157,221,255,.78)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.23),0 26px 60px rgba(0,0,0,.4),0 0 34px rgba(75,157,229,.2);
+}
+#contact .contact-layout{background-image:radial-gradient(ellipse at 5% 0%,rgba(65,153,231,.2),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(170,100,214,.16),transparent 44%),linear-gradient(145deg,#14243a,#0a1220)!important}
+.site-footer{background-image:radial-gradient(ellipse at 50% 0%,rgba(76,151,226,.18),transparent 58%),linear-gradient(180deg,#0c1727,#070b13)!important;border-top:1px solid rgba(139,192,241,.2)}
+.site-footer::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 15%,rgba(125,190,248,.045) 50%,transparent 85%);background-size:220% 100%;animation:sp-sweep 13s ease-in-out infinite}
+.footer-monogram{box-shadow:0 0 28px rgba(90,164,230,.2),inset 0 1px 0 rgba(255,255,255,.22)}
+@media(max-width:760px){
+ .portfolio-entry,#home,#about,#experience,#education,#skills,#projects,#certifications,#activities,#languages,#contact{animation:none!important;background-size:auto!important}
+ .entry-orbit-a,.entry-orbit-b,.entry-ring-one,.entry-ring-two,.hero-art .art-orbit{animation-duration:22s}
+ #about .feature-card:hover,#experience .timeline-body:hover,#education .education-card:hover,#skills .toolkit-card:hover,#skills .skill-group:hover,#projects .project-card:hover,#certifications .credential-card:hover,#activities .activity-item:hover,#languages .language-item:hover{transform:translateY(-2px) scale(1.003)}
+}
+@media(prefers-reduced-motion:reduce){
+ .portfolio-entry,.entry-glow,.entry-portal,.entry-orbit-a,.entry-orbit-b,.entry-ring-one,.entry-ring-two,
+ #home,#about,#experience,#education,#skills,#projects,#certifications,#activities,#languages,#contact,
+ .hero-art .art-orbit,.site-footer::before,#about .feature-card::before,#experience .timeline-body::before,
+ #education .education-card::before,#skills .toolkit-card::before,#skills .skill-group::before,
+ #projects .project-card::before,#certifications .credential-card::before,#activities .activity-item::before,
+ #languages .language-item::before{animation:none!important}
+ #about .feature-card,#experience .timeline-body,#education .education-card,#skills .toolkit-card,
+ #skills .skill-group,#projects .project-card,#certifications .credential-card,#activities .activity-item,
+ #languages .language-item{transition:none!important;transform:none!important}
+}
