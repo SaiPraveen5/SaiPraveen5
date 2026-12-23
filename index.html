@@ -796,6 +796,10 @@ body>*:not(#tech-canvas){position:relative;z-index:1}
  .nav .links a{min-height:65px;padding:9px;font-size:.8rem}
 }
 @media(prefers-reduced-motion:reduce){.nav .links.open a{animation:none!important}}
+
+/* Hamburger menu: clean text-only tiles, without section numbers */
+.nav .links a:before{content:none!important;display:none!important}
+.nav .links a{min-height:66px;justify-content:center;gap:0}
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" id="primary-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button></div></header>
