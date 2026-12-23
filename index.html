@@ -733,6 +733,69 @@ body>*:not(#tech-canvas){position:relative;z-index:1}
   box-shadow:0 10px 30px rgba(0,0,0,.28)!important;
 }
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none!important}}
+
+/* Hamburger navigation: two-column numbered tile layout */
+.nav .links{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  width:min(460px,calc(100vw - 32px));
+  max-height:min(76vh,620px);
+  padding:16px;
+  counter-reset:navitem;
+}
+.nav .links a{
+  counter-increment:navitem;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:7px;
+  min-height:76px;
+  padding:13px 14px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+  font-size:.9rem;
+  line-height:1.2;
+  letter-spacing:.01em;
+  transform:none;
+  transition:transform .22s,border-color .22s,background .22s,box-shadow .22s;
+}
+.nav .links a:before{
+  content:"0" counter(navitem);
+  display:block;
+  color:var(--b);
+  font-size:.68rem;
+  font-weight:850;
+  letter-spacing:.14em;
+}
+.nav .links a:hover,.nav .links a:focus-visible,.nav .links a.active{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--red) 58%,var(--line));
+  background:linear-gradient(135deg,rgba(229,9,20,.17),rgba(120,87,255,.13));
+  box-shadow:0 10px 24px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.1);
+}
+.nav .links a:after{display:none!important}
+.nav .links.open a{animation:navTileIn .38s both}
+.nav .links.open a:nth-child(2){animation-delay:.035s}
+.nav .links.open a:nth-child(3){animation-delay:.07s}
+.nav .links.open a:nth-child(4){animation-delay:.105s}
+.nav .links.open a:nth-child(5){animation-delay:.14s}
+.nav .links.open a:nth-child(6){animation-delay:.175s}
+.nav .links.open a:nth-child(7){animation-delay:.21s}
+.nav .links.open a:nth-child(8){animation-delay:.245s}
+@keyframes navTileIn{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){
+ .nav .links{width:min(420px,calc(100vw - 28px));padding:12px;gap:8px}
+ .nav .links a{min-height:70px;padding:11px 12px;font-size:.85rem}
+}
+@media(max-width:360px){
+ .nav .links{gap:6px;padding:9px}
+ .nav .links a{min-height:65px;padding:9px;font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){.nav .links.open a{animation:none!important}}
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" id="primary-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button></div></header>
