@@ -1523,6 +1523,19 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(115,137,255,.1
 @media(max-width:680px){.hero:before{inset:0;border-radius:24px;opacity:.65}.portrait-wrap{perspective:none;filter:none}.portrait-wrap:before{animation:none;filter:blur(18px)}.portrait-wrap:after{transform:none}.tech-tag{transform:none}.card h3,.card .meta,.card p,.card ul,.card .chips{transform:none}.java-js-ribbon:after{animation:none}}
 @media(prefers-reduced-motion:reduce){.hero:before,.portrait-wrap:before,.java-js-ribbon:after{animation:none!important}.card,.ai-lab-card,.connect-form,.tech-tag,.card .chip{transition:none!important}.grid>.card:hover,.timeline>.card:hover,.tech-tag:hover,.card .chip:hover{transform:none!important}}
 
+
+/* TECHNOLOGY RIBBON — DISTINCT BRAND-INSPIRED GRADIENTS */
+.java-js-ribbon span{position:relative;overflow:hidden;border:1px solid transparent;color:#101522;text-shadow:0 1px rgba(255,255,255,.28);font-weight:900;letter-spacing:.075em;box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,filter .35s}
+.java-js-ribbon .java-mark{background:linear-gradient(125deg,#fff0d8 0%,#ffb45c 45%,#ed6b2e 100%);border-color:rgba(255,190,112,.7);color:#4b210d}
+.java-js-ribbon .js-mark{background:linear-gradient(125deg,#fff9b9 0%,#f7df55 48%,#eab72c 100%);border-color:rgba(255,235,126,.8);color:#332b08}
+.java-js-ribbon .spring-mark{background:linear-gradient(125deg,#e3ffe9 0%,#80e6a0 48%,#35b879 100%);border-color:rgba(151,255,185,.75);color:#073b28}
+.java-js-ribbon span:nth-child(4){background:linear-gradient(125deg,#ffe9d7,#ff9c57 55%,#ed633f);border-color:rgba(255,174,119,.7);color:#4c1c0b}
+.java-js-ribbon span:nth-child(5){background:linear-gradient(125deg,#e2f1ff,#78baff 52%,#477ce8);border-color:rgba(154,205,255,.8);color:#10284e}
+.java-js-ribbon span:nth-child(6){background:linear-gradient(125deg,#f0e7ff,#b69aff 52%,#7955dc);border-color:rgba(207,184,255,.8);color:#28134f}
+.java-js-ribbon span:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.5) 48%,transparent 78%);transform:translateX(-130%);transition:transform .65s ease}
+.java-js-ribbon span:hover{transform:translateY(-6px) scale(1.055);filter:saturate(1.12) brightness(1.06);box-shadow:0 14px 30px rgba(55,104,210,.25),inset 0 1px 0 rgba(255,255,255,.7)}
+.java-js-ribbon span:hover:before{transform:translateX(130%)}
+@media(prefers-reduced-motion:reduce){.java-js-ribbon span,.java-js-ribbon span:before{transition:none!important}.java-js-ribbon span:hover{transform:none}}
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
