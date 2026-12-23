@@ -89,6 +89,27 @@ section{position:relative}section:nth-of-type(even):after{content:"";position:ab
 @media(max-width:700px){.hello-copy strong{font-size:1.12rem}.hero h1{font-size:clamp(2.7rem,12vw,4.25rem);line-height:1.02}.hero .eyebrow{font-size:.61rem;letter-spacing:.1em;max-width:100%;white-space:normal;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.hello-copy strong span{animation:none}}
 
+
+/* Expanded language showcase: glossy, responsive skill tiles */
+.language-showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.language-card{position:relative;overflow:hidden;min-height:170px;padding:21px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 92%,#fff 8%),var(--panel));box-shadow:0 12px 34px rgba(0,0,0,.10);transition:transform .3s,border-color .3s,box-shadow .3s}
+.language-card:before{content:"";position:absolute;inset:-60% auto auto -25%;width:75%;height:180%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);transition:transform .7s}
+.language-card:hover{transform:translateY(-7px);border-color:var(--a);box-shadow:0 22px 50px var(--glow)}
+.language-card:hover:before{transform:translateX(180%) rotate(28deg)}
+.language-card-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.language-mark{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:13px;background:linear-gradient(135deg,rgba(229,9,20,.18),rgba(120,87,255,.2));border:1px solid var(--line);font-size:1.05rem;font-weight:950;letter-spacing:-.05em;color:var(--text);box-shadow:inset 0 1px rgba(255,255,255,.18)}
+.language-card h3{margin:0;font-size:1rem;font-weight:850}
+.language-card p{margin:3px 0 0;color:var(--muted);font-size:.8rem}
+.language-card .chips{margin-top:0}
+.language-card .chip{font-size:.78rem}
+.skill-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.skill-intro span{color:var(--muted);font-size:.86rem}
+.skill-ribbon{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:linear-gradient(100deg,rgba(229,9,20,.10),rgba(120,87,255,.10));font-size:.76rem;font-weight:800;letter-spacing:.04em}
+.skill-ribbon:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--b);box-shadow:0 0 12px var(--b)}
+@media(max-width:850px){.language-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.language-showcase{grid-template-columns:1fr}.language-card{min-height:0;padding:18px}}
+@media(prefers-reduced-motion:reduce){.language-card,.language-card:before{transition:none}.language-card:hover{transform:none}}
+
 </style></head><body>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav><a class="pill" href="./resume.html">View Resume ↗</a><a class="pill icon-link" href="https://www.linkedin.com/in/saipraveen-arjunan-6938b5188/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V8.99h3.56v11.46ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.19 0 22.21 0h.01Z"/></svg></a></div></header>
 <main id="home"><div class="wrap hero"><div><div class="hello-greeting" aria-label="Hello, I am SaiPraveen"><span class="hello-avatar" aria-hidden="true"><span class="avatar-person">🧑🏻‍💻</span><span class="wave-hand">👋</span></span><span class="hello-copy"><span class="hello-small">A warm welcome</span><strong>Hello, I’m <span>SaiPraveen</span></strong></span><span class="hello-spark" aria-hidden="true">✦</span></div><div class="eyebrow">Java Software Engineer · Backend & Full-Stack Development</div><h1>Turning Bold Ideas Into<br><span>Powerful Digital Experiences.</span></h1><p class="lead">I'm SaiPraveen Arjunan — a Java Developer with 3+ years of experience building enterprise applications. I work across backend engineering, APIs, databases and cloud infrastructure, with additional interests and hands-on exposure in machine learning, IoT and automation.</p><div class="actions"><a class="pill primary" href="#experience">Explore my journey ↓</a><a class="pill" href="./resume.html">View my resume ↗</a></div></div><div class="portrait-wrap"><div class="orbit"></div><div class="portrait" role="img" aria-label="SaiPraveen Arjunan profile photo placeholder">SA</div><div class="tech-orbit" aria-hidden="true"><span class="tech-tag java"><b>☕</b> JAVA</span><span class="tech-tag js"><b>JS</b> JAVASCRIPT</span><span class="tech-tag spring"><b>✦</b> SPRING BOOT</span></div></div></div>
