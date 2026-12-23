@@ -3861,3 +3861,58 @@ main>.section .section-kicker{
   #certifications .credential-card,#activities .activity-item,
   #languages .language-item{transition:none!important}
 }
+
+
+/* Reliability fix: never leave portfolio content invisible if scroll-reveal JS is delayed or unavailable. */
+.portfolio-motion,
+.portfolio-motion.portfolio-motion-in,
+.motion-reveal,
+.motion-reveal.motion-in-view {
+  opacity: 1 !important;
+  filter: none !important;
+  visibility: visible !important;
+}
+/* Keep the cards readable even when backdrop-filter is unsupported or disabled. */
+.feature-card,
+.project-card,
+.credential-card,
+.education-card,
+.language-item,
+.timeline-body,
+.contact-form,
+.skill-group,
+.toolkit-card {
+  color: #f5f4f6;
+  background-color: rgba(22, 23, 31, .96);
+  border-color: rgba(177, 190, 224, .24);
+}
+.feature-card p,
+.project-card p,
+.credential-card p,
+.education-card p,
+.language-item p,
+.timeline-body p,
+.timeline-body li,
+.section-intro,
+.hero-lead {
+  color: #c3c5cf;
+}
+.feature-card h3,
+.project-card h3,
+.credential-card h3,
+.education-card h3,
+.language-item h3,
+.timeline-body h3,
+.section-title,
+.section-heading-row h2 {
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-motion,
+  .portfolio-motion.portfolio-motion-in {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
