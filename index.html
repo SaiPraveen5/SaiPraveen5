@@ -1027,11 +1027,69 @@ footer{border-top:1px solid rgba(255,255,255,.1)}
 @media(max-width:760px){.hero:before{inset:0 -10vw 0 0}.card:hover{transform:translateY(-3px)}#projects .card{min-height:0}}
 @media(prefers-reduced-motion:reduce){.card,.pill,.portfolio-brand:after{transition:none!important}}
 
+
+/* NEXT-LEVEL CINEMATIC MOTION & SECTION ART DIRECTION */
+:root{--cinema-red:#e50914;--cinema-hot:#ff5964;--cinema-ink:#080808}
+body{overflow-x:hidden;background-image:radial-gradient(ellipse at 85% 8%,rgba(229,9,20,.2),transparent 32%),radial-gradient(ellipse at 8% 58%,rgba(95,12,18,.17),transparent 28%),linear-gradient(180deg,#080808 0%,#101010 48%,#080808 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.13;background-image:radial-gradient(rgba(255,255,255,.22) .55px,transparent .7px);background-size:5px 5px;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.hero{min-height:680px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px}
+.hero .eyebrow:before{content:"";width:24px;height:2px;background:var(--cinema-red);box-shadow:0 0 12px var(--cinema-red)}
+.hero h1{animation:cinema-rise .95s cubic-bezier(.2,.8,.2,1) both}
+.hero .lead{animation:cinema-rise 1s .12s both}
+.hero .actions,.hero-status{animation:cinema-rise 1s .2s both}
+.portrait-wrap{animation:morph 10s ease-in-out infinite,portrait-arrive 1.2s .1s both;filter:drop-shadow(0 25px 65px rgba(229,9,20,.18))}
+.portrait-wrap:before{content:"";position:absolute;inset:-13px;border:1px solid rgba(229,9,20,.34);border-radius:50%;animation:ring-pulse 4s ease-in-out infinite}
+.orbit{animation:orbit-turn 18s linear infinite}
+.orbit:after{animation:orbit-pulse 2.4s ease-in-out infinite}
+.tech-orbit{animation:tech-float 7s ease-in-out infinite}
+.hello-greeting{filter:drop-shadow(0 6px 18px rgba(229,9,20,.12))}
+.hello-spark{animation:spark-turn 8s linear infinite}
+section{isolation:isolate;padding:clamp(68px,8vw,112px) 0}
+main>section:nth-of-type(even){background:linear-gradient(100deg,rgba(255,255,255,.018),rgba(229,9,20,.035) 50%,rgba(255,255,255,.012));border-top:1px solid rgba(255,255,255,.045);border-bottom:1px solid rgba(255,255,255,.045)}
+main>section:before{content:"";position:absolute;z-index:-1;top:12%;right:-150px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(229,9,20,.10),transparent 68%);filter:blur(12px);pointer-events:none}
+.section-head{position:relative;padding-left:18px}
+.section-head:before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:4px;background:linear-gradient(180deg,#ff626c,#e50914,transparent);box-shadow:0 0 16px rgba(229,9,20,.45)}
+.section-head h2{font-size:clamp(2.25rem,5vw,3.65rem);text-shadow:0 8px 28px rgba(0,0,0,.45)}
+.section-head p{font-size:1.02rem;line-height:1.8}
+.reveal{opacity:0;transform:translateY(30px) scale(.985);filter:blur(5px);transition:opacity .75s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.card{transform-style:preserve-3d;will-change:transform;background:linear-gradient(145deg,rgba(37,37,37,.96),rgba(13,13,13,.97));}
+.card:before{height:3px;background:linear-gradient(90deg,transparent,#e50914 24%,#ff737b 50%,#e50914 76%,transparent);background-size:220% 100%;animation:card-beam 5s linear infinite}
+.card:after{pointer-events:none}
+.card:hover{transform:translateY(-9px) scale(1.018);box-shadow:0 26px 65px rgba(0,0,0,.55),0 0 34px rgba(229,9,20,.13)}
+.card:hover:before{animation-duration:1.4s}
+#about .card,#skills .card,#education .card,#certifications .card,#community .card{border-radius:25px}
+#experience .timeline .card{border-radius:8px 24px 24px 8px}
+#projects .card{min-height:270px;background:linear-gradient(155deg,rgba(42,25,26,.96),rgba(15,15,15,.98) 62%);border-radius:18px 30px 18px 30px}
+#projects .card:after{font-size:clamp(3rem,6vw,5rem);top:10px;right:20px;color:rgba(255,255,255,.075);transition:transform .4s,color .4s}
+#projects .card:hover:after{transform:translateY(-5px) scale(1.08);color:rgba(229,9,20,.2)}
+#projects .card h3{font-size:1.35rem;letter-spacing:-.025em}
+.chip{transition:transform .22s,border-color .22s,background .22s}
+.chip:hover{transform:translateY(-3px);border-color:rgba(255,89,100,.65);background:rgba(229,9,20,.2)}
+.pill{position:relative;overflow:hidden}
+.pill:after{content:"";position:absolute;top:-60%;left:-70%;width:42%;height:220%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transition:left .65s}
+.pill:hover:after{left:140%}
+#contact .card,#contact .contact a{box-shadow:0 14px 40px rgba(0,0,0,.28)}
+#contact .contact a{border-radius:14px;transition:transform .25s,box-shadow .25s}
+#contact .contact a:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(229,9,20,.18)}
+.footer{position:relative}
+.footer:before{content:"";position:absolute;top:-1px;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#e50914,transparent)}
+@keyframes cinema-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes portrait-arrive{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ring-pulse{0%,100%{transform:scale(.98);opacity:.4}50%{transform:scale(1.045);opacity:.9}}
+@keyframes orbit-turn{to{transform:rotate(360deg)}}
+@keyframes orbit-pulse{0%,100%{transform:scale(.8);opacity:.65}50%{transform:scale(1.25);opacity:1}}
+@keyframes tech-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes spark-turn{to{transform:rotate(360deg)}}
+@keyframes card-beam{to{background-position:220% 0}}
+@media(max-width:760px){.hero{min-height:0;padding:66px 0}.hero:before{inset:0 -10vw 0 0}section{padding:65px 0}.card:hover{transform:translateY(-4px) scale(1.005)}#projects .card{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
 <main id="home" tabindex="-1"><div class="wrap hero"><div><div class="hello-greeting" aria-label="Hello, I am SaiPraveen"><span class="hello-avatar" aria-hidden="true"><span class="avatar-person">🧑🏻‍💻</span><span class="wave-hand">👋</span></span><span class="hello-copy"><span class="hello-small">A warm welcome</span><strong>Hello, I’m <span>SaiPraveen</span></strong></span><span class="hello-spark" aria-hidden="true">✦</span></div><div class="eyebrow">Java Software Engineer · Backend & Full-Stack Development</div><h1>Turning Bold Ideas Into<br><span>Powerful Digital Experiences.</span></h1><p class="lead">SaiPraveen Arjunan — Technologist.</p><div class="actions"><a class="pill primary" href="#experience">Explore my journey ↓</a><a class="pill" href="./resume.html">View my resume ↗</a></div><div class="hero-status" aria-label="Location and availability"><span><i aria-hidden="true"></i> Based in India</span><span><i aria-hidden="true"></i> Open For Meaningful Opportunities</span></div></div><div class="portrait-wrap"><div class="orbit"></div><div class="portrait"><img src="https://avatars.githubusercontent.com/u/55484945?v=4" alt="SaiPraveen Arjunan" loading="eager" fetchpriority="high"></div><div class="tech-orbit" aria-hidden="true"><span class="tech-tag java"><b>☕</b> JAVA</span><span class="tech-tag js"><b>JS</b> JAVASCRIPT</span><span class="tech-tag spring"><b>✦</b> SPRING BOOT</span></div></div></div>
-<section id="about"><div class="wrap"><div class="section-head reveal"><div class="kicker">01 / Profile</div><h2>About me.</h2><p>Java Developer with 3+ years of experience in Java development, specialising in Java, Spring Boot and RESTful API design. Experienced in building scalable, enterprise-grade applications, with a focus on full-stack development, machine learning and IoT systems. My work has grown from primarily Java development into broader polyglot engineering, supported by database and cloud infrastructure experience across MySQL, MongoDB, Oracle and AWS. I value adaptability, continuous learning and collaborative problem-solving, and enjoy turning complex requirements into reliable software.</p></div><div class="grid"><article class="card reveal"><div class="meta">ENGINEERING FOCUS</div><h3>Backend & API development</h3><p>Java services, Spring Boot applications, REST API design, integration and maintainable application architecture.</p></article><article class="card reveal"><div class="meta">BROAD TECH INTERESTS</div><h3>Beyond the backend</h3><p>Full-stack development, relational and NoSQL databases, cloud infrastructure, machine learning, IoT and process automation.</p></article></div></div></section>
+<div class="cinema-reel" aria-label="Technology highlights"><div class="cinema-reel-track"><span>JAVA</span><b>✦</b><span>SPRING BOOT</span><b>✦</b><span>REST APIS</span><b>✦</b><span>DATABASES</span><b>✦</b><span>FULL-STACK</span><b>✦</b><span>SOFTWARE ENGINEERING</span><b>✦</b><span>JAVA</span><b>✦</b><span>SPRING BOOT</span><b>✦</b><span>REST APIS</span><b>✦</b><span>DATABASES</span><b>✦</b><span>FULL-STACK</span><b>✦</b><span>SOFTWARE ENGINEERING</span><b>✦</b></div></div><section id="about"><div class="wrap"><div class="section-head reveal"><div class="kicker">01 / Profile</div><h2>About me.</h2><p>Java Developer with 3+ years of experience in Java development, specialising in Java, Spring Boot and RESTful API design. Experienced in building scalable, enterprise-grade applications, with a focus on full-stack development, machine learning and IoT systems. My work has grown from primarily Java development into broader polyglot engineering, supported by database and cloud infrastructure experience across MySQL, MongoDB, Oracle and AWS. I value adaptability, continuous learning and collaborative problem-solving, and enjoy turning complex requirements into reliable software.</p></div><div class="grid"><article class="card reveal"><div class="meta">ENGINEERING FOCUS</div><h3>Backend & API development</h3><p>Java services, Spring Boot applications, REST API design, integration and maintainable application architecture.</p></article><article class="card reveal"><div class="meta">BROAD TECH INTERESTS</div><h3>Beyond the backend</h3><p>Full-stack development, relational and NoSQL databases, cloud infrastructure, machine learning, IoT and process automation.</p></article></div></div></section>
 <section id="experience"><div class="wrap"><div class="section-head reveal"><div class="kicker">02 / Career</div><h2>Experience.</h2></div><div class="timeline">
 <article class="card reveal"><div class="meta">AUG 2026 — PRESENT · REMOTE</div><h3>Java Software Engineer · SaiKet Systems</h3><p class="subtle">Internship · Maharashtra, India</p><p>Contributing to Java software development, with exposure to JavaScript and related development technologies.</p><div class="chips"><span class="chip">Java Development</span><span class="chip">JavaScript</span></div></article>
 <article class="card reveal"><div class="meta">JAN 2023 — PRESENT · REMOTE</div><h3>Java Developer · Nunnari (நுண்ணறி) Labs</h3><p class="subtle">Full-time · Coimbatore, Tamil Nadu, India</p><p>Driving backend development for enterprise-grade applications with a focus on performance, scalability and clean architecture. Collaborating cross-functionally to deliver robust Java-based solutions, optimise APIs and integrate emerging technologies that enhance operational efficiency and digital transformation.</p><div class="chips"><span class="chip">Java</span><span class="chip">Software Development</span><span class="chip">Software Design</span><span class="chip">Spring Boot</span><span class="chip">REST APIs</span></div></article>
