@@ -1096,6 +1096,60 @@ main>section:before{content:"";position:absolute;z-index:-1;top:12%;right:-150px
 @keyframes card-beam{to{background-position:220% 0}}
 @media(max-width:760px){.hero{min-height:0;padding:66px 0}.hero:before{inset:0 -10vw 0 0}section{padding:65px 0}.card:hover{transform:translateY(-4px) scale(1.005)}#projects .card{min-height:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
+
+/* CINEMATIC CSS3 SHOWCASE — DEPTH, LIGHT & MOTION */
+:root{--red:#e50914;--red-light:#ff6972;--surface:#111;--edge:rgba(255,255,255,.1)}
+html{scroll-behavior:smooth;scrollbar-color:#e50914 #101010}
+body{background-color:#080808;background-image:radial-gradient(ellipse at 50% -12%,rgba(229,9,20,.2),transparent 48%),linear-gradient(180deg,#080808,#111 48%,#080808);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.025) 4px);mix-blend-mode:screen}
+#portfolio-header{transition:background .35s,border-color .35s,box-shadow .35s}
+#portfolio-header.scrolled{background:rgba(5,5,5,.96);border-color:rgba(229,9,20,.24);box-shadow:0 12px 35px rgba(0,0,0,.35)}
+.portfolio-navigation a{position:relative;padding:9px 0}
+.portfolio-navigation a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:#e50914;box-shadow:0 0 10px #e50914;transition:right .28s}
+.portfolio-navigation a:hover:after,.portfolio-navigation a.active:after{right:0}
+.hero{min-height:min(790px,calc(100svh - 70px));}
+.hero:after{content:"";position:absolute;z-index:-1;left:-15vw;right:-15vw;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(229,9,20,.55),transparent)}
+.hero h1{animation:hero-title-in 1.1s cubic-bezier(.16,1,.3,1) both}
+.hero h1 span{background-size:200% auto;animation:headline-sheen 7s ease-in-out infinite}
+.portrait-wrap{transform-style:preserve-3d;will-change:transform}
+.portrait-wrap .portrait{box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.portrait-wrap:after{content:"";position:absolute;inset:8%;border-radius:inherit;border:1px solid rgba(255,255,255,.18);transform:rotate(22deg) scale(1.12);pointer-events:none;animation:frame-orbit 16s linear infinite}
+.tech-tag{box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 18px rgba(229,9,20,.12);backdrop-filter:blur(16px)}
+.cinema-reel{border-color:rgba(229,9,20,.22);box-shadow:0 0 32px rgba(229,9,20,.06)}
+main>section{overflow:clip}
+main>section:nth-of-type(odd){background-image:linear-gradient(120deg,rgba(255,255,255,.012),transparent 42%,rgba(229,9,20,.025))}
+.section-head h2{position:relative;display:inline-block}
+.section-head h2:after{content:"";position:absolute;left:0;bottom:-10px;width:48px;height:3px;border-radius:9px;background:linear-gradient(90deg,#e50914,transparent);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.section-head:hover h2:after{width:100%}
+.section-head p{margin-top:18px}
+.card{background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(229,9,20,.16),transparent 34%),linear-gradient(145deg,rgba(37,37,37,.97),rgba(12,12,12,.98));border-color:rgba(255,255,255,.09);box-shadow:0 16px 48px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.035)}
+.card:before{opacity:.9}
+.card:after{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.card:hover{border-color:rgba(255,75,85,.7);box-shadow:0 28px 70px rgba(0,0,0,.58),0 0 38px rgba(229,9,20,.15),inset 0 1px rgba(255,255,255,.08)}
+.card h3{transition:color .25s,transform .3s}
+.card:hover h3{color:#fff;transform:translateX(3px)}
+#about .card,#skills .card,#education .card,#certifications .card,#community .card{backdrop-filter:blur(18px) saturate(130%)}
+#experience .timeline{position:relative;border-left:0;padding-left:30px}
+#experience .timeline:before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#e50914,rgba(229,9,20,.05));transform-origin:top;animation:timeline-grow 1.8s ease both}
+#experience .timeline .card:before{left:-30px;background:#ff5a64;box-shadow:0 0 0 6px #101010,0 0 18px rgba(229,9,20,.7)}
+#projects .card{isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .35s}
+#projects .card:before{z-index:-1;height:100%;opacity:.16;background:linear-gradient(135deg,rgba(229,9,20,.5),transparent 44%,rgba(255,255,255,.035));}
+#projects .card:hover{transform:translateY(-11px) scale(1.02) rotateX(1deg)}
+#projects .card .chips{position:relative;z-index:1}
+.chip{backdrop-filter:blur(8px);box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.hero-status span{padding:6px 0}
+.actions .pill{min-height:48px}
+.footer{background:linear-gradient(180deg,transparent,rgba(229,9,20,.035))}
+.progress-track{z-index:60!important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@keyframes hero-title-in{from{opacity:0;filter:blur(12px);transform:translateY(34px) scale(.98)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+@keyframes headline-sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes frame-orbit{to{transform:rotate(382deg) scale(1.12)}}
+@keyframes timeline-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(max-width:760px){.hero{min-height:0}.portrait-wrap:after{inset:5%}.section-head h2:after{width:34px}}
+@media(hover:none){.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){body:before{display:none}.hero h1,.hero h1 span,.portrait-wrap:after,#experience .timeline:before{animation:none!important}.card:hover{transform:none}}
+
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
@@ -1176,6 +1230,21 @@ const sections=[...document.querySelectorAll('main section[id]')];const navLinks
 if(!reduceMotion){document.querySelectorAll('.card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')});card.addEventListener('pointerleave',()=>{card.style.removeProperty('--mx');card.style.removeProperty('--my')})})}
 
  
+
+/* Cinematic pointer lighting and gentle depth tilt */
+if(!reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+ document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+   const r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+   card.style.setProperty('--mx',x+'px');card.style.setProperty('--my',y+'px');
+   if(card.closest('#projects')){const rx=((y/r.height)-.5)*-3,ry=((x/r.width)-.5)*3;card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-7px)'}
+  });
+  card.addEventListener('pointerleave',()=>{card.style.removeProperty('--mx');card.style.removeProperty('--my');card.style.removeProperty('transform')});
+ });
+ const heroPortrait=document.querySelector('.portrait-wrap');
+ if(heroPortrait){heroPortrait.addEventListener('pointermove',e=>{const r=heroPortrait.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;heroPortrait.style.transform='perspective(850px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg)'});heroPortrait.addEventListener('pointerleave',()=>heroPortrait.style.removeProperty('transform'))}
+}
+
 /* Header navigation is always visible; no hamburger script is needed. */
 const backTop=document.createElement('a');
 backTop.className='back-top';
