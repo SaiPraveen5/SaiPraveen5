@@ -6,7 +6,7 @@
     if (!image.hasAttribute("decoding")) image.decoding = "async";
   });
   document.querySelectorAll('a[target="_blank"]').forEach(link => {
-    const rel = new Set((link.getAttribute("rel") || "").split(/\\s+/).filter(Boolean));
+    const rel = new Set((link.getAttribute("rel") || "").split(/\s+/).filter(Boolean));
     rel.add("noopener");
     rel.add("noreferrer");
     link.setAttribute("rel", [...rel].join(" "));
@@ -130,7 +130,10 @@
       return;
     }
     if (!supabaseClient) {
-      if (status) status.textContent = "The form is not connected yet. Please email me directly at sairasu5@gmail.com.";
+      const subject = encodeURIComponent("Portfolio enquiry from " + name);
+      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message);
+      if (status) status.textContent = "Opening your email app with this message. If it does not open, email sairasu5@gmail.com directly.";
+      window.location.href = "mailto:sairasu5@gmail.com?subject=" + subject + "&body=" + body;
       return;
     }
 
