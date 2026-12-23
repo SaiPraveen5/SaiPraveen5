@@ -3033,3 +3033,126 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .feature-card,.project-card,.credential-card,.toolkit-card,.education-card,.language-item,.entry-button,.entry-content::after{animation:none!important}
   .feature-card:hover,.project-card:hover,.credential-card:hover,.toolkit-card:hover,.education-card:hover,.language-item:hover{transform:none}
 }
+
+
+/* Showcase navigation refresh: clearer hierarchy, richer menu cards and responsive polish. */
+.top-menu-panel{
+  width:min(540px,calc(100vw - 40px));
+  padding:24px;
+  gap:15px;
+  border:1px solid rgba(181,216,255,.25);
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(91,161,232,.18),transparent 42%),
+    radial-gradient(ellipse at 100% 100%,rgba(151,111,218,.15),transparent 40%),
+    linear-gradient(145deg,rgba(18,29,49,.97),rgba(10,15,27,.97) 62%,rgba(26,19,40,.97));
+  box-shadow:0 28px 90px rgba(0,0,0,.62),0 0 48px rgba(102,157,230,.12),inset 0 1px 0 rgba(255,255,255,.13);
+  border-radius:22px;
+}
+.top-menu-heading{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:2px 2px 17px;
+  border-bottom:1px solid rgba(193,219,255,.13);
+}
+.top-menu-mark{
+  width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;
+  border:1px solid rgba(176,211,255,.32);border-radius:15px;
+  background:linear-gradient(145deg,rgba(102,168,235,.22),rgba(145,116,211,.17));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.2);
+  color:#eff7ff;font:700 17px "Space Grotesk",sans-serif;letter-spacing:-1px;
+}
+.top-menu-mark span{color:#f4a9d0}
+.top-menu-heading>div{display:flex;flex-direction:column;min-width:0;gap:2px}
+.top-menu-eyebrow,.top-menu-section-label{
+  color:#9ebcde;font:700 9px "DM Sans",sans-serif;letter-spacing:1.8px;
+}
+.top-menu-heading strong{color:#f6f8ff;font:600 17px "Space Grotesk",sans-serif;line-height:1.25}
+.top-menu-heading small{color:#9caec5;font-size:10px}
+.top-menu-live{
+  display:flex;align-items:center;gap:7px;margin-left:auto;padding:7px 9px;
+  border:1px solid rgba(119,210,174,.2);border-radius:999px;
+  background:rgba(57,155,119,.08);color:#a8dec9;
+  font-size:8px;font-weight:700;letter-spacing:.8px;white-space:nowrap;
+}
+.top-menu-live i{width:6px;height:6px;border-radius:50%;background:#6cdaa5;box-shadow:0 0 10px #6cdaa5}
+.top-menu-section-label{display:flex;align-items:center;gap:9px;margin:0 1px -7px}
+.top-menu-section-label span{color:#d6a9d3;font:600 10px "Space Grotesk",sans-serif}
+.top-menu-panel .nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.top-menu-panel .nav a{
+  position:relative;min-height:48px;padding:10px 12px 10px 43px;
+  border:1px solid rgba(178,205,241,.11);border-radius:12px;
+  background:linear-gradient(120deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+  color:#dce8f7;font-size:12px;font-weight:600;letter-spacing:.15px;
+  transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.top-menu-panel .nav a::before{
+  content:counter(menu-item,decimal-leading-zero);
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  color:#91b6df;font:600 9px "Space Grotesk",sans-serif;letter-spacing:.5px;
+}
+.top-menu-panel .nav{counter-reset:menu-item}
+.top-menu-panel .nav a{counter-increment:menu-item}
+.top-menu-panel .nav a:hover,.top-menu-panel .nav a:focus-visible,.top-menu-panel .nav a.is-active{
+  transform:translateY(-2px);border-color:rgba(151,198,255,.4);
+  background:linear-gradient(110deg,rgba(89,151,220,.18),rgba(145,111,206,.12));
+  box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.top-menu-panel .nav a.is-active:before{color:#f0c0dc}
+.top-menu-panel .nav a:after{display:none}
+.connect-label{margin-top:2px;padding-top:14px;border-top:1px solid rgba(193,219,255,.13)}
+.top-menu-panel .nav-social{
+  display:flex;align-items:center;gap:10px;padding:0;border:0;flex-wrap:wrap;
+}
+.top-menu-panel .nav-social-icon{
+  width:40px;height:40px;border-radius:13px;
+  border-color:rgba(181,211,248,.2);
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09);
+}
+.top-menu-panel .nav-social-icon:hover{
+  transform:translateY(-3px);border-color:rgba(158,205,255,.55);
+  background:linear-gradient(145deg,rgba(95,158,226,.2),rgba(139,111,202,.16));
+}
+.top-menu-panel .command-trigger{
+  min-height:46px;padding:10px 13px;border-radius:13px;
+  border:1px solid rgba(178,205,241,.19);
+  background:linear-gradient(110deg,rgba(90,144,205,.13),rgba(142,111,197,.12));
+  color:#eaf2ff;
+}
+.top-menu-panel .command-trigger kbd{
+  padding:4px 7px;border:1px solid rgba(191,216,248,.18);border-radius:6px;
+  background:rgba(4,9,18,.4);color:#a9c4e4;font-size:9px;
+}
+.menu-toggle{box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.13)}
+.menu-toggle[aria-expanded="true"]{
+  border-color:rgba(163,205,255,.5);
+  background:linear-gradient(145deg,rgba(92,157,225,.24),rgba(137,105,197,.2));
+  box-shadow:0 0 0 4px rgba(117,164,226,.08),0 10px 28px rgba(0,0,0,.25);
+}
+@media(max-width:650px){
+  .top-menu-panel{
+    left:12px;right:12px;top:calc(100% + 8px);width:auto;max-width:none;
+    max-height:calc(100dvh - 82px);overflow-y:auto;padding:18px;gap:13px;
+    border-radius:19px;transform-origin:top center;
+  }
+  .top-menu-heading{gap:10px;padding-bottom:13px}
+  .top-menu-mark{width:42px;height:42px;flex-basis:42px;border-radius:13px;font-size:15px}
+  .top-menu-heading strong{font-size:15px}
+  .top-menu-heading small{font-size:9px}
+  .top-menu-live{font-size:7px;padding:6px 7px;letter-spacing:.3px}
+  .top-menu-panel .nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .top-menu-panel .nav a{min-height:45px;padding:9px 8px 9px 35px;font-size:11px}
+  .top-menu-panel .nav a::before{left:10px}
+  .top-menu-panel .nav-social{gap:8px}
+  .top-menu-panel .nav-social-icon{width:38px;height:38px}
+}
+@media(max-width:380px){
+  .top-menu-heading{align-items:flex-start;flex-wrap:wrap}
+  .top-menu-live{margin-left:52px;margin-top:-5px}
+  .top-menu-panel .nav a{font-size:10px;padding-left:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .top-menu-panel .nav a,.top-menu-panel .nav-social-icon{transition:none!important}
+  .top-menu-panel .nav a:hover,.top-menu-panel .nav-social-icon:hover{transform:none}
+}
