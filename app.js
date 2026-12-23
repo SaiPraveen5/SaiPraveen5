@@ -838,6 +838,7 @@
   if (reduceMotion || !("IntersectionObserver" in window)) return;
   const selectors = [
     "main > .section .section-heading-row",
+    "#about .feature-card", "#experience .timeline-body",
     "#skills .toolkit-card", "#skills .skill-group",
     "#projects .project-card", "#experience .timeline-item",
     "#education .education-card", "#certifications .credential-card",
