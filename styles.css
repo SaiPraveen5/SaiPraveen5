@@ -2419,3 +2419,45 @@ body.intro-locked{overflow:hidden}
 :root[data-theme="light"] ::selection{background:rgba(201,45,58,.2);color:#202633}
 :root[data-theme="light"] .portfolio-connectivity{background:rgba(255,255,255,.97);color:#263142;border-color:#d9dfe8;box-shadow:0 12px 34px rgba(31,43,60,.12)}
 :root[data-theme="light"] .skip-link{background:#fff;color:#202633}
+
+
+
+/* LIGHT MODE FIX — final overrides for controls and labels that intentionally
+   use white text in the dark theme. Keep dark artwork/lobby text untouched. */
+:root[data-theme="light"] .toolkit-card h3,
+:root[data-theme="light"] .toolkit-card .toolkit-overline{color:#263142!important}
+:root[data-theme="light"] .toolkit-card .toolkit-overline{color:#a52b37!important}
+:root[data-theme="light"] .hero .eyebrow{color:#465164!important}
+:root[data-theme="light"] .hero .hero-meta{color:#465164!important}
+:root[data-theme="light"] .hero .hero-meta .hero-lobby-return{
+  color:#465164!important;background:#fff!important;border-color:#d6dce5!important;
+}
+:root[data-theme="light"] .hero .hero-meta .hero-lobby-return:hover{color:#9f2632!important;background:#fff1f2!important}
+:root[data-theme="light"] .social-lettermark,
+:root[data-theme="light"] .contact-x-mark{color:#394456!important}
+:root[data-theme="light"] .theme-settings>summary:hover,
+:root[data-theme="light"] .theme-settings[open]>summary{color:#9f2632!important;background:#fff1f2!important}
+:root[data-theme="light"] .portfolio-filter input{
+  color:#263142!important;background:#fff!important;border-color:#cfd6e0!important;
+  box-shadow:0 8px 22px rgba(31,43,60,.045)!important;
+}
+:root[data-theme="light"] .portfolio-filter input::placeholder{color:#737e8e!important}
+:root[data-theme="light"] .portfolio-filter-status{color:#596273!important}
+:root[data-theme="light"] .portfolio-empty-state{
+  color:#596273!important;background:#fff!important;border-color:#cfd6e0!important;
+}
+:root[data-theme="light"] .portfolio-empty-state strong,
+:root[data-theme="light"] .portfolio-empty-state h3{color:#263142!important}
+:root[data-theme="light"] .project-source a{color:#354154!important}
+:root[data-theme="light"] .activity-item a,
+:root[data-theme="light"] .text-link,
+:root[data-theme="light"] .project-source a{font-weight:700}
+:root[data-theme="light"] .resume-page .resume-heading>p,
+:root[data-theme="light"] .resume-page .resume-block p,
+:root[data-theme="light"] .resume-page .resume-role li{color:#4b5668!important}
+:root[data-theme="light"] .resume-page .resume-contact,
+:root[data-theme="light"] .resume-page .resume-contact a{color:#354154!important}
+:root[data-theme="light"] .resume-page .resume-disclaimer,
+:root[data-theme="light"] .resume-page .resume-footer{color:#626d7e!important}
+:root[data-theme="light"] .resume-page .resume-block h2,
+:root[data-theme="light"] .resume-page .resume-role h3{color:#202633!important}
