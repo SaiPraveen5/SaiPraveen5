@@ -3782,3 +3782,82 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   #certifications .credential-card::after,#activities .activity-item::after,
   #languages .language-item::after,#contact .contact-form::after{transition:none!important}
 }
+
+
+/* Visibility correction: stronger executive gradients and clearly defined glass surfaces. */
+main>.section{
+  position:relative;
+  isolation:isolate;
+  background-color:#0b101b;
+  background-image:
+    radial-gradient(ellipse at 7% 8%,rgba(49,139,218,.19),transparent 38%),
+    radial-gradient(ellipse at 96% 92%,rgba(132,82,190,.17),transparent 40%),
+    linear-gradient(135deg,rgba(14,23,38,.98),rgba(9,13,23,.98));
+}
+main>.section:nth-of-type(even){
+  background-image:
+    radial-gradient(ellipse at 92% 8%,rgba(83,130,211,.2),transparent 38%),
+    radial-gradient(ellipse at 4% 92%,rgba(164,91,157,.14),transparent 40%),
+    linear-gradient(135deg,rgba(12,19,32,.98),rgba(8,13,23,.98));
+}
+main>.section::after{
+  content:"";position:absolute;z-index:-1;top:0;right:clamp(-120px,4vw,40px);
+  width:min(36vw,430px);height:220px;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(91,167,239,.12),transparent 68%);
+  filter:blur(10px);
+}
+main>.section .section-title{
+  background:linear-gradient(100deg,#f5f8ff 0%,#a8d9ff 48%,#c5aaff 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:#f5f8ff;
+}
+main>.section .section-kicker{
+  color:#9ed9ff!important;
+  border-color:rgba(117,190,247,.38);
+  background:linear-gradient(100deg,rgba(54,133,205,.22),rgba(127,91,183,.2));
+}
+#about .feature-card,#experience .timeline-body,#education .education-card,
+#skills .toolkit-card,#skills .skill-group,#projects .project-card,
+#certifications .credential-card,#activities .activity-item,
+#languages .language-item,#contact .contact-form,
+.resume-block,.resume-role,.resume-project{
+  background:linear-gradient(145deg,rgba(38,62,94,.88),rgba(17,25,42,.97) 58%,rgba(59,39,75,.72))!important;
+  border:1px solid rgba(139,194,245,.38)!important;
+  box-shadow:inset 0 1px 0 rgba(235,246,255,.15),0 16px 42px rgba(0,0,0,.3),0 0 24px rgba(64,137,207,.08);
+  overflow:hidden;
+}
+#about .feature-card::before,#experience .timeline-body::before,
+#education .education-card::before,#skills .toolkit-card::before,
+#skills .skill-group::before,#projects .project-card::before,
+#certifications .credential-card::before,#activities .activity-item::before,
+#languages .language-item::before,#contact .contact-form::before{
+  content:"";position:absolute;inset:0 0 auto;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(111,199,255,.9),rgba(177,143,255,.7),transparent);
+  opacity:.78;
+}
+#about .feature-card:hover,#experience .timeline-body:hover,
+#education .education-card:hover,#skills .toolkit-card:hover,
+#skills .skill-group:hover,#projects .project-card:hover,
+#certifications .credential-card:hover,#activities .activity-item:hover,
+#languages .language-item:hover{
+  transform:translateY(-5px);
+  border-color:rgba(142,213,255,.72)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 54px rgba(0,0,0,.4),0 0 34px rgba(75,157,229,.2);
+}
+#home .hero-copy{animation:none}
+#home .hero-greeting,#home .hero-lead{ text-shadow:0 2px 22px rgba(102,179,243,.18) }
+.site-footer{background-color:#080d17!important}
+@media(max-width:760px){
+  main>.section{background-size:auto;background-image:linear-gradient(145deg,#0d1727,#090e18)!important}
+  main>.section::after{display:none}
+  #about .feature-card,#experience .timeline-body,#education .education-card,
+  #skills .toolkit-card,#skills .skill-group,#projects .project-card,
+  #certifications .credential-card,#activities .activity-item,
+  #languages .language-item,#contact .contact-form{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #about .feature-card,#experience .timeline-body,#education .education-card,
+  #skills .toolkit-card,#skills .skill-group,#projects .project-card,
+  #certifications .credential-card,#activities .activity-item,
+  #languages .language-item{transition:none!important}
+}
