@@ -1071,3 +1071,41 @@
     enterButton.focus({preventScroll:true});
   }
 })();
+
+/* System-aware appearance preferences with persistent manual overrides. */
+(() => {
+  const root = document.documentElement;
+  const preference = document.getElementById("themePreference");
+  const settings = document.getElementById("themeSettings");
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const applyTheme = mode => {
+    const selected = ["system","light","dark"].includes(mode) ? mode : "system";
+    const effective = selected === "system" ? (media.matches ? "dark" : "light") : selected;
+    root.dataset.themePreference = selected;
+    root.dataset.theme = effective;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", effective === "dark" ? "#090909" : "#f5f6f8");
+    if (preference && preference.value !== selected) preference.value = selected;
+  };
+  let saved = "system";
+  try { saved = localStorage.getItem("portfolio-theme") || "system"; } catch {}
+  applyTheme(saved);
+  preference?.addEventListener("change", () => {
+    const selected = preference.value;
+    try { localStorage.setItem("portfolio-theme", selected); } catch {}
+    applyTheme(selected);
+  });
+  const handleSystemChange = () => {
+    let selected = "system";
+    try { selected = localStorage.getItem("portfolio-theme") || "system"; } catch {}
+    if (selected === "system") applyTheme("system");
+  };
+  if (media.addEventListener) media.addEventListener("change", handleSystemChange);
+  else if (media.addListener) media.addListener(handleSystemChange);
+  document.addEventListener("click", event => {
+    if (settings?.open && !settings.contains(event.target)) settings.open = false;
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && settings?.open) settings.open = false;
+  });
+})();
