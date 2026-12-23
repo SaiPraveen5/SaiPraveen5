@@ -979,6 +979,54 @@ header.nav nav#primary-navigation.links > a.active{
 .hero-status span{display:inline-flex;align-items:center;gap:8px}
 .hero-status i{width:8px;height:8px;display:inline-block;flex:0 0 8px;border-radius:50%;background:#58d6a3;box-shadow:0 0 0 4px rgba(88,214,163,.12),0 0 13px rgba(88,214,163,.55)}
 @media(max-width:700px){.hero-status{gap:10px 16px;font-size:.82rem}}
+
+/* CINEMATIC STREAMING-INSPIRED EXPERIENCE */
+:root{color-scheme:dark;--bg:#080808;--panel:rgba(25,25,25,.88);--line:rgba(255,255,255,.12);--text:#f5f5f1;--muted:#b8b8b8;--a:#e50914;--b:#ff4655;--glow:rgba(229,9,20,.18)}
+html{background:#080808}
+body{background:radial-gradient(ellipse at 82% 12%,rgba(229,9,20,.19),transparent 34%),radial-gradient(ellipse at 10% 45%,rgba(110,12,18,.13),transparent 30%),#080808;color:#f5f5f1}
+#portfolio-header,.nav{background:rgba(8,8,8,.88);border-bottom:1px solid rgba(255,255,255,.09);backdrop-filter:blur(22px) saturate(145%)}
+.portfolio-brand,.brand{color:#fff;letter-spacing:.12em}
+.portfolio-brand:after{content:"";display:block;height:2px;width:0;margin-top:3px;background:#e50914;transition:width .3s}
+.portfolio-brand:hover:after{width:100%}
+.portfolio-navigation a,.links a{transition:color .2s,opacity .2s}
+.portfolio-navigation a:hover,.portfolio-navigation a.active,.links a:hover,.links a.active{color:#ff4b55}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;inset:5% -8vw 0 24%;pointer-events:none;background:radial-gradient(ellipse at 70% 45%,rgba(229,9,20,.17),transparent 57%);filter:blur(18px)}
+.hero h1{color:#fff;text-shadow:0 8px 35px rgba(0,0,0,.5)}
+.hero h1 span{background:linear-gradient(100deg,#fff 4%,#ff5962 48%,#e50914 100%);background-clip:text;color:transparent}
+.eyebrow,.kicker{color:#ff5962}
+.pill{border-color:rgba(255,255,255,.2);background:rgba(30,30,30,.82);color:#f7f7f7}
+.pill.primary{background:#e50914;color:#fff;box-shadow:0 8px 28px rgba(229,9,20,.24)}
+.pill.primary:hover{background:#f6121d;box-shadow:0 12px 34px rgba(229,9,20,.38)}
+section{position:relative}
+.section-head h2{color:#fff;letter-spacing:-.045em}
+.section-head .kicker{display:flex;align-items:center;gap:10px}
+.section-head .kicker:after{content:"";height:2px;width:38px;background:#e50914;border-radius:3px}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(34,34,34,.96),rgba(17,17,17,.96));border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 38px rgba(0,0,0,.22);transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s,box-shadow .32s}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#e50914,rgba(229,9,20,0));opacity:.75}
+.card:hover{transform:translateY(-7px) scale(1.012);border-color:rgba(229,9,20,.55);box-shadow:0 22px 55px rgba(0,0,0,.48),0 0 28px rgba(229,9,20,.1)}
+.card h3{color:#fff}
+.card .meta{color:#ff6870;letter-spacing:.14em}
+.chip{background:rgba(229,9,20,.1);border:1px solid rgba(229,9,20,.25);color:#ffc2c5}
+#projects .grid{counter-reset:project;gap:22px}
+#projects .card{counter-increment:project;min-height:250px;padding-top:28px}
+#projects .card:after{content:"0" counter(project);position:absolute;right:17px;top:13px;font-size:2.2rem;line-height:1;font-weight:900;letter-spacing:-.08em;color:rgba(255,255,255,.09);pointer-events:none}
+#projects .card h3{max-width:88%;font-size:1.24rem}
+#projects .card .list{color:#d0d0d0}
+.timeline .card{border-left:2px solid rgba(229,9,20,.65)}
+#skills .card:hover,#experience .card:hover,#projects .card:hover{z-index:2}
+.progress-track{height:3px!important;background:rgba(255,255,255,.08)!important}
+.progress-bar{background:linear-gradient(90deg,#e50914,#ff6971)!important;box-shadow:0 0 12px rgba(229,9,20,.55)}
+.back-top{background:#e50914!important;color:white!important;box-shadow:0 8px 25px rgba(229,9,20,.35)}
+.hero-status{color:#d0d0d0}
+.hero-status i{background:#e50914;box-shadow:0 0 0 4px rgba(229,9,20,.13),0 0 13px rgba(229,9,20,.55)}
+.portrait-wrap{background:linear-gradient(145deg,#e50914,#ff6971,#2a1012);box-shadow:0 28px 90px rgba(229,9,20,.2)}
+.tech-tag{border-color:rgba(229,9,20,.38)!important;background:rgba(20,15,16,.94)!important;color:#fff!important}
+footer{border-top:1px solid rgba(255,255,255,.1)}
+::selection{background:rgba(229,9,20,.75);color:white}
+@media(max-width:760px){.hero:before{inset:0 -10vw 0 0}.card:hover{transform:translateY(-3px)}#projects .card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.card,.pill,.portfolio-brand:after{transition:none!important}}
+
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
