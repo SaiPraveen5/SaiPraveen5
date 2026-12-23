@@ -1748,6 +1748,26 @@ section .section-head{transform:translateZ(24px)}
 @media(max-width:700px){#portfolio-depth-cursor{display:none}.hero .portrait-wrap{transition:none}.depth-visual{opacity:.35}}
 @media(prefers-reduced-motion:reduce){#immersive-depth-field:before,#immersive-depth-field:after,.depth-visual:after{animation:none!important}.hero .portrait-wrap,#projects .card,#skills .card,.timeline .card,.contact .card{transition:none!important}}
 
+
+/* Compact ending: keep the footer close to the contact section */
+#contact{padding-bottom:clamp(18px,2.2vw,28px)!important}
+footer.footer{
+  margin-top:0!important;
+  padding:8px 0 12px!important;
+  min-height:0!important;
+  gap:8px!important;
+  line-height:1.25!important;
+}
+footer.footer:before{
+  margin:0 auto 8px!important;
+  width:min(220px,38vw)!important;
+}
+@media(max-width:700px){
+  #contact{padding-bottom:16px!important}
+  footer.footer{padding:7px 0 10px!important;gap:6px!important}
+  footer.footer:before{margin-bottom:6px!important}
+}
+
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
