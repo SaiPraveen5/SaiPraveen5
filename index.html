@@ -256,6 +256,48 @@ body{
 .contact-link:hover{transform:translateY(-4px);filter:brightness(1.12);box-shadow:0 17px 34px rgba(0,0,0,.28)}
 .contact-link:focus-visible{outline:3px solid #ffd36e;outline-offset:4px}
 @media(max-width:700px){.contact{display:grid;grid-template-columns:1fr;max-width:360px;margin:28px auto 0}.contact-link{width:100%;min-height:56px;justify-content:center}}
+
+ 
+/* Premium glass contact showcase — curved surfaces, animated glow and depth */
+#contact{isolation:isolate;overflow:hidden}
+#contact:before{content:"";position:absolute;z-index:-1;inset:7% 2% 4%;border-radius:clamp(34px,7vw,86px);background:radial-gradient(ellipse at 18% 48%,rgba(229,9,20,.16),transparent 42%),radial-gradient(ellipse at 82% 44%,rgba(120,87,255,.2),transparent 43%),linear-gradient(125deg,rgba(255,255,255,.035),rgba(255,255,255,0));filter:blur(2px);pointer-events:none}
+#contact .section-head{position:relative}
+#contact .section-head:after{content:"";display:block;width:min(210px,45%);height:4px;margin-top:19px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--pink),var(--violet),var(--b));background-size:220% 100%;box-shadow:0 0 22px rgba(120,87,255,.3);animation:contactGradient 6s linear infinite}
+.contact{position:relative;isolation:isolate;align-items:center;gap:clamp(13px,2vw,22px);padding:clamp(18px,3vw,30px);border:1px solid rgba(255,255,255,.16);border-radius:clamp(28px,5vw,54px);background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 48%,rgba(120,87,255,.075));backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:0 26px 70px rgba(0,0,0,.19),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.05)}
+.contact:before{content:"";position:absolute;z-index:-1;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(115deg,rgba(255,255,255,.48),rgba(255,255,255,.04) 28%,rgba(229,9,20,.35) 56%,rgba(120,87,255,.42) 78%,rgba(114,226,208,.28));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.72}
+.contact:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:5%;top:-120px;border-radius:50%;border:1px solid rgba(255,255,255,.13);box-shadow:0 0 0 18px rgba(255,255,255,.018),0 0 0 38px rgba(255,255,255,.012);pointer-events:none;animation:contactOrbit 12s linear infinite}
+.contact-link{overflow:hidden;min-width:clamp(155px,18vw,205px);min-height:68px;padding:16px 25px;border-radius:23px;color:#fff!important;border:1px solid rgba(255,255,255,.32);background-size:180% 180%;box-shadow:0 15px 32px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -8px 18px rgba(0,0,0,.12);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,background-position .6s;animation:contactBob 6s ease-in-out infinite}
+.contact-link:nth-child(2){animation-delay:-1.7s}
+.contact-link:nth-child(3){animation-delay:-3.4s}
+.contact-link:before{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 34%,rgba(255,255,255,.06) 68%,transparent);transform:translateX(-125%);transition:transform .85s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:1}
+.contact-link:after{content:"";position:absolute;width:74px;height:74px;right:-27px;top:-31px;border-radius:50%;border:1px solid rgba(255,255,255,.28);box-shadow:0 0 0 9px rgba(255,255,255,.045),0 0 28px rgba(255,255,255,.12);pointer-events:none;z-index:0}
+.contact-link.social-email{background-image:linear-gradient(130deg,#ff6877 0%,#d52c61 48%,#941e50 100%)}
+.contact-link.social-linkedin{background-image:linear-gradient(130deg,#35a7ed 0%,#126db7 48%,#06416f 100%)}
+.contact-link.social-github{background-image:linear-gradient(130deg,#667187 0%,#343d50 48%,#171c2b 100%)}
+.contact-link svg{width:25px;height:25px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.28));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.contact-link span{font-size:1.04rem;letter-spacing:.025em;text-shadow:0 2px 8px rgba(0,0,0,.24)}
+.contact-link:hover{transform:translateY(-8px) scale(1.035);filter:brightness(1.12);border-color:rgba(255,255,255,.72);background-position:100% 50%;box-shadow:0 24px 46px rgba(0,0,0,.3),0 0 28px rgba(120,87,255,.2),inset 0 1px 0 rgba(255,255,255,.42)}
+.contact-link:hover:before{transform:translateX(125%)}
+.contact-link:hover svg{transform:rotate(-8deg) scale(1.16)}
+.contact-link:active{transform:translateY(-2px) scale(.985)}
+.contact-link:focus-visible{outline:3px solid #ffe08a;outline-offset:5px}
+@keyframes contactGradient{to{background-position:220% 0}}
+@keyframes contactBob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes contactOrbit{to{transform:rotate(360deg)}}
+@media(prefers-color-scheme:light){
+ .contact{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.64) 55%,rgba(235,239,255,.78));border-color:rgba(42,59,96,.16);box-shadow:0 24px 60px rgba(49,64,110,.13),inset 0 1px 0 #fff}
+ #contact:before{opacity:.62}
+}
+@media(max-width:700px){
+ .contact{display:grid;grid-template-columns:1fr;max-width:390px;margin:28px auto 0;padding:16px;border-radius:30px;gap:13px}
+ .contact-link{width:100%;min-height:62px;border-radius:20px;animation:none}
+ #contact:before{inset:4% 0;border-radius:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ #contact .section-head:after,.contact:after,.contact-link{animation:none}
+ .contact-link:before{transition:none}
+}
+
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav><a class="pill" href="./resume.html">View Resume ↗</a><a class="pill icon-link social-linkedin" href="https://www.linkedin.com/in/saipraveen-arjunan-6938b5188/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V8.99h3.56v11.46ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.19 0 22.21 0h.01Z"/></svg></a></div></header>
