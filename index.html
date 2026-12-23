@@ -878,6 +878,45 @@ body>*:not(#tech-canvas){position:relative;z-index:1}
  .nav .links{gap:2px!important}
  .nav .links a{padding:7px 8px!important;font-size:.69rem!important}
 }
+
+/* Final visibility override: section navigation is always part of the header. */
+header.nav .navin{
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+ justify-content:space-between!important;gap:clamp(8px,1.4vw,20px)!important;
+ width:min(1200px,calc(100% - 40px))!important;min-width:0!important;
+}
+header.nav .navin > a.brand{display:inline-flex!important;flex:0 0 auto!important;white-space:nowrap!important}
+header.nav nav#primary-navigation.links{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ position:static!important;inset:auto!important;transform:none!important;
+ flex:1 1 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:space-between!important;
+ width:auto!important;min-width:0!important;max-width:none!important;max-height:none!important;
+ overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+ gap:clamp(2px,.55vw,9px)!important;margin:0!important;padding:5px 0!important;
+ pointer-events:auto!important;scrollbar-width:none!important;
+}
+header.nav nav#primary-navigation.links::-webkit-scrollbar{display:none!important}
+header.nav nav#primary-navigation.links > a{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ flex:0 0 auto!important;white-space:nowrap!important;
+ min-height:38px!important;padding:7px clamp(5px,.65vw,10px)!important;
+ font-size:clamp(.66rem,.78vw,.82rem)!important;
+}
+@media(max-width:850px){
+ header.nav .navin{width:calc(100% - 24px)!important;gap:8px!important}
+ header.nav .navin > a.brand{font-size:clamp(.78rem,2.8vw,.98rem)!important}
+ header.nav nav#primary-navigation.links{
+  flex:1 1 0!important;justify-content:flex-start!important;gap:3px!important;
+ }
+ header.nav nav#primary-navigation.links > a{
+  min-height:34px!important;padding:7px 8px!important;font-size:clamp(.62rem,2vw,.74rem)!important;
+ }
+}
+@media(max-width:380px){
+ header.nav .navin{width:calc(100% - 16px)!important;gap:6px!important}
+ header.nav nav#primary-navigation.links > a{padding:6px 7px!important;font-size:.62rem!important}
+}
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" id="primary-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
