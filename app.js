@@ -15,11 +15,13 @@
   // Close the mobile navigation with Escape and keep its accessibility state accurate.
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
-    const mobileNav = document.getElementById("nav");
+    const mobileNav = document.getElementById("topMenu");
     const menuButton = document.getElementById("menuToggle");
     if (mobileNav?.classList.contains("open")) {
       mobileNav.classList.remove("open");
+      document.getElementById("nav")?.classList.remove("open");
       menuButton?.setAttribute("aria-expanded", "false");
+      menuButton?.setAttribute("aria-label", "Open portfolio menu");
       menuButton?.focus();
     }
   });
@@ -67,15 +69,25 @@
 
   const toggle = document.getElementById("menuToggle");
   const nav = document.getElementById("nav");
-  toggle?.addEventListener("click", () => {
-    if (!nav) return;
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
-  });
-  nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    nav.classList.remove("open");
+  const topMenu = document.getElementById("topMenu");
+  const closeTopMenu = () => {
+    topMenu?.classList.remove("open");
+    nav?.classList.remove("open");
     toggle?.setAttribute("aria-expanded", "false");
-  }));
+    toggle?.setAttribute("aria-label", "Open portfolio menu");
+  };
+  toggle?.addEventListener("click", () => {
+    if (!topMenu) return;
+    const open = topMenu.classList.toggle("open");
+    nav?.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close portfolio menu" : "Open portfolio menu");
+  });
+  topMenu?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeTopMenu));
+  document.addEventListener("click", event => {
+    if (topMenu?.classList.contains("open") &&
+        !topMenu.contains(event.target) && !toggle?.contains(event.target)) closeTopMenu();
+  });
 
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
