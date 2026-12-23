@@ -6,7 +6,7 @@
     if (!image.hasAttribute("decoding")) image.decoding = "async";
   });
   document.querySelectorAll('a[target="_blank"]').forEach(link => {
-    const rel = new Set((link.getAttribute("rel") || "").split(/\s+/).filter(Boolean));
+    const rel = new Set((link.getAttribute("rel") || "").split(/\\s+/).filter(Boolean));
     rel.add("noopener");
     rel.add("noreferrer");
     link.setAttribute("rel", [...rel].join(" "));
@@ -130,10 +130,7 @@
       return;
     }
     if (!supabaseClient) {
-      const subject = encodeURIComponent("Portfolio enquiry from " + name);
-      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message);
-      if (status) status.textContent = "Opening your email app with this message. If it does not open, email sairasu5@gmail.com directly.";
-      window.location.href = "mailto:sairasu5@gmail.com?subject=" + subject + "&body=" + body;
+      if (status) status.textContent = "The form is not connected yet. Please email me directly at sairasu5@gmail.com.";
       return;
     }
 
@@ -174,7 +171,7 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !reduceMotion) {
     const revealTargets = document.querySelectorAll(
-      "main > .section, .section-kicker, .section-title, .section-intro, .section-heading-row, .feature-card, .timeline-item, .education-card, .edu-details, .toolkit-card, .skill-group, .project-card, .project-info, .credential-card, .activity-item, .language-item, .contact-layout > *"
+      "main > .section, .section-kicker, .section-title, .section-intro, .section-heading-row, .feature-card, .timeline-item, .education-card, .edu-details, .project-card, .project-info, .credential-card, .activity-item, .language-item, .contact-layout > *"
     );
     revealTargets.forEach((element, index) => {
       element.classList.add("scroll-reveal");
@@ -834,7 +831,35 @@
 })();
 
 
-/* One shared IntersectionObserver now drives all section reveal animations. */
+/* Portfolio-wide motion system: staggered entrances for every major content group. */
+(() => {
+  "use strict";
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+  const selectors = [
+    "main > .section .section-heading-row",
+    "#about .feature-card", "#experience .timeline-body",
+    "#skills .toolkit-card", "#skills .skill-group",
+    "#projects .project-card", "#experience .timeline-item",
+    "#education .education-card", "#certifications .credential-card",
+    "#activities .activity-item", "#languages .language-item",
+    ".contact-section .contact-layout > *"
+  ].join(",");
+  const targets = [...document.querySelectorAll(selectors)].filter(el => !el.classList.contains("motion-reveal"));
+  targets.forEach((el,index) => {
+    el.classList.add("portfolio-motion");
+    el.style.setProperty("--portfolio-stagger", `${(index % 5) * 75}ms`);
+  });
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("portfolio-motion-in");
+      obs.unobserve(entry.target);
+    });
+  }, {threshold:0.1, rootMargin:"0px 0px -35px 0px"});
+  targets.forEach(el => observer.observe(el));
+})();
+
 
 /* Reusable portfolio lobby: enter the site, or return to the welcome screen anytime. */
 (() => {
