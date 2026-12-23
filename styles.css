@@ -2452,3 +2452,45 @@ main,.section,.hero,.resume-shell,.hero-copy,.hero-art,.timeline-body,.edu-detai
 @media(prefers-reduced-motion:reduce){
  .portfolio-entry,.hero,.hero-art,.hero .gradient-text,.entry-content,.entry-tech-tag{animation:none!important;transition:none!important}
 }
+
+
+/* Keep the complete wordmark visible between the two header controls. */
+.topbar>.topbar-brand{
+  display:block;
+  width:max-content;
+  max-width:calc(100% - 150px);
+  overflow:visible;
+  text-overflow:clip;
+  white-space:nowrap;
+  font-size:clamp(11px,1.35vw,16px);
+  letter-spacing:.045em;
+  line-height:1.2;
+}
+@media(max-width:800px){
+  .topbar>.topbar-brand{
+    max-width:calc(100% - 112px);
+    font-size:clamp(10px,2.35vw,14px);
+    letter-spacing:.025em;
+  }
+}
+@media(max-width:650px){
+  .topbar>.topbar-brand{
+    max-width:calc(100% - 104px);
+    font-size:clamp(9px,3vw,12px);
+    letter-spacing:0;
+  }
+  .topbar>.topbar-lobby-return{
+    width:34px;
+    height:34px;
+    padding:0;
+    justify-content:center;
+  }
+  .topbar>.topbar-lobby-return>span:last-child{display:none}
+}
+@media(max-width:360px){
+  .topbar>.topbar-brand{
+    max-width:calc(100% - 92px);
+    font-size:9px;
+    letter-spacing:-.015em;
+  }
+}
