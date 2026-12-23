@@ -709,6 +709,30 @@ body>*:not(#tech-canvas){position:relative;z-index:1}
 @media(max-width:700px){.dev-console{margin-top:25px;border-radius:16px}.console-body{padding:14px}.console-status{font-size:8px}.console-top{height:39px}}
 @media(prefers-reduced-motion:reduce){.dev-console:before,.console-live i,.console-status b,.tech-orbit .tech-tag,.hero .dev-console{animation:none!important}}
 
+
+/* Keep the accessibility skip link visually hidden until keyboard users request it. */
+.skip-link{
+  position:absolute!important;
+  width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;border:0!important;
+  transform:none!important;opacity:0!important;
+  pointer-events:none!important;
+}
+.skip-link:focus,.skip-link:focus-visible{
+  position:fixed!important;top:12px!important;left:12px!important;
+  z-index:9999!important;width:auto!important;height:auto!important;
+  margin:0!important;padding:11px 16px!important;
+  overflow:visible!important;clip:auto!important;
+  white-space:normal!important;opacity:1!important;
+  pointer-events:auto!important;transform:none!important;
+  border:1px solid var(--line)!important;
+  border-radius:12px!important;
+  background:var(--text)!important;color:var(--bg)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.28)!important;
+}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none!important}}
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" id="primary-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button></div></header>
