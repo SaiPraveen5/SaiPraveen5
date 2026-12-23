@@ -556,7 +556,44 @@ main section:nth-of-type(3n):before{top:5%;width:clamp(130px,18vw,240px);opacity
  .card:hover,.language-card:hover,.chip:hover,.contact-link:hover{transform:none!important}
 }
 
-</style></head><body>
+
+/* Apple-inspired liquid glass, curved surfaces and Web3 visual language */
+:root{--glass-edge:rgba(255,255,255,.24);--glass-highlight:rgba(255,255,255,.11);--curve-xl:42px;--curve-lg:30px}
+html{scroll-behavior:smooth}
+body{background-attachment:fixed}
+.nav{border-bottom-color:rgba(255,255,255,.12);background:rgba(8,12,25,.62);backdrop-filter:saturate(180%) blur(28px);-webkit-backdrop-filter:saturate(180%) blur(28px)}
+.hero{padding-top:clamp(76px,10vw,128px);padding-bottom:clamp(82px,10vw,132px)}
+.hero:after{content:"";position:absolute;z-index:-1;width:min(58vw,680px);aspect-ratio:1;right:-8%;top:2%;border-radius:50%;border:1px solid rgba(164,174,255,.12);box-shadow:inset 0 0 90px rgba(120,87,255,.07),0 0 90px rgba(120,87,255,.06);mask-image:linear-gradient(135deg,#000,transparent 76%);pointer-events:none}
+.portrait-wrap{border-radius:44% 56% 58% 42%/43% 42% 58% 57%;padding:7px;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(135,151,255,.5) 28%,rgba(85,225,211,.55) 62%,rgba(255,255,255,.18));box-shadow:0 34px 100px rgba(72,93,220,.22),inset 0 1px rgba(255,255,255,.65)}
+.portrait{border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px rgba(255,255,255,.18)}
+section{padding-block:clamp(76px,9vw,116px)}
+section:nth-of-type(odd) .wrap{position:relative}
+.section-head{margin-bottom:34px}
+.section-head h2{letter-spacing:-.06em}
+.grid{gap:clamp(16px,2vw,24px)}
+.card,.language-card{border-radius:var(--curve-lg);border-color:var(--glass-edge);background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 48%,rgba(130,145,255,.055)),var(--panel);backdrop-filter:saturate(160%) blur(24px);-webkit-backdrop-filter:saturate(160%) blur(24px);box-shadow:inset 0 1px 0 var(--glass-highlight),0 18px 55px rgba(0,0,0,.13)}
+.card:after,.language-card:after{content:"";position:absolute;inset:1px;border-radius:inherit;border:1px solid rgba(255,255,255,.055);pointer-events:none}
+.card:hover,.language-card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 28px 70px rgba(50,70,150,.2),0 0 32px rgba(120,87,255,.08)}
+.chip{border-radius:999px;padding:8px 13px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.12);letter-spacing:.005em}
+.pill{border-radius:999px;padding:12px 20px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.045));border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px rgba(255,255,255,.2),0 9px 26px rgba(0,0,0,.12)}
+.primary{background:linear-gradient(115deg,#637ff5,#8a67ec 52%,#4bc8bd);box-shadow:0 12px 34px rgba(103,112,235,.28),inset 0 1px rgba(255,255,255,.34)}
+.timeline{border-image:linear-gradient(to bottom,rgba(120,135,255,.65),rgba(100,220,205,.2),transparent) 1}
+.timeline .card{border-radius:26px}
+.hello-greeting{border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.045) 55%,rgba(115,132,255,.14));backdrop-filter:blur(28px) saturate(180%)}
+.footer{border-image:linear-gradient(90deg,transparent,rgba(160,170,255,.4),rgba(95,220,208,.35),transparent) 1}
+.back-top{border-radius:20px!important;backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px rgba(255,255,255,.25),0 14px 38px rgba(0,0,0,.22)}
+/* A subtle Web3-inspired mesh of luminous orbital rings */
+.hero .orbit{border-color:rgba(161,174,255,.2);box-shadow:0 0 35px rgba(120,87,255,.08),inset 0 0 35px rgba(100,220,210,.045)}
+.tech-tag{border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(13,19,39,.72));border-color:rgba(255,255,255,.24);box-shadow:inset 0 1px rgba(255,255,255,.2),0 16px 42px rgba(0,0,0,.24)}
+@media(prefers-color-scheme:light){
+ .nav{background:rgba(247,249,255,.72);border-bottom-color:rgba(60,75,120,.12)}
+ .card,.language-card{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(239,243,255,.76));box-shadow:inset 0 1px rgba(255,255,255,.95),0 18px 50px rgba(70,90,150,.09)}
+ .pill{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(239,243,255,.82));border-color:rgba(75,95,155,.18)}
+ .tech-tag{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(235,240,255,.9));color:#18213a;border-color:rgba(75,95,155,.18)}
+}
+@media(max-width:700px){.hero{padding-block:62px 78px}.hero:after{width:90vw;right:-34%;top:10%}section{padding-block:62px}.card,.language-card{border-radius:25px}.grid{gap:14px}}
+@media(prefers-reduced-motion:reduce){.hero:after{display:none}}
+\n</style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" id="primary-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button></div></header>
 <main id="home" tabindex="-1"><div class="wrap hero"><div><div class="hello-greeting" aria-label="Hello, I am SaiPraveen"><span class="hello-avatar" aria-hidden="true"><span class="avatar-person">🧑🏻‍💻</span><span class="wave-hand">👋</span></span><span class="hello-copy"><span class="hello-small">A warm welcome</span><strong>Hello, I’m <span>SaiPraveen</span></strong></span><span class="hello-spark" aria-hidden="true">✦</span></div><div class="eyebrow">Java Software Engineer · Backend & Full-Stack Development</div><h1>Turning Bold Ideas Into<br><span>Powerful Digital Experiences.</span></h1><p class="lead">SaiPraveen Arjunan — Technologist.</p><div class="actions"><a class="pill primary" href="#experience">Explore my journey ↓</a><a class="pill" href="./resume.html">View my resume ↗</a></div></div><div class="portrait-wrap"><div class="orbit"></div><div class="portrait" role="img" aria-label="SaiPraveen Arjunan profile photo placeholder">SA</div><div class="tech-orbit" aria-hidden="true"><span class="tech-tag java"><b>☕</b> JAVA</span><span class="tech-tag js"><b>JS</b> JAVASCRIPT</span><span class="tech-tag spring"><b>✦</b> SPRING BOOT</span></div></div></div>
@@ -569,7 +606,7 @@ main section:nth-of-type(3n):before{top:5%;width:clamp(130px,18vw,240px);opacity
 <article class="card reveal"><div class="meta">NOV 2019 — NOV 2020 · COIMBATORE, INDIA</div><h3>Internet of Things Intern · FIRMWARE SOLUTIONS LIMITED</h3><p class="subtle">Internship</p><p>Worked on a Fuel Level Monitoring System to detect and monitor fuel levels in vehicles using IoT concepts and sensor-based development.</p><div class="chips"><span class="chip">Internet of Things</span><span class="chip">Sensors</span><span class="chip">Monitoring Systems</span></div></article>
 </div><p class="subtle" style="margin-top:18px"></p></div></section>
 <section id="skills"><div class="wrap"><div class="section-head reveal"><div class="kicker">03 / Toolkit</div><h2>Technical skills.</h2></div><div class="grid">
-<article class="card reveal"><h3>Programming & web</h3><div class="chips"><span class="chip">Java</span><span class="chip">J2EE</span><span class="chip">JavaScript</span><span class="chip">Kotlin</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span><span class="chip">ASP.NET MVC</span></div></article>
+<article class="card reveal"><h3>Programming & web</h3><div class="chips"><span class="chip">Java</span><span class="chip">J2EE</span><span class="chip">JavaScript</span><span class="chip">Kotlin</span><span class="chip">HTML</span><span class="chip">HTML5</span><span class="chip">CSS</span><span class="chip">CSS3</span><span class="chip">Web3 Fundamentals</span><span class="chip">Bootstrap</span><span class="chip">ASP.NET MVC</span></div></article>
 <article class="card reveal"><h3>Frameworks & APIs</h3><div class="chips"><span class="chip">Spring Boot</span><span class="chip">Spring Cloud</span><span class="chip">RESTful APIs</span><span class="chip">Full-Stack Development</span></div></article>
 <article class="card reveal"><h3>Databases & cloud</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Oracle</span><span class="chip">PostgreSQL</span><span class="chip">AWS</span></div></article>
 <article class="card reveal"><h3>Tools & automation</h3><div class="chips"><span class="chip">Git</span><span class="chip">Maven</span><span class="chip">Docker</span><span class="chip">Kafka</span><span class="chip">UiPath</span><span class="chip">RPA</span></div></article>
