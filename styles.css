@@ -2275,3 +2275,30 @@ body.intro-locked{overflow:hidden}
 @media(max-width:360px){
   .topbar>.topbar-brand{font-size:11px;letter-spacing:.45px}
 }
+
+
+/* Put the lobby shortcut at the far right of the main header. */
+.topbar>.topbar-lobby-return{
+  position:absolute;
+  right:7.2%;
+  top:50%;
+  transform:translateY(-50%);
+  margin:0;
+  z-index:2;
+  white-space:nowrap;
+}
+.topbar>.topbar-lobby-return:hover{transform:translateY(calc(-50% - 2px))}
+@media(max-width:650px){
+  .topbar>.topbar-lobby-return{
+    right:6%;
+    padding:7px 9px;
+    gap:5px;
+    font-size:9px;
+    letter-spacing:.4px;
+  }
+  .topbar>.topbar-lobby-return>span:first-child{font-size:14px}
+}
+@media(max-width:380px){
+  .topbar>.topbar-lobby-return>span:last-child{display:none}
+  .topbar>.topbar-lobby-return{width:34px;height:34px;justify-content:center;padding:0}
+}
