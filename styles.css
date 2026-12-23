@@ -2969,3 +2969,67 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .feature-card:hover,.project-card:hover,.credential-card:hover,.toolkit-card:hover,.education-card:hover,.language-item:hover{transform:none}
   .btn-red::after,.nav-cta::after,.topbar-lobby-return::after{display:none}
 }
+
+
+/* Final showcase finish: animated satin edges and controlled glass highlights */
+@keyframes satin-edge-flow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes glass-glint{0%,68%{transform:translateX(-155%) skewX(-18deg);opacity:0}78%{opacity:.55}100%{transform:translateX(420%) skewX(-18deg);opacity:0}}
+@keyframes lobby-edge-breathe{0%,100%{opacity:.35}50%{opacity:.78}}
+.feature-card,.project-card,.credential-card,.toolkit-card,.education-card,.language-item{
+  border:1px solid transparent;
+  background-image:
+    linear-gradient(145deg,rgba(28,42,65,.78),rgba(13,19,32,.84) 56%,rgba(39,26,51,.76)),
+    linear-gradient(115deg,rgba(145,211,255,.56),rgba(163,145,255,.32),rgba(245,180,211,.42),rgba(145,211,255,.56));
+  background-origin:border-box;
+  background-clip:padding-box,border-box;
+  background-size:100% 100%,240% 240%;
+  animation:satin-edge-flow 18s ease-in-out infinite alternate;
+  box-shadow:0 18px 48px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.feature-card:hover,.project-card:hover,.credential-card:hover,.toolkit-card:hover,.education-card:hover,.language-item:hover{
+  background-image:
+    linear-gradient(145deg,rgba(34,52,80,.88),rgba(16,22,38,.91) 56%,rgba(48,30,62,.86)),
+    linear-gradient(115deg,rgba(160,225,255,.86),rgba(183,158,255,.72),rgba(255,190,218,.72),rgba(160,225,255,.86));
+  background-size:100% 100%,240% 240%;
+  box-shadow:0 25px 68px rgba(0,0,0,.34),0 0 26px rgba(117,168,255,.13),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.entry-content{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.entry-content::after{
+  content:"";
+  position:absolute;
+  top:-35%;
+  bottom:-35%;
+  left:-38%;
+  width:24%;
+  z-index:0;
+  pointer-events:none;
+  opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(215,236,255,.12),rgba(190,178,255,.08),transparent);
+  transform:skewX(-18deg);
+  animation:glass-glint 12s ease-in-out infinite;
+}
+.entry-content>*{position:relative;z-index:1}
+.entry-content{box-shadow:0 30px 100px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(180,205,255,.09),0 0 0 1px rgba(148,196,255,.05)}
+.entry-button{background-size:220% 220%;animation:satin-edge-flow 9s ease-in-out infinite alternate}
+.entry-button:focus-visible,.entry-button:hover{filter:brightness(1.12)}
+.topbar,.top-menu-panel,.command-panel{border-color:rgba(190,220,255,.2)}
+.section-kicker::after,.hero .eyebrow::after{
+  content:"";
+  display:inline-block;
+  width:24px;
+  height:1px;
+  margin:0 0 .28em 12px;
+  background:linear-gradient(90deg,rgba(157,218,255,.85),rgba(190,166,255,.1));
+}
+@media(max-width:650px){
+  .feature-card,.project-card,.credential-card,.toolkit-card,.education-card,.language-item{animation-duration:26s}
+  .entry-content::after{animation-duration:16s}
+}
+@media(prefers-reduced-motion:reduce){
+  .feature-card,.project-card,.credential-card,.toolkit-card,.education-card,.language-item,.entry-button,.entry-content::after{animation:none!important}
+  .feature-card:hover,.project-card:hover,.credential-card:hover,.toolkit-card:hover,.education-card:hover,.language-item:hover{transform:none}
+}
