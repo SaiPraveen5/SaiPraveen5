@@ -419,6 +419,88 @@ section{padding-top:clamp(62px,7vw,92px);padding-bottom:clamp(62px,7vw,92px)}
  .menu-toggle,.menu-toggle span,.nav .links,.nav .links a{transition:none}
 }
 
+
+/* Consistent spacing system — refined from the hero through the footer */
+:root{
+ --page-gutter:clamp(18px,4vw,34px);
+ --section-space:clamp(54px,6.2vw,78px);
+ --content-gap:clamp(16px,2vw,22px);
+}
+.wrap{width:min(1160px,calc(100% - 2 * var(--page-gutter)))}
+.navin{min-height:74px;gap:18px}
+.hero{padding-top:clamp(52px,7vw,82px);padding-bottom:clamp(58px,7.5vw,88px);gap:clamp(28px,4vw,52px)}
+.hero .hello-greeting{margin-bottom:20px}
+.hero h1{margin:18px 0 20px}
+.hero .lead{max-width:66ch;margin:0 auto}
+.hero .actions{margin-top:30px;gap:14px}
+section{padding-block:var(--section-space);scroll-margin-top:88px}
+.section-head{margin:0 0 26px;padding-bottom:0}
+.section-head h2{margin:13px 0 12px;line-height:1.12}
+.section-head p{margin:0;max-width:72ch;line-height:1.75}
+.grid{gap:var(--content-gap);align-items:stretch}
+.grid>.card{height:100%;padding:clamp(20px,2.3vw,27px)}
+.card h3{margin:0 0 10px;line-height:1.35}
+.card p,.card li{line-height:1.72}
+.card p+p{margin-top:11px}
+.card .subtle{margin:0 0 10px!important}
+.chips{gap:9px;margin-top:14px}
+.chip{line-height:1.35;padding:7px 11px}
+.list{margin:12px 0 0;padding-left:20px}
+.list li+li{margin-top:7px}
+.timeline{gap:18px;margin-top:2px;padding-left:25px}
+.timeline .card{padding:clamp(20px,2.3vw,27px)}
+.timeline .card:before{top:28px}
+.language-showcase{gap:var(--content-gap);margin-top:18px}
+.language-card{padding:clamp(18px,2vw,24px)}
+#contact .section-head{margin-bottom:26px}
+.contact{margin:0 auto;padding:clamp(16px,2.5vw,22px);gap:13px}
+.contact-link{min-height:60px}
+.footer{padding:25px 0 34px;gap:14px;line-height:1.5}
+.back-top{right:max(18px,calc((100vw - 1160px)/2));bottom:22px}
+@media(min-width:1000px){
+ .hero{padding-top:76px;padding-bottom:84px}
+ section{padding-block:clamp(62px,6vw,82px)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:850px){
+ :root{--section-space:54px;--page-gutter:22px}
+ .navin{min-height:68px}
+ .hero{padding-top:48px;padding-bottom:58px}
+ .section-head{margin-bottom:22px}
+}
+@media(max-width:600px){
+ :root{--section-space:45px;--page-gutter:16px;--content-gap:14px}
+ .navin{min-height:64px}
+ .brand{font-size:.82rem}
+ .hero{padding-top:38px;padding-bottom:48px;gap:25px}
+ .hero .hello-greeting{margin-bottom:17px}
+ .hero h1{margin:15px 0 16px;font-size:clamp(2.35rem,10.8vw,3.55rem);line-height:1.04}
+ .hero .lead{font-size:1rem;line-height:1.7}
+ .hero .actions{margin-top:23px;gap:11px;max-width:310px}
+ section{padding-block:var(--section-space)}
+ .section-head{margin-bottom:19px}
+ .section-head h2{margin:11px 0 9px;font-size:clamp(1.8rem,8.5vw,2.35rem)}
+ .section-head p{font-size:.94rem;line-height:1.7}
+ .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .grid>.card,.timeline .card{padding:19px;border-radius:20px}
+ .card h3{font-size:1.06rem;margin-bottom:8px}
+ .card p,.card li{font-size:.93rem;line-height:1.68}
+ .meta{font-size:.66rem;letter-spacing:.055em;line-height:1.5}
+ .chips{gap:7px;margin-top:12px}
+ .chip{font-size:.78rem;padding:7px 9px;border-radius:10px}
+ .timeline{margin-left:5px;padding-left:19px;gap:15px}
+ .timeline .card:before{left:-26px;top:24px;width:10px;height:10px}
+ .language-showcase{grid-template-columns:minmax(0,1fr);gap:13px}
+ .contact{margin-top:0;padding:14px;border-radius:23px}
+ .contact-link{min-height:56px;border-radius:17px}
+ #contact .section-head{margin-bottom:21px}
+ .footer{padding:21px 0 28px;font-size:.82rem}
+ .back-top{right:13px;bottom:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .card:hover,.language-card:hover{transform:none}
+}
+
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" id="primary-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button></div></header>
