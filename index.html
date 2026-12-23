@@ -807,9 +807,55 @@ body>*:not(#tech-canvas){position:relative;z-index:1}
 .nav .links{z-index:31;pointer-events:none}
 .nav .links.open{pointer-events:auto}
 .nav .links a{position:relative;z-index:1;cursor:pointer;touch-action:manipulation}
+
+/* Always-visible header navigation — replaces the hamburger menu */
+.navin{position:relative;z-index:30;flex-wrap:nowrap;gap:clamp(12px,2vw,24px)}
+.menu-toggle{display:none!important}
+.nav .links{
+ display:flex!important;position:static!important;inset:auto!important;
+ flex:1 1 auto;align-items:center;justify-content:space-between;
+ flex-direction:row!important;flex-wrap:nowrap!important;gap:clamp(5px,.8vw,13px);
+ width:auto!important;max-width:none;max-height:none!important;overflow:visible!important;
+ margin:0;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ transform:none!important;transition:none!important;counter-reset:none;
+}
+.nav .links a{
+ display:inline-flex!important;flex:0 0 auto;align-items:center;justify-content:center;
+ min-height:40px!important;padding:8px clamp(5px,.8vw,11px)!important;
+ border:1px solid transparent!important;border-radius:12px!important;
+ background:transparent!important;box-shadow:none!important;
+ color:var(--muted);font-size:clamp(.7rem,.82vw,.82rem)!important;
+ font-weight:700;line-height:1.15;letter-spacing:0;white-space:nowrap;
+ transform:none!important;animation:none!important;
+}
+.nav .links a:before,.nav .links a:after{display:none!important;content:none!important}
+.nav .links a:hover,.nav .links a:focus-visible,.nav .links a.active{
+ color:var(--text)!important;
+ border-color:var(--line)!important;
+ background:linear-gradient(120deg,rgba(229,9,20,.13),rgba(120,87,255,.11))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.08),0 5px 16px rgba(0,0,0,.1)!important;
+ outline:none;
+}
+@media(max-width:850px){
+ .navin{flex-wrap:wrap;justify-content:space-between;gap:3px 12px;padding-top:10px;padding-bottom:9px}
+ .nav .links{
+  order:3;flex:1 1 100%;width:100%!important;min-width:0;
+  justify-content:flex-start;gap:6px;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:4px 0 7px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+ }
+ .nav .links::-webkit-scrollbar{display:none}
+ .nav .links a{min-height:36px!important;padding:8px 11px!important;font-size:.78rem!important}
+}
+@media(max-width:420px){
+ .nav .links{gap:4px}
+ .nav .links a{padding:8px 9px!important;font-size:.74rem!important}
+}
 </style></head><body>
 <a class="skip-link" href="#home">Skip to content</a>
-<header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" id="primary-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button></div></header>
+<header class="nav"><div class="wrap navin"><a class="brand" href="#home">SAIPRAVEEN<span>.</span></a><nav class="links" id="primary-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
 <main id="home" tabindex="-1"><div class="wrap hero"><div><div class="hello-greeting" aria-label="Hello, I am SaiPraveen"><span class="hello-avatar" aria-hidden="true"><span class="avatar-person">🧑🏻‍💻</span><span class="wave-hand">👋</span></span><span class="hello-copy"><span class="hello-small">A warm welcome</span><strong>Hello, I’m <span>SaiPraveen</span></strong></span><span class="hello-spark" aria-hidden="true">✦</span></div><div class="eyebrow">Java Software Engineer · Backend & Full-Stack Development</div><h1>Turning Bold Ideas Into<br><span>Powerful Digital Experiences.</span></h1><p class="lead">SaiPraveen Arjunan — Technologist.</p><div class="actions"><a class="pill primary" href="#experience">Explore my journey ↓</a><a class="pill" href="./resume.html">View my resume ↗</a></div><div class="dev-console reveal" aria-label="Decorative software development terminal"><div class="console-top"><div class="console-lights"><i></i><i></i><i></i></div><span>saipraveen.dev — terminal</span><span class="console-live"><i></i> LIVE</span></div><div class="console-body"><div class="console-line"><span class="console-prompt">❯</span><span class="console-command"> building<span class="code-accent">.reliableSoftware</span>()</span></div><div class="console-output"><span class="code-muted">// engineering mindset</span><br><span class="code-key">const</span> focus = [<span class="code-string">'Java'</span>, <span class="code-string">'Spring Boot'</span>,<br>&nbsp;&nbsp;<span class="code-string">'REST APIs'</span>, <span class="code-string">'Databases'</span>];<br><span class="code-key">return</span> <span class="code-accent">cleanCode</span> + <span class="code-accent">curiosity</span>;</div><div class="console-status"><span><b></b> SYSTEM READY</span><span>BUILD · LEARN · IMPROVE</span></div></div><div class="console-scan" aria-hidden="true"></div></div></div><div class="portrait-wrap"><div class="orbit"></div><div class="portrait" role="img" aria-label="SaiPraveen Arjunan profile photo placeholder">SA</div><div class="tech-orbit" aria-hidden="true"><span class="tech-tag java"><b>☕</b> JAVA</span><span class="tech-tag js"><b>JS</b> JAVASCRIPT</span><span class="tech-tag spring"><b>✦</b> SPRING BOOT</span></div></div></div>
 <section id="about"><div class="wrap"><div class="section-head reveal"><div class="kicker">01 / Profile</div><h2>About me.</h2><p>Java Developer with 3+ years of experience in Java development, specialising in Java, Spring Boot and RESTful API design. Experienced in building scalable, enterprise-grade applications, with a focus on full-stack development, machine learning and IoT systems. My work has grown from primarily Java development into broader polyglot engineering, supported by database and cloud infrastructure experience across MySQL, MongoDB, Oracle and AWS. I value adaptability, continuous learning and collaborative problem-solving, and enjoy turning complex requirements into reliable software.</p></div><div class="grid"><article class="card reveal"><div class="meta">ENGINEERING FOCUS</div><h3>Backend & API development</h3><p>Java services, Spring Boot applications, REST API design, integration and maintainable application architecture.</p></article><article class="card reveal"><div class="meta">BROAD TECH INTERESTS</div><h3>Beyond the backend</h3><p>Full-stack development, relational and NoSQL databases, cloud infrastructure, machine learning, IoT and process automation.</p></article></div></div></section>
 <section id="experience"><div class="wrap"><div class="section-head reveal"><div class="kicker">02 / Career</div><h2>Experience.</h2></div><div class="timeline">
@@ -887,44 +933,8 @@ const sections=[...document.querySelectorAll('main section[id]')];const navLinks
 if(!reduceMotion){document.querySelectorAll('.card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')});card.addEventListener('pointerleave',()=>{card.style.removeProperty('--mx');card.style.removeProperty('--my')})})}
 
  
-/* Reliable hamburger navigation: toggle, navigate, and dismiss accessibly */
-const menuButton=document.querySelector('.menu-toggle');
-const primaryNav=document.getElementById('primary-navigation');
-if(menuButton&&primaryNav){
- const setMenuOpen=(open)=>{
-  menuButton.setAttribute('aria-expanded',String(open));
-  menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-  primaryNav.classList.toggle('open',open);
-  primaryNav.setAttribute('aria-hidden',String(!open));
- };
- setMenuOpen(false);
- menuButton.addEventListener('click',e=>{
-  e.preventDefault();
-  e.stopPropagation();
-  setMenuOpen(menuButton.getAttribute('aria-expanded')!=='true');
- });
- primaryNav.addEventListener('click',e=>{
-  const link=e.target.closest('a[href^="#"]');
-  if(!link)return;
-  const target=document.querySelector(link.getAttribute('href'));
-  if(target){
-   e.preventDefault();
-   setMenuOpen(false);
-   target.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
-   history.replaceState(null,'',link.getAttribute('href'));
-  }
- });
- document.addEventListener('click',e=>{
-  if(menuButton.getAttribute('aria-expanded')==='true'&&!primaryNav.contains(e.target)&&!menuButton.contains(e.target))setMenuOpen(false);
- });
- document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){
-   setMenuOpen(false);
-   menuButton.focus();
-  }
- });
- window.addEventListener('resize',()=>setMenuOpen(false),{passive:true});
-}const backTop=document.createElement('a');
+/* Header navigation is always visible; no hamburger script is needed. */
+const backTop=document.createElement('a');
 backTop.className='back-top';
 backTop.href='#home';
 backTop.setAttribute('aria-label','Back to top');
