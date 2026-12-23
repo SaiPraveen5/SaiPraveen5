@@ -2236,17 +2236,42 @@ body.intro-locked{overflow:hidden}
 }
 
 
-/* Center the portfolio wordmark in the top bar, independently of the menu. */
-.topbar{position:sticky;justify-content:flex-start}
-.topbar-brand{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  display:inline-block;margin:0;white-space:nowrap;text-align:center;
-  font-size:16px;letter-spacing:1.15px;z-index:1;
+/* Keep the wordmark mathematically centered, regardless of the menu button. */
+.topbar{
+  position:sticky;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  justify-content:initial;
+}
+.topbar>.menu-toggle{
+  position:absolute;
+  left:7.2%;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:2;
+}
+.topbar>.topbar-brand{
+  position:relative;
+  left:auto;
+  top:auto;
+  grid-column:2;
+  justify-self:center;
+  display:inline-block;
+  margin:0;
+  transform:none;
+  white-space:nowrap;
+  text-align:center;
+  font-size:16px;
+  letter-spacing:1.15px;
+  z-index:1;
 }
 .top-menu-panel .brand{display:none}
 @media(max-width:650px){
-  .topbar-brand{font-size:13px;letter-spacing:.75px}
+  .topbar{grid-template-columns:1fr auto 1fr}
+  .topbar>.menu-toggle{left:6%}
+  .topbar>.topbar-brand{font-size:13px;letter-spacing:.75px}
 }
 @media(max-width:360px){
-  .topbar-brand{font-size:11px;letter-spacing:.45px}
+  .topbar>.topbar-brand{font-size:11px;letter-spacing:.45px}
 }
