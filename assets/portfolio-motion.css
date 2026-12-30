@@ -131,3 +131,16 @@ main section:not(#home){background-image:radial-gradient(ellipse at 8% 48%,rgba(
 @media(max-width:760px){.motion-tilt:hover{transform:none!important}.motion-tilt>*{transform:none}.section-head:after{height:12px}}
 @media(hover:none),(pointer:coarse){.motion-tilt{will-change:auto}.motion-edge:before{animation:none}}
 @media(prefers-reduced-motion:reduce){.hero .portrait-wrap:before,.motion-edge:before{animation:none!important}.motion-tilt,.motion-tilt:hover{transform:none!important;transition:none!important}.section-head:after{display:none}}
+
+
+/* HERO PORTRAIT LABELS — aligned, balanced and kept clear of the face */
+.hero .portrait-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0}
+.hero .portrait-wrap .portrait{flex:0 0 auto;position:relative;z-index:2}
+.hero .portrait-wrap .tech-orbit{position:relative!important;inset:auto!important;z-index:4;display:flex!important;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;width:100%;max-width:390px;margin:22px auto 0;padding:0;pointer-events:none;transform:none!important}
+.hero .portrait-wrap .tech-orbit .tech-tag{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 13px;margin:0;border:1px solid rgba(157,176,255,.26);border-radius:999px;background:linear-gradient(135deg,rgba(24,31,57,.94),rgba(13,19,36,.9));box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.1);font-size:.68rem;line-height:1;letter-spacing:.07em;white-space:nowrap;animation:tag-float 6s ease-in-out infinite}
+.hero .portrait-wrap .tech-orbit .tech-tag:nth-child(2){animation-delay:-2s}
+.hero .portrait-wrap .tech-orbit .tech-tag:nth-child(3){animation-delay:-4s}
+.hero .portrait-wrap .tech-orbit .tech-tag:after{display:none}
+.hero .portrait-wrap .tech-orbit .tech-tag b{font-size:.82rem;line-height:1}
+@media(max-width:700px){.hero .portrait-wrap .tech-orbit{gap:7px;margin-top:16px;max-width:320px}.hero .portrait-wrap .tech-orbit .tech-tag{min-height:32px;padding:7px 10px;font-size:.61rem;letter-spacing:.045em}}
+@media(prefers-reduced-motion:reduce){.hero .portrait-wrap .tech-orbit .tech-tag{animation:none!important}}
