@@ -108,25 +108,26 @@ main section:not(#home){background-image:radial-gradient(ellipse at 8% 48%,rgba(
 @media(prefers-reduced-motion:reduce){body,main section:not(#home),.hero:after,.hero h1 span,.hero .portrait-wrap .orbit,.hero .portrait-wrap .tech-orbit .tech-tag,.section-head h2:after,.java-js-ribbon span,.universe-ring,.ai-orbit,.universe-core,.ai-core,.universe-node,.ai-node,#motion-back-top:before{animation:none!important}.card:hover:after,.ai-lab-card:hover:after{animation:none}.card:hover,.ai-lab-card:hover{transform:none!important}}
 
 
-/* Ambient graphic layer: subtle moving light fields and animated fine particles */
-#motion-ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;opacity:.8;background:radial-gradient(480px circle at var(--pointer-x,72%) var(--pointer-y,28%),rgba(92,113,255,.09),transparent 72%)}
-#motion-ambient:before,#motion-ambient:after{content:"";position:absolute;width:min(48vw,620px);aspect-ratio:1;border-radius:50%;filter:blur(72px);opacity:.12;will-change:transform}
-#motion-ambient:before{left:-18%;top:18%;background:radial-gradient(circle,#795eff,transparent 68%);animation:ambient-float-a 24s ease-in-out infinite alternate}
-#motion-ambient:after{right:-18%;bottom:-12%;background:radial-gradient(circle,#38daca,transparent 68%);animation:ambient-float-b 29s ease-in-out infinite alternate}
-#motion-ambient .ambient-grain{position:absolute;inset:0;opacity:.12;background-image:radial-gradient(rgba(211,221,255,.65) .7px,transparent .8px);background-size:47px 47px;mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);animation:grain-drift 38s linear infinite}
-#motion-ambient .ambient-line{position:absolute;left:-20%;top:42%;width:140%;height:1px;opacity:.16;background:linear-gradient(90deg,transparent,rgba(119,145,255,.7),rgba(89,226,213,.65),transparent);transform:rotate(-13deg);animation:line-sweep 19s ease-in-out infinite}
-#immersive-progress{height:3px!important}
-#immersive-progress span{width:var(--scroll-progress,0%)!important;transition:width .08s linear}
-.hero .portrait-wrap:before{animation:orbit-rotate 32s linear infinite}
-.hero .portrait{box-shadow:0 0 0 1px rgba(169,187,255,.42),0 0 32px rgba(112,126,255,.2),0 24px 62px rgba(0,0,0,.32)}
-.hero .portrait-wrap:hover .portrait{box-shadow:0 0 0 1px rgba(99,230,220,.55),0 0 52px rgba(112,126,255,.3),0 28px 70px rgba(0,0,0,.4)}
-section .section-head h2{transition:letter-spacing .45s ease,text-shadow .45s ease}
-section .section-head:hover h2{letter-spacing:.015em;text-shadow:0 0 28px rgba(127,151,255,.16)}
-.card,.ai-lab-card,.connect-form{outline:1px solid transparent;outline-offset:0}
-.card:hover,.ai-lab-card:hover,.connect-form:hover{outline-color:rgba(137,159,255,.12);outline-offset:2px}
-@keyframes ambient-float-a{0%{transform:translate3d(0,0,0) scale(.88)}100%{transform:translate3d(22vw,13vh,0) scale(1.16)}}
-@keyframes ambient-float-b{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-18vw,-15vh,0) scale(.82)}}
-@keyframes grain-drift{to{background-position:94px 141px}}
-@keyframes line-sweep{0%,100%{translate:-4% 0;opacity:.08}50%{translate:4% 0;opacity:.24}}
-@media(max-width:760px){#motion-ambient:before,#motion-ambient:after{filter:blur(48px);opacity:.09}#motion-ambient .ambient-grain{opacity:.07}}
-@media(prefers-reduced-motion:reduce){#motion-ambient:before,#motion-ambient:after,#motion-ambient .ambient-grain,#motion-ambient .ambient-line,.hero .portrait-wrap:before{animation:none!important}section .section-head h2{transition:none}}
+/* New dimensional styling pack — replacing the previous ambient pointer layer */
+.hero .portrait-wrap{filter:drop-shadow(0 25px 45px rgba(88,102,220,.22))}
+.hero .portrait-wrap:before{animation:orbit-rotate 38s linear infinite}
+.hero .portrait{box-shadow:0 0 0 1px rgba(169,187,255,.48),0 0 0 8px rgba(120,137,255,.045),0 0 42px rgba(112,126,255,.2),0 25px 68px rgba(0,0,0,.38)}
+.hero .portrait-wrap:hover .portrait{box-shadow:0 0 0 1px rgba(99,230,220,.65),0 0 0 10px rgba(99,230,220,.055),0 0 60px rgba(112,126,255,.32),0 28px 75px rgba(0,0,0,.42)}
+.hero .portrait-wrap .orbit{filter:drop-shadow(0 0 9px rgba(130,145,255,.45))}
+.hero .portrait-wrap .tech-orbit .tech-tag{border-image:linear-gradient(120deg,rgba(136,151,255,.7),rgba(90,225,211,.35),rgba(240,128,190,.5)) 1}
+.section-head{isolation:isolate}
+.section-head:after{content:"";display:block;width:min(100%,540px);height:18px;margin-top:14px;background:radial-gradient(ellipse at 8% 50%,rgba(128,144,255,.24),transparent 58%),linear-gradient(90deg,rgba(111,130,255,.24),rgba(86,225,211,.16),transparent 75%);clip-path:polygon(0 35%,75% 35%,78% 0,100% 0,100% 100%,0 100%);opacity:.42;pointer-events:none}
+.section-head h2:after{height:3px;box-shadow:0 0 14px rgba(99,230,220,.4)}
+.motion-tilt{transform-style:preserve-3d;will-change:transform;transition:transform .22s ease-out,box-shadow .35s ease,border-color .35s ease}
+.motion-tilt:hover{transform:perspective(950px) rotateX(var(--tilt-rx,0deg)) rotateY(var(--tilt-ry,0deg)) translateY(-5px)!important}
+.motion-tilt>*{transform:translateZ(10px)}
+.card.motion-tilt:focus-within,.ai-lab-card.motion-tilt:focus-within{outline:1px solid rgba(99,230,220,.45);outline-offset:3px}
+.motion-edge{position:relative}
+.motion-edge:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(125deg,rgba(132,146,255,.6),transparent 32%,rgba(91,224,210,.45) 66%,rgba(239,125,184,.42));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;pointer-events:none;animation:edge-glimmer 8s linear infinite}
+.motion-corner{position:absolute;right:14px;top:14px;width:16px;height:16px;border-top:1px solid rgba(123,220,224,.6);border-right:1px solid rgba(123,220,224,.6);opacity:.65;pointer-events:none}
+#portfolio-header{backdrop-filter:blur(18px) saturate(135%)}
+#portfolio-header .portfolio-navigation a:focus-visible,.links a:focus-visible{outline:2px solid rgba(99,230,220,.75);outline-offset:4px;border-radius:8px}
+@keyframes edge-glimmer{0%,100%{filter:hue-rotate(0deg);opacity:.32}50%{filter:hue-rotate(35deg);opacity:.72}}
+@media(max-width:760px){.motion-tilt:hover{transform:none!important}.motion-tilt>*{transform:none}.section-head:after{height:12px}}
+@media(hover:none),(pointer:coarse){.motion-tilt{will-change:auto}.motion-edge:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero .portrait-wrap:before,.motion-edge:before{animation:none!important}.motion-tilt,.motion-tilt:hover{transform:none!important;transition:none!important}.section-head:after{display:none}}
