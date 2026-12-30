@@ -46,6 +46,36 @@
   });
  }
 
+
+ /* Add a restrained ambient visual field and a real reading-progress indicator. */
+ if(!document.getElementById('motion-ambient')){
+  const ambient=document.createElement('div');ambient.id='motion-ambient';ambient.setAttribute('aria-hidden','true');
+  ambient.innerHTML='<span class="ambient-grain"></span><span class="ambient-line"></span>';
+  document.body.prepend(ambient);
+ }
+ if(!document.getElementById('immersive-progress')){
+  const progress=document.createElement('div');progress.id='immersive-progress';progress.setAttribute('aria-hidden','true');
+  progress.innerHTML='<span></span>';document.body.appendChild(progress);
+ }
+ let framePending=false;
+ const paintScroll=()=>{
+  const root=document.documentElement;
+  const max=root.scrollHeight-window.innerHeight;
+  root.style.setProperty('--scroll-progress',(max>0?(window.scrollY/max)*100:0)+'%');
+  framePending=false;
+ };
+ paintScroll();
+ window.addEventListener('scroll',()=>{if(!framePending){requestAnimationFrame(paintScroll);framePending=true}},{passive:true});
+ if(fine&&!reduce){
+  let pointerPending=false,lastPointer=null;
+  window.addEventListener('pointermove',event=>{
+   lastPointer=event;
+   if(!pointerPending){requestAnimationFrame(()=>{
+    if(lastPointer){document.documentElement.style.setProperty('--pointer-x',lastPointer.clientX+'px');document.documentElement.style.setProperty('--pointer-y',lastPointer.clientY+'px')}
+    pointerPending=false;
+   });pointerPending=true}
+  },{passive:true});
+ }
  /* Stagger grouped tiles for a more deliberate cinematic reveal. */
  document.querySelectorAll('main .grid,main .chips,main .java-js-ribbon').forEach(group=>{
   [...group.children].forEach((item,index)=>item.style.setProperty('--motion-delay',Math.min(index*95,475)+'ms'));
