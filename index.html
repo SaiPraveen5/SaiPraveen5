@@ -1900,6 +1900,19 @@ footer{letter-spacing:.015em}
 .hero .portrait .portrait-fallback{display:none!important}
 @media(max-width:700px){.hero .portrait-wrap{grid-row:1;width:min(280px,72vw);aspect-ratio:1;margin-inline:auto}.hero .portrait{width:100%;height:100%}}
 
+
+/* FINAL PROFILE PHOTO VISIBILITY FIX — remove the glass panel covering the portrait */
+.hero .portrait-wrap{position:relative;isolation:isolate;overflow:visible;filter:drop-shadow(0 24px 42px rgba(79,70,229,.24))}
+.hero .portrait-wrap:after{content:none!important;display:none!important}
+.hero .portrait-wrap:before{z-index:0!important;pointer-events:none!important;opacity:.55}
+.hero .portrait{position:relative!important;z-index:2!important;display:block!important;overflow:hidden!important;aspect-ratio:1/1!important;width:100%!important;height:auto!important;min-height:0!important;border-radius:50%!important;background:#17223b!important;box-shadow:0 0 0 7px rgba(255,255,255,.035),0 0 0 1px rgba(165,180,252,.48),0 22px 65px rgba(0,0,0,.42),0 0 48px rgba(99,102,241,.2)!important;animation:portrait-gentle-float 6s ease-in-out infinite}
+.hero .portrait img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 28%!important;opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important;border-radius:50%!important;z-index:1!important}
+.hero .portrait:after{content:""!important;position:absolute!important;inset:0!important;z-index:2!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:50%!important;background:linear-gradient(145deg,rgba(255,255,255,.12),transparent 35%,transparent 70%,rgba(103,232,249,.08))!important;pointer-events:none!important}
+.hero .tech-orbit{z-index:3!important;pointer-events:none}
+@keyframes portrait-gentle-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:700px){.hero .portrait-wrap{width:min(280px,72vw)!important;aspect-ratio:1!important;margin-inline:auto!important}.hero .portrait{width:100%!important;height:100%!important}}
+@media(prefers-reduced-motion:reduce){.hero .portrait{animation:none!important}}
+
 </style></head><body data-bs-theme="dark">
 <a class="skip-link" href="#home">Skip to content</a>
 <header id="portfolio-header" aria-label="Portfolio header"><div class="portfolio-header-inner"><a class="portfolio-brand" href="#home">SAIPRAVEEN ARJUNAN</a><nav class="portfolio-navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#community">Activities</a><a href="#contact">Contact</a></nav></div></header>
