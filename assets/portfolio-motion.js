@@ -47,34 +47,21 @@
  }
 
 
- /* Add a restrained ambient visual field and a real reading-progress indicator. */
- if(!document.getElementById('motion-ambient')){
-  const ambient=document.createElement('div');ambient.id='motion-ambient';ambient.setAttribute('aria-hidden','true');
-  ambient.innerHTML='<span class="ambient-grain"></span><span class="ambient-line"></span>';
-  document.body.prepend(ambient);
- }
- if(!document.getElementById('immersive-progress')){
-  const progress=document.createElement('div');progress.id='immersive-progress';progress.setAttribute('aria-hidden','true');
-  progress.innerHTML='<span></span>';document.body.appendChild(progress);
- }
- let framePending=false;
- const paintScroll=()=>{
-  const root=document.documentElement;
-  const max=root.scrollHeight-window.innerHeight;
-  root.style.setProperty('--scroll-progress',(max>0?(window.scrollY/max)*100:0)+'%');
-  framePending=false;
- };
- paintScroll();
- window.addEventListener('scroll',()=>{if(!framePending){requestAnimationFrame(paintScroll);framePending=true}},{passive:true});
+
+ /* Replace ambient cursor-following graphics with restrained card depth interaction. */
  if(fine&&!reduce){
-  let pointerPending=false,lastPointer=null;
-  window.addEventListener('pointermove',event=>{
-   lastPointer=event;
-   if(!pointerPending){requestAnimationFrame(()=>{
-    if(lastPointer){document.documentElement.style.setProperty('--pointer-x',lastPointer.clientX+'px');document.documentElement.style.setProperty('--pointer-y',lastPointer.clientY+'px')}
-    pointerPending=false;
-   });pointerPending=true}
-  },{passive:true});
+  document.querySelectorAll('main .card,main .ai-lab-card,main .connect-form').forEach(el=>{
+   el.classList.add('motion-tilt','motion-edge');
+   const corner=document.createElement('span');corner.className='motion-corner';corner.setAttribute('aria-hidden','true');el.appendChild(corner);
+   el.addEventListener('pointermove',event=>{
+    const r=el.getBoundingClientRect(),x=(event.clientX-r.left)/r.width,y=(event.clientY-r.top)/r.height;
+    el.style.setProperty('--tilt-rx',((.5-y)*5).toFixed(2)+'deg');
+    el.style.setProperty('--tilt-ry',((x-.5)*6).toFixed(2)+'deg');
+   },{passive:true});
+   el.addEventListener('pointerleave',()=>{el.style.setProperty('--tilt-rx','0deg');el.style.setProperty('--tilt-ry','0deg')});
+  });
+ }else{
+  document.querySelectorAll('main .card,main .ai-lab-card,main .connect-form').forEach(el=>el.classList.add('motion-edge'));
  }
  /* Stagger grouped tiles for a more deliberate cinematic reveal. */
  document.querySelectorAll('main .grid,main .chips,main .java-js-ribbon').forEach(group=>{
