@@ -45,4 +45,11 @@
    el.addEventListener('pointermove',event=>{const r=el.getBoundingClientRect();el.style.setProperty('--motion-x',(event.clientX-r.left)+'px');el.style.setProperty('--motion-y',(event.clientY-r.top)+'px')},{passive:true});
   });
  }
+
+ /* Stagger grouped tiles for a more deliberate cinematic reveal. */
+ document.querySelectorAll('main .grid,main .chips,main .java-js-ribbon').forEach(group=>{
+  [...group.children].forEach((item,index)=>item.style.setProperty('--motion-delay',Math.min(index*95,475)+'ms'));
+ });
+ document.documentElement.classList.add('motion-enhanced');
 })();
+
