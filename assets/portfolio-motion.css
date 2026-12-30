@@ -134,6 +134,9 @@ main section:not(#home){background-image:radial-gradient(ellipse at 8% 48%,rgba(
 
 
 /* HERO PORTRAIT LABELS — aligned, balanced and kept clear of the face */
+.hero .portrait-wrap .tech-orbit{min-height:80px}
+@media(max-width:700px){.hero .portrait-wrap .tech-orbit{min-height:68px}}
+
 .hero .portrait-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0}
 .hero .portrait-wrap .portrait{flex:0 0 auto;position:relative;z-index:2}
 .hero .portrait-wrap .tech-orbit{position:relative!important;inset:auto!important;z-index:4;display:flex!important;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;width:100%;max-width:390px;margin:22px auto 0;padding:0;pointer-events:none;transform:none!important}
