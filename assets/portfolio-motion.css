@@ -231,3 +231,95 @@ main>section:not(#home):before{content:"";position:absolute;inset:0;z-index:-1;p
  .hero .portrait-wrap:after{inset:-18px!important}
  .hero .portrait-wrap .orbit{inset:-26px!important}
 }
+
+
+/* FINAL PORTRAIT SHAPE FIX — keep only a clean circular headshot and thin orbit rings */
+.hero .portrait-wrap{
+  position:relative!important;
+  display:block!important;
+  width:min(330px,75vw)!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  padding:0!important;
+  margin:0 auto!important;
+  border:0!important;
+  border-radius:0!important;
+  background:none!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  clip-path:none!important;
+  -webkit-mask:none!important;
+  overflow:visible!important;
+}
+.hero .portrait-wrap::before,
+.hero .portrait-wrap::after{
+  content:""!important;
+  position:absolute!important;
+  inset:-15px!important;
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  background-image:none!important;
+  clip-path:none!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+}
+.hero .portrait-wrap::before{
+  border:1px solid rgba(139,157,255,.48)!important;
+  animation:portrait-ring-breathe 5.5s ease-in-out infinite!important;
+}
+.hero .portrait-wrap::after{
+  inset:-25px!important;
+  border:1px dashed rgba(91,224,215,.34)!important;
+  animation:portrait-ring-spin 34s linear infinite!important;
+}
+.hero .portrait-wrap>.portrait{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  padding:0!important;
+  margin:0!important;
+  background:#17223b!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+.hero .portrait-wrap>.portrait::before{
+  content:none!important;
+  display:none!important;
+}
+.hero .portrait-wrap>.portrait::after{
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+}
+.hero .portrait-wrap>.portrait img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  border-radius:50%!important;
+  object-fit:cover!important;
+  object-position:center 28%!important;
+}
+.hero .portrait-wrap>.orbit{
+  position:absolute!important;
+  inset:-35px!important;
+  width:auto!important;
+  height:auto!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  pointer-events:none!important;
+}
+.hero .portrait-wrap>.tech-orbit{display:none!important}
+@media(max-width:700px){
+ .hero .portrait-wrap{width:min(260px,70vw)!important}
+ .hero .portrait-wrap::before{inset:-10px!important}
+ .hero .portrait-wrap::after{inset:-18px!important}
+ .hero .portrait-wrap>.orbit{inset:-26px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .portrait-wrap::before,.hero .portrait-wrap::after,.hero .portrait-wrap>.orbit,.hero .portrait-wrap>.portrait,.hero .portrait-wrap>.portrait::after{animation:none!important}
+}
