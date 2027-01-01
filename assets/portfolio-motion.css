@@ -190,3 +190,44 @@ main>section:not(#home):before{content:"";position:absolute;inset:0;z-index:-1;p
 @keyframes portrait-sheen{0%,65%{transform:translateX(-85%) rotate(8deg);opacity:0}76%{opacity:1}100%{transform:translateX(85%) rotate(8deg);opacity:0}}
 @media(max-width:700px){.hero .portrait-wrap:before{inset:-10px}.hero .portrait-wrap:after{inset:-19px}.hero .portrait-wrap .orbit{inset:-27px}}
 @media(prefers-reduced-motion:reduce){.hero .portrait-wrap:before,.hero .portrait-wrap:after,.hero .portrait-wrap .orbit,.hero .portrait-wrap .portrait,.hero .portrait-wrap .portrait:after{animation:none!important}}
+
+
+/* PROFILE PHOTO CLEANUP — remove the oversized blob behind the circular headshot */
+.hero .portrait-wrap{
+  width:min(330px,75vw)!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  margin:0 auto!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  animation:none!important;
+  filter:drop-shadow(0 20px 34px rgba(65,83,190,.18))!important;
+  overflow:visible!important;
+}
+.hero .portrait-wrap .portrait{
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  background:#17223b!important;
+  box-shadow:0 0 0 1px rgba(190,204,255,.55),0 0 0 7px rgba(143,157,255,.07),0 18px 54px rgba(0,0,0,.38),0 0 38px rgba(99,102,241,.2)!important;
+}
+.hero .portrait-wrap .portrait img{
+  border-radius:50%!important;
+  object-fit:cover!important;
+  object-position:center 28%!important;
+}
+.hero .portrait-wrap .tech-orbit{display:none!important;min-height:0!important;height:0!important;margin:0!important;padding:0!important}
+.hero .portrait-wrap:before{inset:-13px!important;border-radius:50%!important;z-index:0!important}
+.hero .portrait-wrap:after{inset:-24px!important;border-radius:50%!important}
+.hero .portrait-wrap .orbit{inset:-34px!important}
+@media(max-width:700px){
+ .hero .portrait-wrap{width:min(260px,70vw)!important}
+ .hero .portrait-wrap:before{inset:-10px!important}
+ .hero .portrait-wrap:after{inset:-18px!important}
+ .hero .portrait-wrap .orbit{inset:-26px!important}
+}
